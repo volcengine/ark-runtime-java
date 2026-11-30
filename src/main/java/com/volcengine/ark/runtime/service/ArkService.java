@@ -18,6 +18,8 @@ import com.volcengine.ark.runtime.models.agent.CreateAgentRequest;
 import com.volcengine.ark.runtime.models.agent.DeleteAgentResponse;
 import com.volcengine.ark.runtime.models.agent.ListAgentsResponse;
 import com.volcengine.ark.runtime.models.agent.UpdateAgentRequest;
+import com.volcengine.ark.runtime.models.audio_generation.AudioGenerationRequest;
+import com.volcengine.ark.runtime.models.audio_generation.AudioGenerationResponse;
 import com.volcengine.ark.runtime.models.chat.ChatCompletionRequest;
 import com.volcengine.ark.runtime.models.chat.ChatCompletionResponse;
 import com.volcengine.ark.runtime.models.chat.ChatCompletionStreamResponse;
@@ -377,6 +379,23 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
     public Flowable<ImageGenerationStreamEvent> streamGenerateImages(CreateImageGenerationRequest request, Map<String, String> customHeaders) {
         request.setStream(true);
         return stream(api.streamGenerateImages(request, request.getModel(), customHeaders), ImageGenerationStreamEvent.class);
+    }
+
+    /**
+     * Generate audio, separate audio tracks, or dub a video synchronously.
+     * Requires API key authentication and returns the completed artifacts;
+     * this is not the asynchronous content-generation task API.
+     */
+    public AudioGenerationResponse generateAudio(AudioGenerationRequest request) {
+        return generateAudio(request, new HashMap<>());
+    }
+
+    /** Synchronous audio generation with per-request headers. */
+    public AudioGenerationResponse generateAudio(AudioGenerationRequest request, Map<String, String> customHeaders) {
+        if (request == null) {
+            throw new IllegalArgumentException("request is required");
+        }
+        return execute(api.generateAudio(request, request.getModel(), customHeaders));
     }
 
     @Override
