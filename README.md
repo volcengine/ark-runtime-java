@@ -105,6 +105,33 @@ EmbeddingResponse response = service.createEmbedding(request);
 System.out.println(response.getData().get(0).getEmbedding());
 ```
 
+### Audio Generation
+
+`generateAudio` calls `POST /api/v3/contents/generations` and returns a typed
+`AudioGenerationResponse` synchronously. This endpoint does not create a task,
+require polling, or support streaming. It is distinct from video-generation
+tasks under `/api/v3/contents/generations/tasks`.
+
+```java
+import com.volcengine.ark.runtime.models.audio_generation.*;
+
+AudioGenerationRequest request = new AudioGenerationRequest()
+        .model(System.getenv("ARK_MODEL"))
+        .addContentItem(new TextContent().text(System.getenv("ARK_AUDIO_TEXT")));
+
+AudioGenerationResponse response = service.generateAudio(request);
+System.out.println(response.getContent());
+System.out.println(response.getUsage());
+```
+
+Use `ARK_API_KEY` authentication and an audio model or endpoint available in
+your account and region. This SDK currently supports API keys, not AK/SK,
+for this endpoint.
+`generateAudio(request, customHeaders)` also accepts per-request headers.
+Errors use the existing `ArkHttpException`, including its HTTP status and
+request ID. See the [audio examples](./examples/README.md#audio-generation)
+for text generation, reference audio, audio separation, and video dubbing.
+
 ## Streaming
 
 Streaming methods return an RxJava `Flowable` that emits events as they
@@ -207,7 +234,7 @@ For detailed usage guidance and legacy migration, see
 Runnable single-file programs are available in the
 [examples/](./examples) directory:
 
-- **[Volcengine China examples](./examples/volc)** -- Chat, Responses, images, video generation, embeddings, files, tokenization, batch APIs, and resource APIs using `ArkService.volc()`
+- **[Volcengine China examples](./examples/volc)** -- Chat, Responses, images, audio generation, video generation, embeddings, files, tokenization, batch APIs, and resource APIs using `ArkService.volc()`
 - **[BytePlus examples](./examples/byteplus)** -- supported counterparts using `ArkService.byteplus()` and BytePlus model IDs
 
 MCP is demonstrated in both clouds with `ark-beta-mcp: true`. Other built-in-tool examples are CN-only and explicitly send their required beta headers.

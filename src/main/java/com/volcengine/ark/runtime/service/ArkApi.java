@@ -9,6 +9,8 @@ import com.volcengine.ark.runtime.models.agent.CreateAgentRequest;
 import com.volcengine.ark.runtime.models.agent.DeleteAgentResponse;
 import com.volcengine.ark.runtime.models.agent.ListAgentsResponse;
 import com.volcengine.ark.runtime.models.agent.UpdateAgentRequest;
+import com.volcengine.ark.runtime.models.audio_generation.AudioGenerationRequest;
+import com.volcengine.ark.runtime.models.audio_generation.AudioGenerationResponse;
 import com.volcengine.ark.runtime.models.chat.ChatCompletionRequest;
 import com.volcengine.ark.runtime.models.chat.ChatCompletionResponse;
 import com.volcengine.ark.runtime.models.content_generation.ContentGenerationTask;
@@ -119,6 +121,10 @@ public interface ArkApi {
     @Streaming
     @POST("/api/v3/images/generations")
     Call<ResponseBody> streamGenerateImages(@Body CreateImageGenerationRequest request, @Header(Const.REQUEST_MODEL) String model, @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/contents/generations")
+    @Headers("Accept: application/json")
+    Single<AudioGenerationResponse> generateAudio(@Body AudioGenerationRequest request, @Header(Const.REQUEST_MODEL) String model, @HeaderMap Map<String, String> customHeaders);
 
     @POST("/api/v3/contents/generations/tasks")
     Single<CreateContentGenerationTaskResponse> createContentGenerationTask(@Body CreateContentGenerationTaskRequest request, @Header(Const.REQUEST_MODEL) String model, @HeaderMap Map<String, String> customHeaders);

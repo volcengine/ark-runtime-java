@@ -23,6 +23,48 @@ The paired multimodal and sparse embedding examples default to `doubao-embedding
 
 MCP is available in both clouds and its calls explicitly send `ark-beta-mcp: true`. Other built-in tools are CN-only: Knowledge Search sends `ark-beta-knowledge-search: true`, and Doubao App sends `ark-beta-doubao-app: true`.
 
+## Audio generation
+
+`AudioGenerationExample` is available in both cloud packages. It calls
+`service.generateAudio(request)` synchronously: there is no task creation,
+polling, or streaming for this endpoint. It is separate from the video task API.
+Use API-key authentication (`ARK_API_KEY`), not AK/SK, and set `ARK_MODEL` to an
+audio model or endpoint enabled for your account, region, and selected scene.
+The examples do not assume a default model or guarantee availability in every region.
+
+Choose exactly one scene as a command-line argument. No argument prints usage
+without making a request; a valid invocation makes one potentially billable
+generation call, not all four. In addition to `ARK_API_KEY` and `ARK_MODEL`, set:
+
+| Scene argument | Environment variables | Request |
+| --- | --- | --- |
+| `text` | `ARK_AUDIO_TEXT` | Text-only audio generation |
+| `reference` | `ARK_AUDIO_TEXT`, `ARK_REFERENCE_AUDIO_URL` | Text plus `reference_audio` |
+| `separate` | `ARK_AUDIO_TEXT`, `ARK_SOURCE_AUDIO_URL` | Separation instruction plus `separate_audio` |
+| `dubbing` | `ARK_SOURCE_VIDEO_URL`, `ARK_TARGET_LANGUAGE` | One `dubbing_video` and target language, such as `en`; no text |
+
+Use media URLs accessible to the service and only media you have permission to
+process. Dubbing detects the source language automatically. These examples omit
+watermark, optional artifacts, and speech adjustments; returned artifacts are in
+`response.getContent()`, and generation duration is in `response.getUsage()`.
+
+Build this SDK checkout first. The audio example uses its new models and method,
+so override the example module's older default SDK version with this checkout's
+version (`0.11.0`); this is a local-build instruction, not a publication claim.
+
+```bash
+mvn -q -DskipTests install
+# Set ARK_API_KEY and ARK_MODEL securely, then provide the selected scene's inputs.
+export ARK_AUDIO_TEXT='Read this sentence in a calm, clear voice.'
+mvn -q -f examples/volc/pom.xml -Dark-runtime.version=0.11.0 compile exec:java \
+  -Dexec.mainClass=com.volcengine.ark.runtime.examples.volc.AudioGenerationExample \
+  -Dexec.args=text
+```
+
+Replace `volc` with `byteplus` in both the POM path and main class for BytePlus.
+Change `-Dexec.args` to the desired scene and supply its inputs from the table.
+Each example releases the client's executor in a `finally` block.
+
 [`self_hosted_mcp_worker/`](./self_hosted_mcp_worker) demonstrates how to discover tools from a local stdio MCP server, convert them into Agent custom tool declarations, and execute them through the self-hosted worker.
 
 To compile both cloud example modules without making API calls, run from the repository root:
