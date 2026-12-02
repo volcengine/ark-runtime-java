@@ -23,9 +23,13 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets ToolType
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ToolType.Deserializer.class)
 public enum ToolType {
 
-  FUNCTION("function");
+  FUNCTION("function"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -46,10 +50,30 @@ public enum ToolType {
   @JsonCreator
   public static ToolType fromValue(String value) {
     for (ToolType b : ToolType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ToolType> {
+    @Override
+    public ToolType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ToolType) context.handleUnexpectedToken(ToolType.class, parser);
+      }
+      String value = parser.getText();
+      for (ToolType b : ToolType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

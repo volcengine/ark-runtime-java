@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * 多 Agent 子代理能力开关。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = MultiagentFeatureType.Deserializer.class)
 public enum MultiagentFeatureType {
 
   ENABLED("enabled"),
 
-  DISABLED("disabled");
+  DISABLED("disabled"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum MultiagentFeatureType {
   @JsonCreator
   public static MultiagentFeatureType fromValue(String value) {
     for (MultiagentFeatureType b : MultiagentFeatureType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<MultiagentFeatureType> {
+    @Override
+    public MultiagentFeatureType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (MultiagentFeatureType) context.handleUnexpectedToken(MultiagentFeatureType.class, parser);
+      }
+      String value = parser.getText();
+      for (MultiagentFeatureType b : MultiagentFeatureType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * 单个 Checkpoint 组件（资源快照分区）的状态。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = CheckpointComponentStatus.Deserializer.class)
 public enum CheckpointComponentStatus {
 
   CREATING("creating"),
@@ -31,7 +32,10 @@ public enum CheckpointComponentStatus {
 
   FAILED("failed"),
 
-  DELETED("deleted");
+  DELETED("deleted"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -52,10 +56,30 @@ public enum CheckpointComponentStatus {
   @JsonCreator
   public static CheckpointComponentStatus fromValue(String value) {
     for (CheckpointComponentStatus b : CheckpointComponentStatus.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<CheckpointComponentStatus> {
+    @Override
+    public CheckpointComponentStatus deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (CheckpointComponentStatus) context.handleUnexpectedToken(CheckpointComponentStatus.class, parser);
+      }
+      String value = parser.getText();
+      for (CheckpointComponentStatus b : CheckpointComponentStatus.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

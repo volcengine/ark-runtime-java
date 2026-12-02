@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * 凭证 auth 类型。按值决定 &#x60;CredentialAuth&#x60; 里哪些字段被使用： - &#x60;mcp_oauth&#x60;：&#x60;mcp_server_url&#x60; + &#x60;access_token&#x60;(w) + 可选 &#x60;expires_at&#x60; / &#x60;refresh&#x60; - &#x60;static_bearer&#x60;：&#x60;mcp_server_url&#x60; + &#x60;token&#x60;(w) - &#x60;mcp_static&#x60;：&#x60;mcp_server_url&#x60; + &#x60;token&#x60;(w)（省略注入配置时使用 bearer） - &#x60;environment_variable&#x60;：&#x60;secret_name&#x60; + &#x60;secret_value&#x60;(w) + &#x60;networking&#x60;
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = CredentialAuthType.Deserializer.class)
 public enum CredentialAuthType {
 
   MCP_OAUTH("mcp_oauth"),
@@ -31,7 +32,10 @@ public enum CredentialAuthType {
 
   ENVIRONMENT_VARIABLE("environment_variable"),
 
-  MCP_STATIC("mcp_static");
+  MCP_STATIC("mcp_static"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -52,10 +56,30 @@ public enum CredentialAuthType {
   @JsonCreator
   public static CredentialAuthType fromValue(String value) {
     for (CredentialAuthType b : CredentialAuthType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<CredentialAuthType> {
+    @Override
+    public CredentialAuthType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (CredentialAuthType) context.handleUnexpectedToken(CredentialAuthType.class, parser);
+      }
+      String value = parser.getText();
+      for (CredentialAuthType b : CredentialAuthType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

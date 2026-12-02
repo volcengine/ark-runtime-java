@@ -23,13 +23,17 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * ValidateCredential 接口的整体校验状态。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ValidationStatus.Deserializer.class)
 public enum ValidationStatus {
 
   VALID("valid"),
 
   INVALID("invalid"),
 
-  UNKNOWN("unknown");
+  UNKNOWN("unknown"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN_VALUE("__ark_unknown__");
 
   private String value;
 
@@ -50,10 +54,30 @@ public enum ValidationStatus {
   @JsonCreator
   public static ValidationStatus fromValue(String value) {
     for (ValidationStatus b : ValidationStatus.values()) {
+      if (b == UNKNOWN_VALUE) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ValidationStatus> {
+    @Override
+    public ValidationStatus deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ValidationStatus) context.handleUnexpectedToken(ValidationStatus.class, parser);
+      }
+      String value = parser.getText();
+      for (ValidationStatus b : ValidationStatus.values()) {
+        if (b == UNKNOWN_VALUE) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_VALUE;
+    }
   }
 }

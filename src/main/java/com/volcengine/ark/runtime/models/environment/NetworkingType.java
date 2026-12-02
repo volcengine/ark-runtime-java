@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * 容器出网策略。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = NetworkingType.Deserializer.class)
 public enum NetworkingType {
 
   UNRESTRICTED("unrestricted"),
 
-  LIMITED("limited");
+  LIMITED("limited"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum NetworkingType {
   @JsonCreator
   public static NetworkingType fromValue(String value) {
     for (NetworkingType b : NetworkingType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<NetworkingType> {
+    @Override
+    public NetworkingType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (NetworkingType) context.handleUnexpectedToken(NetworkingType.class, parser);
+      }
+      String value = parser.getText();
+      for (NetworkingType b : NetworkingType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

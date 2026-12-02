@@ -23,13 +23,17 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Skill 引用类型。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = SkillRefType.Deserializer.class)
 public enum SkillRefType {
 
   CUSTOM("custom"),
 
   SKILL_HUB("skill_hub"),
 
-  ARK("ark");
+  ARK("ark"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -50,10 +54,30 @@ public enum SkillRefType {
   @JsonCreator
   public static SkillRefType fromValue(String value) {
     for (SkillRefType b : SkillRefType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<SkillRefType> {
+    @Override
+    public SkillRefType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (SkillRefType) context.handleUnexpectedToken(SkillRefType.class, parser);
+      }
+      String value = parser.getText();
+      for (SkillRefType b : SkillRefType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

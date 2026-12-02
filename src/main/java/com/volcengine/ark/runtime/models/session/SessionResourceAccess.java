@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * MemoryStore 挂载访问权限。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = SessionResourceAccess.Deserializer.class)
 public enum SessionResourceAccess {
 
   READ_ONLY("read_only"),
 
-  READ_WRITE("read_write");
+  READ_WRITE("read_write"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum SessionResourceAccess {
   @JsonCreator
   public static SessionResourceAccess fromValue(String value) {
     for (SessionResourceAccess b : SessionResourceAccess.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<SessionResourceAccess> {
+    @Override
+    public SessionResourceAccess deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (SessionResourceAccess) context.handleUnexpectedToken(SessionResourceAccess.class, parser);
+      }
+      String value = parser.getText();
+      for (SessionResourceAccess b : SessionResourceAccess.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

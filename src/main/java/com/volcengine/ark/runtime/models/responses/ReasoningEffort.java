@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets ReasoningEffort
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ReasoningEffort.Deserializer.class)
 public enum ReasoningEffort {
 
   NONE("none"),
@@ -37,7 +38,10 @@ public enum ReasoningEffort {
 
   XHIGH("xhigh"),
 
-  MAX("max");
+  MAX("max"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -58,10 +62,30 @@ public enum ReasoningEffort {
   @JsonCreator
   public static ReasoningEffort fromValue(String value) {
     for (ReasoningEffort b : ReasoningEffort.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ReasoningEffort> {
+    @Override
+    public ReasoningEffort deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ReasoningEffort) context.handleUnexpectedToken(ReasoningEffort.class, parser);
+      }
+      String value = parser.getText();
+      for (ReasoningEffort b : ReasoningEffort.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

@@ -23,13 +23,17 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets TextFormatType
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = TextFormatType.Deserializer.class)
 public enum TextFormatType {
 
   TEXT("text"),
 
   JSON_OBJECT("json_object"),
 
-  JSON_SCHEMA("json_schema");
+  JSON_SCHEMA("json_schema"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -50,10 +54,30 @@ public enum TextFormatType {
   @JsonCreator
   public static TextFormatType fromValue(String value) {
     for (TextFormatType b : TextFormatType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<TextFormatType> {
+    @Override
+    public TextFormatType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (TextFormatType) context.handleUnexpectedToken(TextFormatType.class, parser);
+      }
+      String value = parser.getText();
+      for (TextFormatType b : TextFormatType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

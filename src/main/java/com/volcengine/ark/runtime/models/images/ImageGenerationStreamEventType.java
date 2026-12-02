@@ -23,13 +23,17 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Discriminator on &#x60;ImageGenerationStreamEvent.type&#x60;.
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ImageGenerationStreamEventType.Deserializer.class)
 public enum ImageGenerationStreamEventType {
 
   IMAGE_GENERATION_PARTIAL_SUCCEEDED("image_generation.partial_succeeded"),
 
   IMAGE_GENERATION_PARTIAL_FAILED("image_generation.partial_failed"),
 
-  IMAGE_GENERATION_COMPLETED("image_generation.completed");
+  IMAGE_GENERATION_COMPLETED("image_generation.completed"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -50,10 +54,30 @@ public enum ImageGenerationStreamEventType {
   @JsonCreator
   public static ImageGenerationStreamEventType fromValue(String value) {
     for (ImageGenerationStreamEventType b : ImageGenerationStreamEventType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ImageGenerationStreamEventType> {
+    @Override
+    public ImageGenerationStreamEventType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ImageGenerationStreamEventType) context.handleUnexpectedToken(ImageGenerationStreamEventType.class, parser);
+      }
+      String value = parser.getText();
+      for (ImageGenerationStreamEventType b : ImageGenerationStreamEventType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

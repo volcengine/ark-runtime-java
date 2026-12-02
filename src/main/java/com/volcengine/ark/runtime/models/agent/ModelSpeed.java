@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * 模型速度档位。空字符串走默认。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ModelSpeed.Deserializer.class)
 public enum ModelSpeed {
 
   STANDARD("standard"),
 
-  FAST("fast");
+  FAST("fast"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum ModelSpeed {
   @JsonCreator
   public static ModelSpeed fromValue(String value) {
     for (ModelSpeed b : ModelSpeed.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ModelSpeed> {
+    @Override
+    public ModelSpeed deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ModelSpeed) context.handleUnexpectedToken(ModelSpeed.class, parser);
+      }
+      String value = parser.getText();
+      for (ModelSpeed b : ModelSpeed.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

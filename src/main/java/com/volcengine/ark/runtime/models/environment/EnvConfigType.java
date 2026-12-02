@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Environment 运行环境类型。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = EnvConfigType.Deserializer.class)
 public enum EnvConfigType {
 
   CLOUD("cloud"),
 
-  SELF_HOSTED("self_hosted");
+  SELF_HOSTED("self_hosted"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum EnvConfigType {
   @JsonCreator
   public static EnvConfigType fromValue(String value) {
     for (EnvConfigType b : EnvConfigType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<EnvConfigType> {
+    @Override
+    public EnvConfigType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (EnvConfigType) context.handleUnexpectedToken(EnvConfigType.class, parser);
+      }
+      String value = parser.getText();
+      for (EnvConfigType b : EnvConfigType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

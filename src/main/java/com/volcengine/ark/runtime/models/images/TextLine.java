@@ -28,6 +28,8 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({
   TextLine.JSON_PROPERTY_BOUNDING_BOX,
+  TextLine.JSON_PROPERTY_UNROTATED_BOUNDING_BOX,
+  TextLine.JSON_PROPERTY_ROTATION_ANGLE,
   TextLine.JSON_PROPERTY_RUNS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
@@ -35,6 +37,14 @@ public class TextLine {
   public static final String JSON_PROPERTY_BOUNDING_BOX = "bounding_box";
   @javax.annotation.Nullable
   private BoundingBox boundingBox;
+
+  public static final String JSON_PROPERTY_UNROTATED_BOUNDING_BOX = "unrotated_bounding_box";
+  @javax.annotation.Nullable
+  private BoundingBox unrotatedBoundingBox;
+
+  public static final String JSON_PROPERTY_ROTATION_ANGLE = "rotation_angle";
+  @javax.annotation.Nullable
+  private Double rotationAngle;
 
   public static final String JSON_PROPERTY_RUNS = "runs";
   @javax.annotation.Nullable
@@ -66,6 +76,56 @@ public class TextLine {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setBoundingBox(@javax.annotation.Nullable BoundingBox boundingBox) {
     this.boundingBox = boundingBox;
+  }
+
+  public TextLine unrotatedBoundingBox(@javax.annotation.Nullable BoundingBox unrotatedBoundingBox) {
+
+    this.unrotatedBoundingBox = unrotatedBoundingBox;
+    return this;
+  }
+
+  /**
+   * Get unrotatedBoundingBox
+   * @return unrotatedBoundingBox
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_UNROTATED_BOUNDING_BOX, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public BoundingBox getUnrotatedBoundingBox() {
+    return unrotatedBoundingBox;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_UNROTATED_BOUNDING_BOX, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setUnrotatedBoundingBox(@javax.annotation.Nullable BoundingBox unrotatedBoundingBox) {
+    this.unrotatedBoundingBox = unrotatedBoundingBox;
+  }
+
+  public TextLine rotationAngle(@javax.annotation.Nullable Double rotationAngle) {
+
+    this.rotationAngle = rotationAngle;
+    return this;
+  }
+
+  /**
+   * Get rotationAngle
+   * @return rotationAngle
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ROTATION_ANGLE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Double getRotationAngle() {
+    return rotationAngle;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ROTATION_ANGLE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRotationAngle(@javax.annotation.Nullable Double rotationAngle) {
+    this.rotationAngle = rotationAngle;
   }
 
   public TextLine runs(@javax.annotation.Nullable List<TextRun> runs) {
@@ -112,12 +172,14 @@ public class TextLine {
     }
     TextLine textLine = (TextLine) o;
     return Objects.equals(this.boundingBox, textLine.boundingBox) &&
+        Objects.equals(this.unrotatedBoundingBox, textLine.unrotatedBoundingBox) &&
+        Objects.equals(this.rotationAngle, textLine.rotationAngle) &&
         Objects.equals(this.runs, textLine.runs);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(boundingBox, runs);
+    return Objects.hash(boundingBox, unrotatedBoundingBox, rotationAngle, runs);
   }
 
   @Override
@@ -125,6 +187,8 @@ public class TextLine {
     StringBuilder sb = new StringBuilder();
     sb.append("class TextLine {\n");
     sb.append("    boundingBox: ").append(toIndentedString(boundingBox)).append("\n");
+    sb.append("    unrotatedBoundingBox: ").append(toIndentedString(unrotatedBoundingBox)).append("\n");
+    sb.append("    rotationAngle: ").append(toIndentedString(rotationAngle)).append("\n");
     sb.append("    runs: ").append(toIndentedString(runs)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -152,6 +216,14 @@ public class TextLine {
 
     public TextLine.Builder boundingBox(BoundingBox boundingBox) {
       this.instance.boundingBox = boundingBox;
+      return this;
+    }
+    public TextLine.Builder unrotatedBoundingBox(BoundingBox unrotatedBoundingBox) {
+      this.instance.unrotatedBoundingBox = unrotatedBoundingBox;
+      return this;
+    }
+    public TextLine.Builder rotationAngle(Double rotationAngle) {
+      this.instance.rotationAngle = rotationAngle;
       return this;
     }
     public TextLine.Builder runs(List<TextRun> runs) {
@@ -193,6 +265,8 @@ public class TextLine {
   public TextLine.Builder toBuilder() {
     return new TextLine.Builder()
       .boundingBox(getBoundingBox())
+      .unrotatedBoundingBox(getUnrotatedBoundingBox())
+      .rotationAngle(getRotationAngle())
       .runs(getRuns());
   }
 

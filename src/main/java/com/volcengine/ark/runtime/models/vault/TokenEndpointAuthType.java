@@ -23,13 +23,17 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * OAuth token endpoint 客户端鉴权方式。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = TokenEndpointAuthType.Deserializer.class)
 public enum TokenEndpointAuthType {
 
   NONE("none"),
 
   CLIENT_SECRET_BASIC("client_secret_basic"),
 
-  CLIENT_SECRET_POST("client_secret_post");
+  CLIENT_SECRET_POST("client_secret_post"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -50,10 +54,30 @@ public enum TokenEndpointAuthType {
   @JsonCreator
   public static TokenEndpointAuthType fromValue(String value) {
     for (TokenEndpointAuthType b : TokenEndpointAuthType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<TokenEndpointAuthType> {
+    @Override
+    public TokenEndpointAuthType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (TokenEndpointAuthType) context.handleUnexpectedToken(TokenEndpointAuthType.class, parser);
+      }
+      String value = parser.getText();
+      for (TokenEndpointAuthType b : TokenEndpointAuthType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

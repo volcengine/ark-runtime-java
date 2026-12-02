@@ -23,9 +23,13 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Actor 类型。本期恒为 &#x60;user_actor&#x60;。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ActorType.Deserializer.class)
 public enum ActorType {
 
-  USER_ACTOR("user_actor");
+  USER_ACTOR("user_actor"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -46,10 +50,30 @@ public enum ActorType {
   @JsonCreator
   public static ActorType fromValue(String value) {
     for (ActorType b : ActorType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ActorType> {
+    @Override
+    public ActorType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ActorType) context.handleUnexpectedToken(ActorType.class, parser);
+      }
+      String value = parser.getText();
+      for (ActorType b : ActorType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

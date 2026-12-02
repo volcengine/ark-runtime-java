@@ -23,13 +23,17 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Lifecycle status of a file in the storage backend.
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = Status.Deserializer.class)
 public enum Status {
 
   ACTIVE("active"),
 
   PROCESSING("processing"),
 
-  FAILED("failed");
+  FAILED("failed"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -50,10 +54,30 @@ public enum Status {
   @JsonCreator
   public static Status fromValue(String value) {
     for (Status b : Status.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<Status> {
+    @Override
+    public Status deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (Status) context.handleUnexpectedToken(Status.class, parser);
+      }
+      String value = parser.getText();
+      for (Status b : Status.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

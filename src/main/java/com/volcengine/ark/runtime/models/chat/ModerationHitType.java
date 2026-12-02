@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets ModerationHitType
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ModerationHitType.Deserializer.class)
 public enum ModerationHitType {
 
   VIOLENCE("violence"),
 
-  SEVERE_VIOLATION("severe_violation");
+  SEVERE_VIOLATION("severe_violation"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum ModerationHitType {
   @JsonCreator
   public static ModerationHitType fromValue(String value) {
     for (ModerationHitType b : ModerationHitType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ModerationHitType> {
+    @Override
+    public ModerationHitType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ModerationHitType) context.handleUnexpectedToken(ModerationHitType.class, parser);
+      }
+      String value = parser.getText();
+      for (ModerationHitType b : ModerationHitType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

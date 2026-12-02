@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets ImageDetail
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ImageDetail.Deserializer.class)
 public enum ImageDetail {
 
   AUTO("auto"),
@@ -31,7 +32,10 @@ public enum ImageDetail {
 
   LOW("low"),
 
-  XHIGH("xhigh");
+  XHIGH("xhigh"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -52,10 +56,30 @@ public enum ImageDetail {
   @JsonCreator
   public static ImageDetail fromValue(String value) {
     for (ImageDetail b : ImageDetail.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ImageDetail> {
+    @Override
+    public ImageDetail deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ImageDetail) context.handleUnexpectedToken(ImageDetail.class, parser);
+      }
+      String value = parser.getText();
+      for (ImageDetail b : ImageDetail.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

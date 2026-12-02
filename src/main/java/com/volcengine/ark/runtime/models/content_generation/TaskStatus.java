@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Lifecycle state of a content-generation task.
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = TaskStatus.Deserializer.class)
 public enum TaskStatus {
 
   QUEUED("queued"),
@@ -35,7 +36,10 @@ public enum TaskStatus {
 
   FAILED("failed"),
 
-  EXPIRED("expired");
+  EXPIRED("expired"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -56,10 +60,30 @@ public enum TaskStatus {
   @JsonCreator
   public static TaskStatus fromValue(String value) {
     for (TaskStatus b : TaskStatus.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<TaskStatus> {
+    @Override
+    public TaskStatus deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (TaskStatus) context.handleUnexpectedToken(TaskStatus.class, parser);
+      }
+      String value = parser.getText();
+      for (TaskStatus b : TaskStatus.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

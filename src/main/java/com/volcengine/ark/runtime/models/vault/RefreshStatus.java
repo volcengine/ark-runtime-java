@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * ValidateCredential 接口的 refresh 结果状态。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = RefreshStatus.Deserializer.class)
 public enum RefreshStatus {
 
   SUCCEEDED("succeeded"),
@@ -31,7 +32,10 @@ public enum RefreshStatus {
 
   CONNECT_ERROR("connect_error"),
 
-  NO_REFRESH_TOKEN("no_refresh_token");
+  NO_REFRESH_TOKEN("no_refresh_token"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -52,10 +56,30 @@ public enum RefreshStatus {
   @JsonCreator
   public static RefreshStatus fromValue(String value) {
     for (RefreshStatus b : RefreshStatus.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<RefreshStatus> {
+    @Override
+    public RefreshStatus deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (RefreshStatus) context.handleUnexpectedToken(RefreshStatus.class, parser);
+      }
+      String value = parser.getText();
+      for (RefreshStatus b : RefreshStatus.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }
