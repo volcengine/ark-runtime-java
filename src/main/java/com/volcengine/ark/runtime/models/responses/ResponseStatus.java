@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets ResponseStatus
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ResponseStatus.Deserializer.class)
 public enum ResponseStatus {
 
   IN_PROGRESS("in_progress"),
@@ -31,7 +32,10 @@ public enum ResponseStatus {
 
   INCOMPLETE("incomplete"),
 
-  FAILED("failed");
+  FAILED("failed"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -52,10 +56,30 @@ public enum ResponseStatus {
   @JsonCreator
   public static ResponseStatus fromValue(String value) {
     for (ResponseStatus b : ResponseStatus.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ResponseStatus> {
+    @Override
+    public ResponseStatus deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ResponseStatus) context.handleUnexpectedToken(ResponseStatus.class, parser);
+      }
+      String value = parser.getText();
+      for (ResponseStatus b : ResponseStatus.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

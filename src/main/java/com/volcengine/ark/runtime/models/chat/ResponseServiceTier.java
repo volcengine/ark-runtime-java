@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets ResponseServiceTier
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ResponseServiceTier.Deserializer.class)
 public enum ResponseServiceTier {
 
   DEFAULT("default"),
@@ -31,7 +32,10 @@ public enum ResponseServiceTier {
 
   FAST("fast"),
 
-  FLEX("flex");
+  FLEX("flex"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -52,10 +56,30 @@ public enum ResponseServiceTier {
   @JsonCreator
   public static ResponseServiceTier fromValue(String value) {
     for (ResponseServiceTier b : ResponseServiceTier.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ResponseServiceTier> {
+    @Override
+    public ResponseServiceTier deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ResponseServiceTier) context.handleUnexpectedToken(ResponseServiceTier.class, parser);
+      }
+      String value = parser.getText();
+      for (ResponseServiceTier b : ResponseServiceTier.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

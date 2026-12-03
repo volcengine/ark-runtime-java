@@ -23,9 +23,13 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * MCP Server 类型。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = MCPServerType.Deserializer.class)
 public enum MCPServerType {
 
-  URL("url");
+  URL("url"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -46,10 +50,30 @@ public enum MCPServerType {
   @JsonCreator
   public static MCPServerType fromValue(String value) {
     for (MCPServerType b : MCPServerType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<MCPServerType> {
+    @Override
+    public MCPServerType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (MCPServerType) context.handleUnexpectedToken(MCPServerType.class, parser);
+      }
+      String value = parser.getText();
+      for (MCPServerType b : MCPServerType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

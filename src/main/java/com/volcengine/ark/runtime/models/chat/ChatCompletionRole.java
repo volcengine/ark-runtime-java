@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets ChatCompletionRole
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ChatCompletionRole.Deserializer.class)
 public enum ChatCompletionRole {
 
   USER("user"),
@@ -31,7 +32,10 @@ public enum ChatCompletionRole {
 
   ASSISTANT("assistant"),
 
-  TOOL("tool");
+  TOOL("tool"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -52,10 +56,30 @@ public enum ChatCompletionRole {
   @JsonCreator
   public static ChatCompletionRole fromValue(String value) {
     for (ChatCompletionRole b : ChatCompletionRole.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ChatCompletionRole> {
+    @Override
+    public ChatCompletionRole deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ChatCompletionRole) context.handleUnexpectedToken(ChatCompletionRole.class, parser);
+      }
+      String value = parser.getText();
+      for (ChatCompletionRole b : ChatCompletionRole.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

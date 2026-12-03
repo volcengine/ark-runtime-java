@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets CacheMode
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = CacheMode.Deserializer.class)
 public enum CacheMode {
 
   DISABLED("disabled"),
 
-  ENABLED("enabled");
+  ENABLED("enabled"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum CacheMode {
   @JsonCreator
   public static CacheMode fromValue(String value) {
     for (CacheMode b : CacheMode.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<CacheMode> {
+    @Override
+    public CacheMode deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (CacheMode) context.handleUnexpectedToken(CacheMode.class, parser);
+      }
+      String value = parser.getText();
+      for (CacheMode b : CacheMode.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

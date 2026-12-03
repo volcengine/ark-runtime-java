@@ -32,7 +32,9 @@ import java.util.Objects;
   TextStyle.JSON_PROPERTY_UNDERLINE,
   TextStyle.JSON_PROPERTY_STRIKETHROUGH,
   TextStyle.JSON_PROPERTY_SHADOW,
-  TextStyle.JSON_PROPERTY_TRANSLUCENT
+  TextStyle.JSON_PROPERTY_TRANSLUCENT,
+  TextStyle.JSON_PROPERTY_FONT_SIZE,
+  TextStyle.JSON_PROPERTY_LETTER_SPACING
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class TextStyle {
@@ -67,6 +69,14 @@ public class TextStyle {
   public static final String JSON_PROPERTY_TRANSLUCENT = "translucent";
   @javax.annotation.Nullable
   private Boolean translucent;
+
+  public static final String JSON_PROPERTY_FONT_SIZE = "font_size";
+  @javax.annotation.Nullable
+  private Double fontSize;
+
+  public static final String JSON_PROPERTY_LETTER_SPACING = "letter_spacing";
+  @javax.annotation.Nullable
+  private Double letterSpacing;
 
   public TextStyle() {
   }
@@ -271,6 +281,56 @@ public class TextStyle {
     this.translucent = translucent;
   }
 
+  public TextStyle fontSize(@javax.annotation.Nullable Double fontSize) {
+
+    this.fontSize = fontSize;
+    return this;
+  }
+
+  /**
+   * Estimated font size in pixels, fitted once per line and shared by its runs. Omitted when unavailable.
+   * @return fontSize
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_FONT_SIZE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Double getFontSize() {
+    return fontSize;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FONT_SIZE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setFontSize(@javax.annotation.Nullable Double fontSize) {
+    this.fontSize = fontSize;
+  }
+
+  public TextStyle letterSpacing(@javax.annotation.Nullable Double letterSpacing) {
+
+    this.letterSpacing = letterSpacing;
+    return this;
+  }
+
+  /**
+   * Estimated spacing between characters in pixels, fitted once per line and shared by its runs. Omitted when unavailable.
+   * @return letterSpacing
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_LETTER_SPACING, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Double getLetterSpacing() {
+    return letterSpacing;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_LETTER_SPACING, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setLetterSpacing(@javax.annotation.Nullable Double letterSpacing) {
+    this.letterSpacing = letterSpacing;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -288,12 +348,14 @@ public class TextStyle {
         Objects.equals(this.underline, textStyle.underline) &&
         Objects.equals(this.strikethrough, textStyle.strikethrough) &&
         Objects.equals(this.shadow, textStyle.shadow) &&
-        Objects.equals(this.translucent, textStyle.translucent);
+        Objects.equals(this.translucent, textStyle.translucent) &&
+        Objects.equals(this.fontSize, textStyle.fontSize) &&
+        Objects.equals(this.letterSpacing, textStyle.letterSpacing);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(similarFontFamily, foregroundColor, bold, italic, underline, strikethrough, shadow, translucent);
+    return Objects.hash(similarFontFamily, foregroundColor, bold, italic, underline, strikethrough, shadow, translucent, fontSize, letterSpacing);
   }
 
   @Override
@@ -308,6 +370,8 @@ public class TextStyle {
     sb.append("    strikethrough: ").append(toIndentedString(strikethrough)).append("\n");
     sb.append("    shadow: ").append(toIndentedString(shadow)).append("\n");
     sb.append("    translucent: ").append(toIndentedString(translucent)).append("\n");
+    sb.append("    fontSize: ").append(toIndentedString(fontSize)).append("\n");
+    sb.append("    letterSpacing: ").append(toIndentedString(letterSpacing)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -364,6 +428,14 @@ public class TextStyle {
       this.instance.translucent = translucent;
       return this;
     }
+    public TextStyle.Builder fontSize(Double fontSize) {
+      this.instance.fontSize = fontSize;
+      return this;
+    }
+    public TextStyle.Builder letterSpacing(Double letterSpacing) {
+      this.instance.letterSpacing = letterSpacing;
+      return this;
+    }
 
 
     /**
@@ -405,7 +477,9 @@ public class TextStyle {
       .underline(getUnderline())
       .strikethrough(getStrikethrough())
       .shadow(getShadow())
-      .translucent(getTranslucent());
+      .translucent(getTranslucent())
+      .fontSize(getFontSize())
+      .letterSpacing(getLetterSpacing());
   }
 
 

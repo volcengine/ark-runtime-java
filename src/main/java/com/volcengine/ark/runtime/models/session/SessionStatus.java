@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Session runtime 状态。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = SessionStatus.Deserializer.class)
 public enum SessionStatus {
 
   IDLE("idle"),
@@ -37,7 +38,10 @@ public enum SessionStatus {
 
   FAILED("failed"),
 
-  UPGRADING("upgrading");
+  UPGRADING("upgrading"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -58,10 +62,30 @@ public enum SessionStatus {
   @JsonCreator
   public static SessionStatus fromValue(String value) {
     for (SessionStatus b : SessionStatus.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<SessionStatus> {
+    @Override
+    public SessionStatus deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (SessionStatus) context.handleUnexpectedToken(SessionStatus.class, parser);
+      }
+      String value = parser.getText();
+      for (SessionStatus b : SessionStatus.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

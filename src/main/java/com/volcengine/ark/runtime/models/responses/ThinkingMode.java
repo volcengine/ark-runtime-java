@@ -23,13 +23,17 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets ThinkingMode
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ThinkingMode.Deserializer.class)
 public enum ThinkingMode {
 
   ENABLED("enabled"),
 
   DISABLED("disabled"),
 
-  AUTO("auto");
+  AUTO("auto"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -50,10 +54,30 @@ public enum ThinkingMode {
   @JsonCreator
   public static ThinkingMode fromValue(String value) {
     for (ThinkingMode b : ThinkingMode.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ThinkingMode> {
+    @Override
+    public ThinkingMode deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ThinkingMode) context.handleUnexpectedToken(ThinkingMode.class, parser);
+      }
+      String value = parser.getText();
+      for (ThinkingMode b : ThinkingMode.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

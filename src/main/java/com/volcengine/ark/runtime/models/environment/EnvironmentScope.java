@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Environment 作用域。一期未启用；仅协议占位。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = EnvironmentScope.Deserializer.class)
 public enum EnvironmentScope {
 
   ORGANIZATION("organization"),
 
-  ACCOUNT("account");
+  ACCOUNT("account"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum EnvironmentScope {
   @JsonCreator
   public static EnvironmentScope fromValue(String value) {
     for (EnvironmentScope b : EnvironmentScope.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<EnvironmentScope> {
+    @Override
+    public EnvironmentScope deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (EnvironmentScope) context.handleUnexpectedToken(EnvironmentScope.class, parser);
+      }
+      String value = parser.getText();
+      for (EnvironmentScope b : EnvironmentScope.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

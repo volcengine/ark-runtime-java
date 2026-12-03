@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Accepted target languages in the dubbing validator.
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = TargetLanguage.Deserializer.class)
 public enum TargetLanguage {
 
   ZH("zh"),
@@ -83,7 +84,10 @@ public enum TargetLanguage {
 
   RO("ro"),
 
-  HI("hi");
+  HI("hi"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -104,10 +108,30 @@ public enum TargetLanguage {
   @JsonCreator
   public static TargetLanguage fromValue(String value) {
     for (TargetLanguage b : TargetLanguage.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<TargetLanguage> {
+    @Override
+    public TargetLanguage deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (TargetLanguage) context.handleUnexpectedToken(TargetLanguage.class, parser);
+      }
+      String value = parser.getText();
+      for (TargetLanguage b : TargetLanguage.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

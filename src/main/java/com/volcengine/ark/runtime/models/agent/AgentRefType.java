@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * 多 Agent 引用类型。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = AgentRefType.Deserializer.class)
 public enum AgentRefType {
 
   AGENT("agent"),
 
-  SELF("self");
+  SELF("self"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum AgentRefType {
   @JsonCreator
   public static AgentRefType fromValue(String value) {
     for (AgentRefType b : AgentRefType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<AgentRefType> {
+    @Override
+    public AgentRefType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (AgentRefType) context.handleUnexpectedToken(AgentRefType.class, parser);
+      }
+      String value = parser.getText();
+      for (AgentRefType b : AgentRefType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

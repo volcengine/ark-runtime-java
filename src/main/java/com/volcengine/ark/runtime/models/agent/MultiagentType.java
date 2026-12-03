@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * 多 Agent 拓扑类型。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = MultiagentType.Deserializer.class)
 public enum MultiagentType {
 
   COORDINATOR("coordinator"),
 
-  MULTIAGENT_20261001("multiagent_20261001");
+  MULTIAGENT_20261001("multiagent_20261001"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum MultiagentType {
   @JsonCreator
   public static MultiagentType fromValue(String value) {
     for (MultiagentType b : MultiagentType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<MultiagentType> {
+    @Override
+    public MultiagentType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (MultiagentType) context.handleUnexpectedToken(MultiagentType.class, parser);
+      }
+      String value = parser.getText();
+      for (MultiagentType b : MultiagentType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Actual background of a generated image; never the request-only auto value.
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = OutputBackground.Deserializer.class)
 public enum OutputBackground {
 
   OPAQUE("opaque"),
 
-  TRANSPARENT("transparent");
+  TRANSPARENT("transparent"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum OutputBackground {
   @JsonCreator
   public static OutputBackground fromValue(String value) {
     for (OutputBackground b : OutputBackground.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<OutputBackground> {
+    @Override
+    public OutputBackground deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (OutputBackground) context.handleUnexpectedToken(OutputBackground.class, parser);
+      }
+      String value = parser.getText();
+      for (OutputBackground b : OutputBackground.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

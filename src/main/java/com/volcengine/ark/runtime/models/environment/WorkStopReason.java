@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Work 停止原因。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = WorkStopReason.Deserializer.class)
 public enum WorkStopReason {
 
   LEASE_EXPIRED("lease_expired"),
@@ -35,7 +36,10 @@ public enum WorkStopReason {
 
   COMPLETED("completed"),
 
-  OTHERS("others");
+  OTHERS("others"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -56,10 +60,30 @@ public enum WorkStopReason {
   @JsonCreator
   public static WorkStopReason fromValue(String value) {
     for (WorkStopReason b : WorkStopReason.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<WorkStopReason> {
+    @Override
+    public WorkStopReason deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (WorkStopReason) context.handleUnexpectedToken(WorkStopReason.class, parser);
+      }
+      String value = parser.getText();
+      for (WorkStopReason b : WorkStopReason.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

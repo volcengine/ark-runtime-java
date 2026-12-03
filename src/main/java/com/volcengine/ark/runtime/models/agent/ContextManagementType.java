@@ -23,9 +23,13 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Agent 上下文管理策略类型。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = ContextManagementType.Deserializer.class)
 public enum ContextManagementType {
 
-  COMPACTION("compaction");
+  COMPACTION("compaction"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -46,10 +50,30 @@ public enum ContextManagementType {
   @JsonCreator
   public static ContextManagementType fromValue(String value) {
     for (ContextManagementType b : ContextManagementType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<ContextManagementType> {
+    @Override
+    public ContextManagementType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (ContextManagementType) context.handleUnexpectedToken(ContextManagementType.class, parser);
+      }
+      String value = parser.getText();
+      for (ContextManagementType b : ContextManagementType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

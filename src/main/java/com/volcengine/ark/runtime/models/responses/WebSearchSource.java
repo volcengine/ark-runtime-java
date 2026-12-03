@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets WebSearchSource
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = WebSearchSource.Deserializer.class)
 public enum WebSearchSource {
 
   TOUTIAO("toutiao"),
@@ -33,7 +34,10 @@ public enum WebSearchSource {
 
   SEARCH_ENGINE("search_engine"),
 
-  DOUBAO("doubao");
+  DOUBAO("doubao"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -54,10 +58,30 @@ public enum WebSearchSource {
   @JsonCreator
   public static WebSearchSource fromValue(String value) {
     for (WebSearchSource b : WebSearchSource.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<WebSearchSource> {
+    @Override
+    public WebSearchSource deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (WebSearchSource) context.handleUnexpectedToken(WebSearchSource.class, parser);
+      }
+      String value = parser.getText();
+      for (WebSearchSource b : WebSearchSource.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }

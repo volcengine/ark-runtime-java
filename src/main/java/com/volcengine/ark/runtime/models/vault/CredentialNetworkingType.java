@@ -23,11 +23,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * environment_variable 凭证的注入网络策略。
  */
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = CredentialNetworkingType.Deserializer.class)
 public enum CredentialNetworkingType {
 
   UNRESTRICTED("unrestricted"),
 
-  LIMITED("limited");
+  LIMITED("limited"),
+
+  // SDK-only fallback for forward-compatible response decoding.
+  UNKNOWN("__ark_unknown__");
 
   private String value;
 
@@ -48,10 +52,30 @@ public enum CredentialNetworkingType {
   @JsonCreator
   public static CredentialNetworkingType fromValue(String value) {
     for (CredentialNetworkingType b : CredentialNetworkingType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
     }
     throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<CredentialNetworkingType> {
+    @Override
+    public CredentialNetworkingType deserialize(
+        com.fasterxml.jackson.core.JsonParser parser,
+        com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+      if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+        return (CredentialNetworkingType) context.handleUnexpectedToken(CredentialNetworkingType.class, parser);
+      }
+      String value = parser.getText();
+      for (CredentialNetworkingType b : CredentialNetworkingType.values()) {
+        if (b == UNKNOWN) continue;
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN;
+    }
   }
 }
