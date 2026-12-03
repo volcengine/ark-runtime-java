@@ -452,6 +452,12 @@ public interface ArkApi {
     @GET("/api/v3/sessions/{sessionId}/events/stream")
     Call<ResponseBody> streamSessionEvents(@Path("sessionId") String sessionId, @HeaderMap Map<String, String> customHeaders);
 
+    @Streaming
+    @GET("/api/v3/sessions/{sessionId}/events/stream")
+    Call<ResponseBody> streamSessionEvents(@Path("sessionId") String sessionId,
+                                           @Query("event_deltas") List<String> eventDeltas,
+                                           @HeaderMap Map<String, String> customHeaders);
+
     @GET("/api/v3/sessions/{sessionId}/events")
     Single<ListSessionEventsResponse> listSessionEvents(@Path("sessionId") String sessionId,
                                                         @Query("created_at[gt]") String createdAtGt,
@@ -493,6 +499,13 @@ public interface ArkApi {
     @GET("/api/v3/sessions/{sessionId}/threads/{threadId}/stream")
     Call<ResponseBody> streamSessionThreadEvents(@Path("sessionId") String sessionId,
                                                  @Path("threadId") String threadId,
+                                                 @HeaderMap Map<String, String> customHeaders);
+
+    @Streaming
+    @GET("/api/v3/sessions/{sessionId}/threads/{threadId}/stream")
+    Call<ResponseBody> streamSessionThreadEvents(@Path("sessionId") String sessionId,
+                                                 @Path("threadId") String threadId,
+                                                 @Query("event_deltas") List<String> eventDeltas,
                                                  @HeaderMap Map<String, String> customHeaders);
 
 }

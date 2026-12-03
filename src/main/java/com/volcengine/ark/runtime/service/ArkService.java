@@ -939,6 +939,18 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
     }
 
     /**
+     * Open the session's SSE event stream with the {@code event_deltas}
+     * opt-in whitelist ({@code agent.message} / {@code agent.thinking}).
+     * Whitelisted types additionally emit {@code event_start} /
+     * {@code event_delta} preview frames — decode them with Jackson into
+     * {@link com.volcengine.ark.runtime.models.session.ManagedAgentsStreamPreviewEvent}.
+     * Pass {@code null} for the plain buffered-event stream.
+     */
+    public Call<ResponseBody> streamSessionEvents(String sessionId, List<String> eventDeltas) {
+        return api.streamSessionEvents(sessionId, eventDeltas, new HashMap<>());
+    }
+
+    /**
      * List historical session events. The response wraps the wire body
      * with a typed events list —
      * {@link ListSessionEventsResponse#getEvents()} returns
@@ -1010,6 +1022,16 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
      */
     public Call<ResponseBody> streamSessionThreadEvents(String sessionId, String threadId) {
         return api.streamSessionThreadEvents(sessionId, threadId, new HashMap<>());
+    }
+
+    /**
+     * Thread-scoped variant of {@link #streamSessionEvents(String, List)} —
+     * {@code event_deltas} opts into {@code event_start} / {@code event_delta}
+     * preview frames.
+     */
+    public Call<ResponseBody> streamSessionThreadEvents(String sessionId, String threadId,
+                                                        List<String> eventDeltas) {
+        return api.streamSessionThreadEvents(sessionId, threadId, eventDeltas, new HashMap<>());
     }
 
     public static class Builder {
