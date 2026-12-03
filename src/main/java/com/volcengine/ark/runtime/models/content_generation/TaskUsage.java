@@ -26,6 +26,7 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({
   TaskUsage.JSON_PROPERTY_COMPLETION_TOKENS,
+  TaskUsage.JSON_PROPERTY_COMPLETION_TOKENS_DETAILS,
   TaskUsage.JSON_PROPERTY_TOTAL_TOKENS,
   TaskUsage.JSON_PROPERTY_TOOL_USAGE
 })
@@ -34,6 +35,10 @@ public class TaskUsage {
   public static final String JSON_PROPERTY_COMPLETION_TOKENS = "completion_tokens";
   @javax.annotation.Nonnull
   private Long completionTokens;
+
+  public static final String JSON_PROPERTY_COMPLETION_TOKENS_DETAILS = "completion_tokens_details";
+  @javax.annotation.Nullable
+  private CompletionTokensDetails completionTokensDetails;
 
   public static final String JSON_PROPERTY_TOTAL_TOKENS = "total_tokens";
   @javax.annotation.Nonnull
@@ -69,6 +74,31 @@ public class TaskUsage {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setCompletionTokens(@javax.annotation.Nonnull Long completionTokens) {
     this.completionTokens = completionTokens;
+  }
+
+  public TaskUsage completionTokensDetails(@javax.annotation.Nullable CompletionTokensDetails completionTokensDetails) {
+
+    this.completionTokensDetails = completionTokensDetails;
+    return this;
+  }
+
+  /**
+   * Geometry / texture breakdown of &#x60;completion_tokens&#x60;, returned by 3D generation tasks. The two parts add up to &#x60;completion_tokens&#x60;.
+   * @return completionTokensDetails
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_COMPLETION_TOKENS_DETAILS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public CompletionTokensDetails getCompletionTokensDetails() {
+    return completionTokensDetails;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_COMPLETION_TOKENS_DETAILS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCompletionTokensDetails(@javax.annotation.Nullable CompletionTokensDetails completionTokensDetails) {
+    this.completionTokensDetails = completionTokensDetails;
   }
 
   public TaskUsage totalTokens(@javax.annotation.Nonnull Long totalTokens) {
@@ -132,13 +162,14 @@ public class TaskUsage {
     }
     TaskUsage taskUsage = (TaskUsage) o;
     return Objects.equals(this.completionTokens, taskUsage.completionTokens) &&
+        Objects.equals(this.completionTokensDetails, taskUsage.completionTokensDetails) &&
         Objects.equals(this.totalTokens, taskUsage.totalTokens) &&
         Objects.equals(this.toolUsage, taskUsage.toolUsage);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(completionTokens, totalTokens, toolUsage);
+    return Objects.hash(completionTokens, completionTokensDetails, totalTokens, toolUsage);
   }
 
   @Override
@@ -146,6 +177,7 @@ public class TaskUsage {
     StringBuilder sb = new StringBuilder();
     sb.append("class TaskUsage {\n");
     sb.append("    completionTokens: ").append(toIndentedString(completionTokens)).append("\n");
+    sb.append("    completionTokensDetails: ").append(toIndentedString(completionTokensDetails)).append("\n");
     sb.append("    totalTokens: ").append(toIndentedString(totalTokens)).append("\n");
     sb.append("    toolUsage: ").append(toIndentedString(toolUsage)).append("\n");
     sb.append("}");
@@ -174,6 +206,10 @@ public class TaskUsage {
 
     public TaskUsage.Builder completionTokens(Long completionTokens) {
       this.instance.completionTokens = completionTokens;
+      return this;
+    }
+    public TaskUsage.Builder completionTokensDetails(CompletionTokensDetails completionTokensDetails) {
+      this.instance.completionTokensDetails = completionTokensDetails;
       return this;
     }
     public TaskUsage.Builder totalTokens(Long totalTokens) {
@@ -219,6 +255,7 @@ public class TaskUsage {
   public TaskUsage.Builder toBuilder() {
     return new TaskUsage.Builder()
       .completionTokens(getCompletionTokens())
+      .completionTokensDetails(getCompletionTokensDetails())
       .totalTokens(getTotalTokens())
       .toolUsage(getToolUsage());
   }
