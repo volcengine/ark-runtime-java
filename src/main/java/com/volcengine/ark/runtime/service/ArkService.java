@@ -505,10 +505,26 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
 
     @Override
     public FileObject uploadFile(FileCreateRequest request, java.io.File file) {
+        if (request == null) {
+            throw new IllegalArgumentException("request is required");
+        }
+        if (request.getPurpose() == null) {
+            throw new IllegalArgumentException("purpose is required");
+        }
+        if (request.getUrl() != null && request.getUrl().trim().isEmpty()) {
+            throw new IllegalArgumentException("url must not be blank");
+        }
+        if ((file == null) == (request.getUrl() == null)) {
+            throw new IllegalArgumentException("Exactly one of file or url must be provided");
+        }
         Map<String, String> headers = new HashMap<>();
 
-        okhttp3.RequestBody fileBody = okhttp3.RequestBody.create(okhttp3.MediaType.parse("application/octet-stream"), file);
-        okhttp3.MultipartBody.Part filePart = okhttp3.MultipartBody.Part.createFormData("file", file.getName(), fileBody);
+        okhttp3.MultipartBody.Part filePart = null;
+        if (file != null) {
+            okhttp3.RequestBody fileBody = okhttp3.RequestBody.create(
+                    okhttp3.MediaType.parse("application/octet-stream"), file);
+            filePart = okhttp3.MultipartBody.Part.createFormData("file", file.getName(), fileBody);
+        }
 
         okhttp3.RequestBody purposeBody = okhttp3.RequestBody.create(
             okhttp3.MediaType.parse("text/plain"), request.getPurpose().getValue());

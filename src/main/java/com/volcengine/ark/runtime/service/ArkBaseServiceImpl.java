@@ -75,6 +75,12 @@ public interface ArkBaseServiceImpl {
 
     ListInputItemsResponse listResponseInputItems(ListInputItemsRequest request);
 
+    /** Upload from an HTTP(S) URL or TOS URI, with no local file content. */
+    default FileObject uploadFile(FileCreateRequest request) {
+        return uploadFile(request, null);
+    }
+
+    /** Upload exactly one source: a local file or the URL in request. */
     FileObject uploadFile(FileCreateRequest request, java.io.File file);
 
     FileObject retrieveFile(String fileId);
