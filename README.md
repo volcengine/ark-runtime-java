@@ -10,14 +10,14 @@ The official Java library for accessing ModelArk on Volcengine and BytePlus. It 
 <dependency>
     <groupId>com.volcengine</groupId>
     <artifactId>ark-runtime</artifactId>
-    <version>0.23.0</version>
+    <version>0.24.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'com.volcengine:ark-runtime:0.23.0'
+implementation 'com.volcengine:ark-runtime:0.24.0'
 ```
 
 ## Choose Volcengine or BytePlus
@@ -264,3 +264,35 @@ service.shutdownExecutor();
 This project is licensed under the Apache License 2.0. See [LICENSE](./LICENSE).
 For third-party open-source software notices, see
 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
+### File uploads
+
+Use `com.volcengine.ark.runtime.models.file.*` with this SDK. The older channel
+SDK's `model.files.UploadFileRequest` / `FileMeta` types are not interchangeable
+with `FileCreateRequest` / `FileObject`.
+
+```java
+// Local binary upload (the existing two-argument API).
+FileObject local = service.uploadFile(
+        FileCreateRequest.builder().purpose(Purpose.USER_DATA).build(),
+        new java.io.File("video.mp4"));
+
+// HTTP(S) URL import; a tos:// URI uses the same one-argument API.
+FileObject remote = service.uploadFile(FileCreateRequest.builder()
+        .purpose(Purpose.USER_DATA)
+        .url("https://example.com/video.mp4")
+        .tos(TosStorage.builder().bucket("my-bucket").prefix("ark-files/").build())
+        .build());
+```
+
+Provide exactly one source: a local file or `request.url`. URL imports require
+an accessible source and an authorized destination TOS bucket. The SDK sends the
+URL to the service; it does not download the source locally. The two-argument
+form also accepts `null` for the file when `request.url` is set.
+
+See [FileUrlUploadExample](examples/volc/src/main/java/com/volcengine/ark/runtime/examples/volc/FileUrlUploadExample.java)
+for HTTP(S) and TOS URI imports, optional video preprocessing via `ARK_MODEL`,
+and polling the resulting file status. The current generated `Video` model has
+`model` and `fps`; the legacy example's `maxVideoTokens` and `minFrames` setters
+are not available in this SDK. The new overload and example require version `0.24.0` or later. Before that
+version is published, build and install this revision locally with `mvn install`.
