@@ -16,10 +16,14 @@
 
 package com.volcengine.ark.runtime.models.environment;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -30,9 +34,13 @@ import java.util.Objects;
   EnvConfig.JSON_PROPERTY_TYPE,
   EnvConfig.JSON_PROPERTY_NETWORKING,
   EnvConfig.JSON_PROPERTY_PACKAGES,
+  EnvConfig.JSON_PROPERTY_TEMPLATE_ID,
+  EnvConfig.JSON_PROPERTY_BUILD_SCRIPT,
+  EnvConfig.JSON_PROPERTY_SPEC,
   EnvConfig.JSON_PROPERTY_ENV,
   EnvConfig.JSON_PROPERTY_SETUP_SCRIPT,
-  EnvConfig.JSON_PROPERTY_TOS
+  EnvConfig.JSON_PROPERTY_TOS,
+  EnvConfig.JSON_PROPERTY_MOUNTS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class EnvConfig {
@@ -48,6 +56,53 @@ public class EnvConfig {
   @javax.annotation.Nullable
   private PackagesConfig packages;
 
+  /**
+   * 逻辑基础镜像模板，支持 base 和 browser。
+   */
+  public enum TemplateIdEnum {
+    BASE(String.valueOf("base")),
+
+    BROWSER(String.valueOf("browser"));
+
+    private String value;
+
+    TemplateIdEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static TemplateIdEnum fromValue(String value) {
+      for (TemplateIdEnum b : TemplateIdEnum.values()) {
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_TEMPLATE_ID = "template_id";
+  @javax.annotation.Nullable
+  private TemplateIdEnum templateId;
+
+  public static final String JSON_PROPERTY_BUILD_SCRIPT = "build_script";
+  @javax.annotation.Nullable
+  private String buildScript;
+
+  public static final String JSON_PROPERTY_SPEC = "spec";
+  @javax.annotation.Nullable
+  private String spec;
+
   public static final String JSON_PROPERTY_ENV = "env";
   @javax.annotation.Nullable
   private Map<String, String> env;
@@ -59,6 +114,10 @@ public class EnvConfig {
   public static final String JSON_PROPERTY_TOS = "tos";
   @javax.annotation.Nullable
   private TosConfig tos;
+
+  public static final String JSON_PROPERTY_MOUNTS = "mounts";
+  @javax.annotation.Nullable
+  private List<TosMount> mounts;
 
   public EnvConfig() {
   }
@@ -136,6 +195,81 @@ public class EnvConfig {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setPackages(@javax.annotation.Nullable PackagesConfig packages) {
     this.packages = packages;
+  }
+
+  public EnvConfig templateId(@javax.annotation.Nullable TemplateIdEnum templateId) {
+
+    this.templateId = templateId;
+    return this;
+  }
+
+  /**
+   * 逻辑基础镜像模板，支持 base 和 browser。
+   * @return templateId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public TemplateIdEnum getTemplateId() {
+    return templateId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTemplateId(@javax.annotation.Nullable TemplateIdEnum templateId) {
+    this.templateId = templateId;
+  }
+
+  public EnvConfig buildScript(@javax.annotation.Nullable String buildScript) {
+
+    this.buildScript = buildScript;
+    return this;
+  }
+
+  /**
+   * 安装依赖后执行的构建脚本。
+   * @return buildScript
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_BUILD_SCRIPT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getBuildScript() {
+    return buildScript;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_BUILD_SCRIPT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setBuildScript(@javax.annotation.Nullable String buildScript) {
+    this.buildScript = buildScript;
+  }
+
+  public EnvConfig spec(@javax.annotation.Nullable String spec) {
+
+    this.spec = spec;
+    return this;
+  }
+
+  /**
+   * 创建时支持 1x、2x、4x、8x，缺省使用 1x。存量环境可返回较大规格。
+   * @return spec
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SPEC, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getSpec() {
+    return spec;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SPEC, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSpec(@javax.annotation.Nullable String spec) {
+    this.spec = spec;
   }
 
   public EnvConfig env(@javax.annotation.Nullable Map<String, String> env) {
@@ -221,6 +355,39 @@ public class EnvConfig {
     this.tos = tos;
   }
 
+  public EnvConfig mounts(@javax.annotation.Nullable List<TosMount> mounts) {
+
+    this.mounts = mounts;
+    return this;
+  }
+
+  public EnvConfig addMountsItem(TosMount mountsItem) {
+    if (this.mounts == null) {
+      this.mounts = new ArrayList<>();
+    }
+    this.mounts.add(mountsItem);
+    return this;
+  }
+
+  /**
+   * cloud Environment 的客户 TOS 挂载；最多一项，更新时省略保留、[] 清空。
+   * @return mounts
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_MOUNTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.NON_NULL)
+
+  public List<TosMount> getMounts() {
+    return mounts;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_MOUNTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.NON_NULL)
+  public void setMounts(@javax.annotation.Nullable List<TosMount> mounts) {
+    this.mounts = mounts;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -234,14 +401,18 @@ public class EnvConfig {
     return Objects.equals(this.type, envConfig.type) &&
         Objects.equals(this.networking, envConfig.networking) &&
         Objects.equals(this.packages, envConfig.packages) &&
+        Objects.equals(this.templateId, envConfig.templateId) &&
+        Objects.equals(this.buildScript, envConfig.buildScript) &&
+        Objects.equals(this.spec, envConfig.spec) &&
         Objects.equals(this.env, envConfig.env) &&
         Objects.equals(this.setupScript, envConfig.setupScript) &&
-        Objects.equals(this.tos, envConfig.tos);
+        Objects.equals(this.tos, envConfig.tos) &&
+        Objects.equals(this.mounts, envConfig.mounts);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, networking, packages, env, setupScript, tos);
+    return Objects.hash(type, networking, packages, templateId, buildScript, spec, env, setupScript, tos, mounts);
   }
 
   @Override
@@ -251,9 +422,13 @@ public class EnvConfig {
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    networking: ").append(toIndentedString(networking)).append("\n");
     sb.append("    packages: ").append(toIndentedString(packages)).append("\n");
+    sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
+    sb.append("    buildScript: ").append(toIndentedString(buildScript)).append("\n");
+    sb.append("    spec: ").append(toIndentedString(spec)).append("\n");
     sb.append("    env: ").append(toIndentedString(env)).append("\n");
     sb.append("    setupScript: ").append(toIndentedString(setupScript)).append("\n");
     sb.append("    tos: ").append(toIndentedString(tos)).append("\n");
+    sb.append("    mounts: ").append(toIndentedString(mounts)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -290,6 +465,18 @@ public class EnvConfig {
       this.instance.packages = packages;
       return this;
     }
+    public EnvConfig.Builder templateId(TemplateIdEnum templateId) {
+      this.instance.templateId = templateId;
+      return this;
+    }
+    public EnvConfig.Builder buildScript(String buildScript) {
+      this.instance.buildScript = buildScript;
+      return this;
+    }
+    public EnvConfig.Builder spec(String spec) {
+      this.instance.spec = spec;
+      return this;
+    }
     public EnvConfig.Builder env(Map<String, String> env) {
       this.instance.env = env;
       return this;
@@ -300,6 +487,10 @@ public class EnvConfig {
     }
     public EnvConfig.Builder tos(TosConfig tos) {
       this.instance.tos = tos;
+      return this;
+    }
+    public EnvConfig.Builder mounts(List<TosMount> mounts) {
+      this.instance.mounts = mounts;
       return this;
     }
 
@@ -339,9 +530,13 @@ public class EnvConfig {
       .type(getType())
       .networking(getNetworking())
       .packages(getPackages())
+      .templateId(getTemplateId())
+      .buildScript(getBuildScript())
+      .spec(getSpec())
       .env(getEnv())
       .setupScript(getSetupScript())
-      .tos(getTos());
+      .tos(getTos())
+      .mounts(getMounts());
   }
 
 

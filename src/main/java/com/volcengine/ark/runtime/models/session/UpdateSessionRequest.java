@@ -27,11 +27,16 @@ import java.util.Objects;
  * 局部更新会话；所有字段均 optional，omit 表示保留。
  */
 @JsonPropertyOrder({
+  UpdateSessionRequest.JSON_PROPERTY_SANDBOX,
   UpdateSessionRequest.JSON_PROPERTY_TAGS,
   UpdateSessionRequest.JSON_PROPERTY_TITLE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class UpdateSessionRequest {
+  public static final String JSON_PROPERTY_SANDBOX = "sandbox";
+  @javax.annotation.Nullable
+  private SandboxBinding sandbox;
+
   public static final String JSON_PROPERTY_TAGS = "tags";
   @javax.annotation.Nullable
   private List<Tag> tags;
@@ -41,6 +46,31 @@ public class UpdateSessionRequest {
   private String title;
 
   public UpdateSessionRequest() {
+  }
+
+  public UpdateSessionRequest sandbox(@javax.annotation.Nullable SandboxBinding sandbox) {
+
+    this.sandbox = sandbox;
+    return this;
+  }
+
+  /**
+   * 更新会话时仅校验当前沙箱 ID，不能与 environment/environment_id/resources 同传。换绑使用 Session 升级接口。
+   * @return sandbox
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public SandboxBinding getSandbox() {
+    return sandbox;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSandbox(@javax.annotation.Nullable SandboxBinding sandbox) {
+    this.sandbox = sandbox;
   }
 
   public UpdateSessionRequest tags(@javax.annotation.Nullable List<Tag> tags) {
@@ -111,19 +141,21 @@ public class UpdateSessionRequest {
       return false;
     }
     UpdateSessionRequest updateSessionRequest = (UpdateSessionRequest) o;
-    return Objects.equals(this.tags, updateSessionRequest.tags) &&
+    return Objects.equals(this.sandbox, updateSessionRequest.sandbox) &&
+        Objects.equals(this.tags, updateSessionRequest.tags) &&
         Objects.equals(this.title, updateSessionRequest.title);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tags, title);
+    return Objects.hash(sandbox, tags, title);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateSessionRequest {\n");
+    sb.append("    sandbox: ").append(toIndentedString(sandbox)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("}");
@@ -150,6 +182,10 @@ public class UpdateSessionRequest {
       this.instance = instance;
     }
 
+    public UpdateSessionRequest.Builder sandbox(SandboxBinding sandbox) {
+      this.instance.sandbox = sandbox;
+      return this;
+    }
     public UpdateSessionRequest.Builder tags(List<Tag> tags) {
       this.instance.tags = tags;
       return this;
@@ -192,6 +228,7 @@ public class UpdateSessionRequest {
   */
   public UpdateSessionRequest.Builder toBuilder() {
     return new UpdateSessionRequest.Builder()
+      .sandbox(getSandbox())
       .tags(getTags())
       .title(getTitle());
   }

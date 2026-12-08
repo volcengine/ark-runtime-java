@@ -11,6 +11,8 @@ import com.volcengine.ark.runtime.models.agent.ListAgentsResponse;
 import com.volcengine.ark.runtime.models.agent.UpdateAgentRequest;
 import com.volcengine.ark.runtime.models.audio_generation.AudioGenerationRequest;
 import com.volcengine.ark.runtime.models.audio_generation.AudioGenerationResponse;
+import com.volcengine.ark.runtime.models.base_template.BaseTemplateVersion;
+import com.volcengine.ark.runtime.models.base_template.BaseTemplatesListResponse;
 import com.volcengine.ark.runtime.models.chat.ChatCompletionRequest;
 import com.volcengine.ark.runtime.models.chat.ChatCompletionResponse;
 import com.volcengine.ark.runtime.models.content_generation.ContentGenerationTask;
@@ -22,8 +24,10 @@ import com.volcengine.ark.runtime.models.embedding.EmbeddingResponse;
 import com.volcengine.ark.runtime.models.environment.CreateEnvironmentRequest;
 import com.volcengine.ark.runtime.models.environment.DeleteEnvironmentResponse;
 import com.volcengine.ark.runtime.models.environment.Environment;
+import com.volcengine.ark.runtime.models.environment.EnvironmentBuild;
 import com.volcengine.ark.runtime.models.environment.EnvironmentWorkPoll200Response;
 import com.volcengine.ark.runtime.models.environment.HeartbeatWorkResponse;
+import com.volcengine.ark.runtime.models.environment.ListEnvironmentBuildsResponse;
 import com.volcengine.ark.runtime.models.environment.ListEnvironmentsResponse;
 import com.volcengine.ark.runtime.models.environment.StopWorkBody;
 import com.volcengine.ark.runtime.models.environment.UpdateEnvironmentRequest;
@@ -49,10 +53,25 @@ import com.volcengine.ark.runtime.models.responses.DeleteResponseResponse;
 import com.volcengine.ark.runtime.models.responses.ListInputItemsResponse;
 import com.volcengine.ark.runtime.models.responses.Response;
 import com.volcengine.ark.runtime.models.responses.ResponsesRequest;
+import com.volcengine.ark.runtime.models.sandbox_instance.CreateSandboxInstanceRequest;
+import com.volcengine.ark.runtime.models.sandbox_instance.ListSandboxInstanceEventsResponse;
+import com.volcengine.ark.runtime.models.sandbox_instance.ListSandboxInstancesResponse;
+import com.volcengine.ark.runtime.models.sandbox_instance.PauseSandboxInstanceRequest;
+import com.volcengine.ark.runtime.models.sandbox_instance.ResumeSandboxInstanceRequest;
+import com.volcengine.ark.runtime.models.sandbox_instance.SandboxInstance;
+import com.volcengine.ark.runtime.models.sandbox_instance.SandboxTerminal;
+import com.volcengine.ark.runtime.models.sandbox_instance.UpdateSandboxInstanceRequest;
+import com.volcengine.ark.runtime.models.sandbox_metric.GetSandboxMetricsResponse;
+import com.volcengine.ark.runtime.models.sandbox_metric.ListSandboxMetricsResponse;
+import com.volcengine.ark.runtime.models.sandbox_snapshot.CreateSandboxSnapshotRequest;
+import com.volcengine.ark.runtime.models.sandbox_snapshot.ListSandboxSnapshotsResponse;
+import com.volcengine.ark.runtime.models.sandbox_snapshot.RestoreSandboxSnapshotRequest;
+import com.volcengine.ark.runtime.models.sandbox_snapshot.SandboxSnapshot;
 import com.volcengine.ark.runtime.models.session.CreateSessionRequest;
 import com.volcengine.ark.runtime.models.session.CreateSessionResourceRequest;
 import com.volcengine.ark.runtime.models.session.CreateSessionUpgradeRequest;
 import com.volcengine.ark.runtime.models.session.DeleteSessionResponse;
+import com.volcengine.ark.runtime.models.session.ForkSessionRequest;
 import com.volcengine.ark.runtime.models.session.ListSessionEventsResponse;
 import com.volcengine.ark.runtime.models.session.ListSessionResourcesResponse;
 import com.volcengine.ark.runtime.models.session.ListSessionThreadsResponse;
@@ -172,6 +191,14 @@ public interface ArkApi {
     @GET("/api/v3/responses/{responseId}")
     Single<Response> getResponse(@Path("responseId") String responsesId, @HeaderMap Map<String, String> customHeaders);
 
+    // BEGIN GENERATED QUERY BINDING: getResponse
+    @GET("/api/v3/responses/{responseId}")
+    Single<Response> getResponse(
+            @Path("responseId") String responsesId,
+            @Query("include[]") List<String> include,
+            @HeaderMap Map<String, String> customHeaders);
+    // END GENERATED QUERY BINDING: getResponse
+
     @DELETE("/api/v3/responses/{responseId}")
     Single<DeleteResponseResponse> deleteResponse(@Path("responseId") String responsesId, @HeaderMap Map<String, String> customHeaders);
 
@@ -220,6 +247,204 @@ public interface ArkApi {
                                        @HeaderMap Map<String, String> customHeaders);
 
     // See ark-apis typespec/{agent, environment, memory, session, skill, vault}.
+
+    // BEGIN ark-apis environment sandbox operations
+    @GET("/api/v3/environments")
+    Single<ListEnvironmentsResponse> listEnvironments(
+            @Query("tag") String tag,
+            @Query("include_archived") Boolean includeArchived,
+            @Query("page") String page,
+            @Query("limit") Integer limit,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/environments/{environmentId}/builds")
+    Single<EnvironmentBuild> createEnvironmentBuild(
+            @Path("environmentId") String environmentId,
+            @Header("Idempotency-Key") String idempotencyKey,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/environments/{environmentId}/builds")
+    Single<ListEnvironmentBuildsResponse> listEnvironmentBuilds(
+            @Path("environmentId") String environmentId,
+            @Query("before") String before,
+            @Query("limit") Integer limit,
+            @HeaderMap Map<String, String> customHeaders);
+    // END ark-apis environment sandbox operations
+
+    // BEGIN ark-apis session sandbox operations
+    @GET("/api/v3/sessions")
+    Single<ListSessionsResponse> listSessions(
+            @Query("sandbox.sandbox_id") String sandboxSandboxId,
+            @Query("sandbox_instance_id") String sandboxInstanceId,
+            @Query("include_archived") Boolean includeArchived,
+            @Query("agent_id") String agentId,
+            @Query("agent_version") Integer agentVersion,
+            @Query("created_at_gt") String createdAtGt,
+            @Query("created_at_gte") String createdAtGte,
+            @Query("created_at_lt") String createdAtLt,
+            @Query("created_at_lte") String createdAtLte,
+            @Query("limit") Integer limit,
+            @Query("memory_store_id") String memoryStoreId,
+            @Query("order") String order,
+            @Query("page") String page,
+            @Query("status") List<String> status,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/sessions/{sessionId}/fork")
+    Single<Session> forkSession(
+            @Path("sessionId") String sessionId,
+            @Body ForkSessionRequest request,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/sessions/{sessionId}/resources")
+    Single<ListSessionResourcesResponse> listSessionResources(
+            @Path("sessionId") String sessionId,
+            @Query("limit") Integer limit,
+            @Query("after") String after,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/sessions/{sessionId}/resources/{resourceId}")
+    Single<SessionResource> getSessionResource(
+            @Path("sessionId") String sessionId,
+            @Path("resourceId") String resourceId,
+            @HeaderMap Map<String, String> customHeaders);
+    // END ark-apis session sandbox operations
+
+    // BEGIN ark-apis sandbox_instance sandbox operations
+    @POST("/api/v3/sandbox_instances")
+    Single<SandboxInstance> createSandboxInstance(
+            @Header("Idempotency-Key") String idempotencyKey,
+            @Body CreateSandboxInstanceRequest request,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/sandbox_instances")
+    Single<ListSandboxInstancesResponse> listSandboxInstances(
+            @Query("instance_name") String instanceName,
+            @Query("sandbox_id") String sandboxId,
+            @Query("status") String status,
+            @Query("limit") Long limit,
+            @Query("page") String page,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/sandbox_instances/{id}")
+    Single<SandboxInstance> getSandboxInstance(
+            @Path("id") String id,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/sandbox_instances/{id}")
+    Single<SandboxInstance> updateSandboxInstance(
+            @Path("id") String id,
+            @Body UpdateSandboxInstanceRequest request,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @DELETE("/api/v3/sandbox_instances/{id}")
+    io.reactivex.Maybe<SandboxInstance> deleteSandboxInstance(
+            @Path("id") String id,
+            @Query("force") Boolean force,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/sandbox_instances/{id}/events")
+    Single<ListSandboxInstanceEventsResponse> listSandboxInstanceEvents(
+            @Path("id") String id,
+            @Query("start_time") String startTime,
+            @Query("end_time") String endTime,
+            @Query("limit") Long limit,
+            @Query("page") String page,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/sandbox_instances/{id}/pause")
+    Single<SandboxInstance> pauseSandboxInstance(
+            @Path("id") String id,
+            @Header("Idempotency-Key") String idempotencyKey,
+            @Body PauseSandboxInstanceRequest request,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/sandbox_instances/{id}/resume")
+    Single<SandboxInstance> resumeSandboxInstance(
+            @Path("id") String id,
+            @Header("Idempotency-Key") String idempotencyKey,
+            @Body ResumeSandboxInstanceRequest request,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/sandbox_instances/{id}/terminal")
+    Single<SandboxTerminal> createSandboxTerminal(
+            @Path("id") String id,
+            @HeaderMap Map<String, String> customHeaders);
+    // END ark-apis sandbox_instance sandbox operations
+
+    // BEGIN ark-apis sandbox_snapshot sandbox operations
+    @POST("/api/v3/sandbox_snapshots")
+    Single<SandboxSnapshot> createSandboxSnapshot(
+            @Header("Idempotency-Key") String idempotencyKey,
+            @Body CreateSandboxSnapshotRequest request,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/sandbox_snapshots")
+    Single<ListSandboxSnapshotsResponse> listSandboxSnapshots(
+            @Query("status") String status,
+            @Query("environment_id") String environmentId,
+            @Query("sandbox_instance_id") String sandboxInstanceId,
+            @Query("limit") Long limit,
+            @Query("page") String page,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/sandbox_snapshots/{id}")
+    Single<SandboxSnapshot> getSandboxSnapshot(
+            @Path("id") String id,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @DELETE("/api/v3/sandbox_snapshots/{id}")
+    Single<SandboxSnapshot> deleteSandboxSnapshot(
+            @Path("id") String id,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/sandbox_snapshots/{id}/restore")
+    Single<com.volcengine.ark.runtime.models.sandbox_snapshot.SandboxInstance> restoreSandboxSnapshot(
+            @Path("id") String id,
+            @Header("Idempotency-Key") String idempotencyKey,
+            @Body RestoreSandboxSnapshotRequest request,
+            @HeaderMap Map<String, String> customHeaders);
+    // END ark-apis sandbox_snapshot sandbox operations
+
+    // BEGIN ark-apis base_template sandbox operations
+    @GET("/api/v3/base_templates")
+    Single<BaseTemplatesListResponse> listBaseTemplates(
+            @Query("limit") Long limit,
+            @Query("page") String page,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/base_templates/{template_id}")
+    Single<BaseTemplateVersion> getBaseTemplate(
+            @Path("template_id") String templateId,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/base_templates/{template_id}/versions")
+    Single<BaseTemplatesListResponse> listBaseTemplateVersions(
+            @Path("template_id") String templateId,
+            @Query("limit") Long limit,
+            @Query("page") String page,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/base_templates/{template_id}/versions/{version}")
+    Single<BaseTemplateVersion> getBaseTemplateVersion(
+            @Path("template_id") String templateId,
+            @Path("version") String version,
+            @HeaderMap Map<String, String> customHeaders);
+    // END ark-apis base_template sandbox operations
+
+    // BEGIN ark-apis sandbox_metric sandbox operations
+    @GET("/api/v3/sandbox_instances/metrics")
+    Single<ListSandboxMetricsResponse> listSandboxMetrics(
+            @Query("ids") List<String> ids,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/sandbox_instances/{id}/metrics")
+    Single<GetSandboxMetricsResponse> getSandboxMetrics(
+            @Path("id") String id,
+            @Query("start") Long start,
+            @Query("end") Long end,
+            @HeaderMap Map<String, String> customHeaders);
+    // END ark-apis sandbox_metric sandbox operations
 
     // ---- Environment ----
     @POST("/api/v3/environments")
@@ -278,6 +503,14 @@ public interface ArkApi {
     @GET("/api/v3/agents/{agentId}")
     Single<Agent> getAgent(@Path("agentId") String agentId, @HeaderMap Map<String, String> customHeaders);
 
+    // BEGIN GENERATED QUERY BINDING: getAgent
+    @GET("/api/v3/agents/{agentId}")
+    Single<Agent> getAgent(
+            @Path("agentId") String agentId,
+            @Query("version") Integer version,
+            @HeaderMap Map<String, String> customHeaders);
+    // END GENERATED QUERY BINDING: getAgent
+
     @GET("/api/v3/agents")
     Single<ListAgentsResponse> listAgents(@Query("limit") Integer limit,
                                           @Query("page") String page,
@@ -290,6 +523,19 @@ public interface ArkApi {
 
     @GET("/api/v3/agents")
     Single<ListAgentsResponse> listAgents(@Query("limit") Integer limit, @Query("page") String page, @Query("created_at_gte") String createdAtGte, @Query("created_at_lte") String createdAtLte, @Query("include_archived") Boolean includeArchived, @HeaderMap Map<String, String> customHeaders);
+
+    // BEGIN GENERATED QUERY BINDING: listAgents
+    @GET("/api/v3/agents")
+    Single<ListAgentsResponse> listAgents(
+            @Query("include_archived") Boolean includeArchived,
+            @Query("limit") Integer limit,
+            @Query("page") String page,
+            @Query("name") String name,
+            @Query("display_name") String displayName,
+            @Query("created_at_gte") String createdAtGte,
+            @Query("created_at_lte") String createdAtLte,
+            @HeaderMap Map<String, String> customHeaders);
+    // END GENERATED QUERY BINDING: listAgents
 
     @POST("/api/v3/agents/{agentId}")
     Single<Agent> updateAgent(@Path("agentId") String agentId, @Body UpdateAgentRequest request, @HeaderMap Map<String, String> customHeaders);
@@ -408,6 +654,14 @@ public interface ArkApi {
     @GET("/api/v3/sessions/{sessionId}")
     Single<Session> getSession(@Path("sessionId") String sessionId, @HeaderMap Map<String, String> customHeaders);
 
+    // BEGIN GENERATED QUERY BINDING: getSession
+    @GET("/api/v3/sessions/{sessionId}")
+    Single<Session> getSession(
+            @Path("sessionId") String sessionId,
+            @Query("sandbox.sandbox_id") String sandboxSandboxId,
+            @HeaderMap Map<String, String> customHeaders);
+    // END GENERATED QUERY BINDING: getSession
+
     @GET("/api/v3/sessions")
     Single<ListSessionsResponse> listSessions(@Query("agent_id") String agentId,
                                               @Query("agent_version") Integer agentVersion,
@@ -421,6 +675,9 @@ public interface ArkApi {
                                               @Query("page") String page,
                                               @Query("status") List<String> status,
                                               @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/sessions/{sessionId}/archive")
+    Single<Session> archiveSession(@Path("sessionId") String sessionId, @Body com.volcengine.ark.runtime.models.session.ArchiveSessionRequest request, @HeaderMap Map<String, String> customHeaders);
 
     @POST("/api/v3/sessions/{sessionId}/archive")
     Single<Session> archiveSession(@Path("sessionId") String sessionId, @HeaderMap Map<String, String> customHeaders);
@@ -457,6 +714,15 @@ public interface ArkApi {
     Call<ResponseBody> streamSessionEvents(@Path("sessionId") String sessionId,
                                            @Query("event_deltas") List<String> eventDeltas,
                                            @HeaderMap Map<String, String> customHeaders);
+
+    // BEGIN GENERATED QUERY BINDING: streamSessionEvents
+    @Streaming
+    @GET("/api/v3/sessions/{sessionId}/events/stream")
+    Call<ResponseBody> streamSessionEventsWithQuery(
+            @Path("sessionId") String sessionId,
+            @Query("event_deltas") List<String> eventDeltas,
+            @HeaderMap Map<String, String> customHeaders);
+    // END GENERATED QUERY BINDING: streamSessionEvents
 
     @GET("/api/v3/sessions/{sessionId}/events")
     Single<ListSessionEventsResponse> listSessionEvents(@Path("sessionId") String sessionId,
@@ -507,5 +773,15 @@ public interface ArkApi {
                                                  @Path("threadId") String threadId,
                                                  @Query("event_deltas") List<String> eventDeltas,
                                                  @HeaderMap Map<String, String> customHeaders);
+
+    // BEGIN GENERATED QUERY BINDING: streamSessionThreadEvents
+    @Streaming
+    @GET("/api/v3/sessions/{sessionId}/threads/{threadId}/stream")
+    Call<ResponseBody> streamSessionThreadEventsWithQuery(
+            @Path("sessionId") String sessionId,
+            @Path("threadId") String threadId,
+            @Query("event_deltas") List<String> eventDeltas,
+            @HeaderMap Map<String, String> customHeaders);
+    // END GENERATED QUERY BINDING: streamSessionThreadEvents
 
 }

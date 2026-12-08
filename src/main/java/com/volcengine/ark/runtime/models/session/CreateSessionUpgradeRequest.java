@@ -24,9 +24,10 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * 发起一次已有 Session 的运行配置升级。  &#x60;agent&#x60; / &#x60;environment&#x60; / &#x60;vault_ids&#x60; 至少提供一个作为升级目标，全部省略 返回 400 &#x60;MissingUpgradeTarget&#x60;（只传 &#x60;initial_events&#x60; 不算升级目标）。 Session 必须处于 &#x60;idle&#x60; 且上一轮 turn 以 &#x60;end_turn&#x60; 收尾，否则返回 403 &#x60;SessionNotIdle&#x60; / &#x60;SessionNotEndTurn&#x60;；同一 Session 上一次升级尚未收敛时 返回 403 &#x60;UpgradeInProgress&#x60;。
+ * 发起一次已有 Session 的运行配置升级。  &#x60;agent&#x60; / &#x60;environment&#x60; / &#x60;vault_ids&#x60; / &#x60;sandbox&#x60; 至少提供一个作为升级目标，全部省略 返回 400 &#x60;MissingUpgradeTarget&#x60;（只传 &#x60;initial_events&#x60; 不算升级目标）。 Session 须处于 &#x60;idle&#x60;。普通 Loop Session 换绑时，上一轮须已 &#x60;end_turn&#x60;，或尚未运行首轮。 未满足升级就绪条件时返回 403 &#x60;SessionNotIdle&#x60; / &#x60;SessionNotEndTurn&#x60;，上次升级仍在进行时返回 403 &#x60;UpgradeInProgress&#x60;。
  */
 @JsonPropertyOrder({
+  CreateSessionUpgradeRequest.JSON_PROPERTY_SANDBOX,
   CreateSessionUpgradeRequest.JSON_PROPERTY_AGENT,
   CreateSessionUpgradeRequest.JSON_PROPERTY_ENVIRONMENT,
   CreateSessionUpgradeRequest.JSON_PROPERTY_VAULT_IDS,
@@ -34,6 +35,10 @@ import java.util.Objects;
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class CreateSessionUpgradeRequest {
+  public static final String JSON_PROPERTY_SANDBOX = "sandbox";
+  @javax.annotation.Nullable
+  private SandboxBinding sandbox;
+
   public static final String JSON_PROPERTY_AGENT = "agent";
   @javax.annotation.Nullable
   private AgentWithUpgrades agent;
@@ -51,6 +56,31 @@ public class CreateSessionUpgradeRequest {
   private List<ManagedAgentsEventParams> initialEvents;
 
   public CreateSessionUpgradeRequest() {
+  }
+
+  public CreateSessionUpgradeRequest sandbox(@javax.annotation.Nullable SandboxBinding sandbox) {
+
+    this.sandbox = sandbox;
+    return this;
+  }
+
+  /**
+   * 已绑定独立沙箱的 Session 单独传当前 ID 时返回当前视图；传当前 ID 也可同时提交该 Session 支持的配置升级。 普通 Loop Session 可传不同 ID 换绑。源和目标须为同账号、同项目、同泳道的 ready Loop 沙箱，目标物理状态须为 running。 换绑须单独提交，不能同时传 agent、vault_ids（即使为空列表）或非空 initial_events。 沙箱绑定不能与 environment、environment_id 或 resources 同传。
+   * @return sandbox
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public SandboxBinding getSandbox() {
+    return sandbox;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSandbox(@javax.annotation.Nullable SandboxBinding sandbox) {
+    this.sandbox = sandbox;
   }
 
   public CreateSessionUpgradeRequest agent(@javax.annotation.Nullable AgentWithUpgrades agent) {
@@ -179,7 +209,8 @@ public class CreateSessionUpgradeRequest {
       return false;
     }
     CreateSessionUpgradeRequest createSessionUpgradeRequest = (CreateSessionUpgradeRequest) o;
-    return Objects.equals(this.agent, createSessionUpgradeRequest.agent) &&
+    return Objects.equals(this.sandbox, createSessionUpgradeRequest.sandbox) &&
+        Objects.equals(this.agent, createSessionUpgradeRequest.agent) &&
         Objects.equals(this.environment, createSessionUpgradeRequest.environment) &&
         Objects.equals(this.vaultIds, createSessionUpgradeRequest.vaultIds) &&
         Objects.equals(this.initialEvents, createSessionUpgradeRequest.initialEvents);
@@ -187,13 +218,14 @@ public class CreateSessionUpgradeRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(agent, environment, vaultIds, initialEvents);
+    return Objects.hash(sandbox, agent, environment, vaultIds, initialEvents);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateSessionUpgradeRequest {\n");
+    sb.append("    sandbox: ").append(toIndentedString(sandbox)).append("\n");
     sb.append("    agent: ").append(toIndentedString(agent)).append("\n");
     sb.append("    environment: ").append(toIndentedString(environment)).append("\n");
     sb.append("    vaultIds: ").append(toIndentedString(vaultIds)).append("\n");
@@ -222,6 +254,10 @@ public class CreateSessionUpgradeRequest {
       this.instance = instance;
     }
 
+    public CreateSessionUpgradeRequest.Builder sandbox(SandboxBinding sandbox) {
+      this.instance.sandbox = sandbox;
+      return this;
+    }
     public CreateSessionUpgradeRequest.Builder agent(AgentWithUpgrades agent) {
       this.instance.agent = agent;
       return this;
@@ -272,6 +308,7 @@ public class CreateSessionUpgradeRequest {
   */
   public CreateSessionUpgradeRequest.Builder toBuilder() {
     return new CreateSessionUpgradeRequest.Builder()
+      .sandbox(getSandbox())
       .agent(getAgent())
       .environment(getEnvironment())
       .vaultIds(getVaultIds())

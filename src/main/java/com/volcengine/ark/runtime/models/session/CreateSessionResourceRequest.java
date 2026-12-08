@@ -28,7 +28,8 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({
   CreateSessionResourceRequest.JSON_PROPERTY_TYPE,
-  CreateSessionResourceRequest.JSON_PROPERTY_FILE_ID
+  CreateSessionResourceRequest.JSON_PROPERTY_FILE_ID,
+  CreateSessionResourceRequest.JSON_PROPERTY_MOUNT_PATH
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class CreateSessionResourceRequest {
@@ -72,6 +73,10 @@ public class CreateSessionResourceRequest {
   public static final String JSON_PROPERTY_FILE_ID = "file_id";
   @javax.annotation.Nonnull
   private String fileId;
+
+  public static final String JSON_PROPERTY_MOUNT_PATH = "mount_path";
+  @javax.annotation.Nullable
+  private String mountPath;
 
   public CreateSessionResourceRequest() {
   }
@@ -126,6 +131,31 @@ public class CreateSessionResourceRequest {
     this.fileId = fileId;
   }
 
+  public CreateSessionResourceRequest mountPath(@javax.annotation.Nullable String mountPath) {
+
+    this.mountPath = mountPath;
+    return this;
+  }
+
+  /**
+   * 相对 uploads 目录的文件挂载路径。省略时沿用服务端的默认路径。
+   * @return mountPath
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_MOUNT_PATH, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getMountPath() {
+    return mountPath;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_MOUNT_PATH, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setMountPath(@javax.annotation.Nullable String mountPath) {
+    this.mountPath = mountPath;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -137,12 +167,13 @@ public class CreateSessionResourceRequest {
     }
     CreateSessionResourceRequest createSessionResourceRequest = (CreateSessionResourceRequest) o;
     return Objects.equals(this.type, createSessionResourceRequest.type) &&
-        Objects.equals(this.fileId, createSessionResourceRequest.fileId);
+        Objects.equals(this.fileId, createSessionResourceRequest.fileId) &&
+        Objects.equals(this.mountPath, createSessionResourceRequest.mountPath);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, fileId);
+    return Objects.hash(type, fileId, mountPath);
   }
 
   @Override
@@ -151,6 +182,7 @@ public class CreateSessionResourceRequest {
     sb.append("class CreateSessionResourceRequest {\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    fileId: ").append(toIndentedString(fileId)).append("\n");
+    sb.append("    mountPath: ").append(toIndentedString(mountPath)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -181,6 +213,10 @@ public class CreateSessionResourceRequest {
     }
     public CreateSessionResourceRequest.Builder fileId(String fileId) {
       this.instance.fileId = fileId;
+      return this;
+    }
+    public CreateSessionResourceRequest.Builder mountPath(String mountPath) {
+      this.instance.mountPath = mountPath;
       return this;
     }
 
@@ -218,7 +254,8 @@ public class CreateSessionResourceRequest {
   public CreateSessionResourceRequest.Builder toBuilder() {
     return new CreateSessionResourceRequest.Builder()
       .type(getType())
-      .fileId(getFileId());
+      .fileId(getFileId())
+      .mountPath(getMountPath());
   }
 
 

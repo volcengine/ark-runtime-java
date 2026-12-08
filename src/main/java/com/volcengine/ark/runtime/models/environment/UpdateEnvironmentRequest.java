@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * 更新 Environment 的请求体。语义： - 省略字段 &#x3D; 保留原值 - &#x60;description&#x60; 显式空字符串或 null &#x3D; 清空 - &#x60;config&#x60; 嵌套字段按 patch 处理 - &#x60;metadata&#x60; 走 patch
+ * 更新 Environment 的请求体。语义： - 省略字段 &#x3D; 保留原值 - &#x60;description&#x60; 显式空字符串或 null &#x3D; 清空 - &#x60;config&#x60; 嵌套字段按 patch 处理；更新为 16x / 32x 需要账号已获对应规格权限 - &#x60;metadata&#x60; 走 patch
  */
 @JsonPropertyOrder({
   UpdateEnvironmentRequest.JSON_PROPERTY_NAME,

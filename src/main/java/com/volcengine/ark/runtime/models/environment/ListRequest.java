@@ -16,21 +16,65 @@
 
 package com.volcengine.ark.runtime.models.environment;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Objects;
 
 /**
  * ListRequest
  */
 @JsonPropertyOrder({
+  ListRequest.JSON_PROPERTY_TAG,
   ListRequest.JSON_PROPERTY_INCLUDE_ARCHIVED,
   ListRequest.JSON_PROPERTY_PAGE,
   ListRequest.JSON_PROPERTY_LIMIT
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ListRequest {
+  /**
+   * 来源筛选，与响应 tag 一致；省略或空值时模板优先，统一分页。
+   */
+  public enum TagEnum {
+    TEMPLATE(String.valueOf("template")),
+
+    ENVIRONMENT(String.valueOf("environment")),
+
+    EMPTY(String.valueOf(""));
+
+    private String value;
+
+    TagEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static TagEnum fromValue(String value) {
+      for (TagEnum b : TagEnum.values()) {
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_TAG = "tag";
+  @javax.annotation.Nullable
+  private TagEnum tag;
+
   public static final String JSON_PROPERTY_INCLUDE_ARCHIVED = "include_archived";
   @javax.annotation.Nullable
   private Boolean includeArchived;
@@ -44,6 +88,31 @@ public class ListRequest {
   private Integer limit;
 
   public ListRequest() {
+  }
+
+  public ListRequest tag(@javax.annotation.Nullable TagEnum tag) {
+
+    this.tag = tag;
+    return this;
+  }
+
+  /**
+   * 来源筛选，与响应 tag 一致；省略或空值时模板优先，统一分页。
+   * @return tag
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public TagEnum getTag() {
+    return tag;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTag(@javax.annotation.Nullable TagEnum tag) {
+    this.tag = tag;
   }
 
   public ListRequest includeArchived(@javax.annotation.Nullable Boolean includeArchived) {
@@ -131,20 +200,22 @@ public class ListRequest {
       return false;
     }
     ListRequest listRequest = (ListRequest) o;
-    return Objects.equals(this.includeArchived, listRequest.includeArchived) &&
+    return Objects.equals(this.tag, listRequest.tag) &&
+        Objects.equals(this.includeArchived, listRequest.includeArchived) &&
         Objects.equals(this.page, listRequest.page) &&
         Objects.equals(this.limit, listRequest.limit);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(includeArchived, page, limit);
+    return Objects.hash(tag, includeArchived, page, limit);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListRequest {\n");
+    sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
     sb.append("    includeArchived: ").append(toIndentedString(includeArchived)).append("\n");
     sb.append("    page: ").append(toIndentedString(page)).append("\n");
     sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
@@ -172,6 +243,10 @@ public class ListRequest {
       this.instance = instance;
     }
 
+    public ListRequest.Builder tag(TagEnum tag) {
+      this.instance.tag = tag;
+      return this;
+    }
     public ListRequest.Builder includeArchived(Boolean includeArchived) {
       this.instance.includeArchived = includeArchived;
       return this;
@@ -218,6 +293,7 @@ public class ListRequest {
   */
   public ListRequest.Builder toBuilder() {
     return new ListRequest.Builder()
+      .tag(getTag())
       .includeArchived(getIncludeArchived())
       .page(getPage())
       .limit(getLimit());
