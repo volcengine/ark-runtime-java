@@ -27,6 +27,8 @@ import java.util.Objects;
  * ListRequest
  */
 @JsonPropertyOrder({
+  ListRequest.JSON_PROPERTY_SANDBOX_SANDBOX_ID,
+  ListRequest.JSON_PROPERTY_SANDBOX_INSTANCE_ID,
   ListRequest.JSON_PROPERTY_INCLUDE_ARCHIVED,
   ListRequest.JSON_PROPERTY_AGENT_ID,
   ListRequest.JSON_PROPERTY_AGENT_VERSION,
@@ -42,6 +44,14 @@ import java.util.Objects;
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ListRequest {
+  public static final String JSON_PROPERTY_SANDBOX_SANDBOX_ID = "sandbox.sandbox_id";
+  @javax.annotation.Nullable
+  private String sandboxSandboxId;
+
+  public static final String JSON_PROPERTY_SANDBOX_INSTANCE_ID = "sandbox_instance_id";
+  @javax.annotation.Nullable
+  private String sandboxInstanceId;
+
   public static final String JSON_PROPERTY_INCLUDE_ARCHIVED = "include_archived";
   @javax.annotation.Nullable
   private Boolean includeArchived;
@@ -91,6 +101,56 @@ public class ListRequest {
   private List<SessionStatus> status;
 
   public ListRequest() {
+  }
+
+  public ListRequest sandboxSandboxId(@javax.annotation.Nullable String sandboxSandboxId) {
+
+    this.sandboxSandboxId = sandboxSandboxId;
+    return this;
+  }
+
+  /**
+   * 按 Sandbox 绑定精确过滤；与创建和响应中的 sandbox.sandbox_id 同一语义。
+   * @return sandboxSandboxId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX_SANDBOX_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getSandboxSandboxId() {
+    return sandboxSandboxId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX_SANDBOX_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSandboxSandboxId(@javax.annotation.Nullable String sandboxSandboxId) {
+    this.sandboxSandboxId = sandboxSandboxId;
+  }
+
+  public ListRequest sandboxInstanceId(@javax.annotation.Nullable String sandboxInstanceId) {
+
+    this.sandboxInstanceId = sandboxInstanceId;
+    return this;
+  }
+
+  /**
+   * 已开白业务使用的旧列表过滤参数。与 sandbox.sandbox_id 同时传入时须为同一实例。
+   * @return sandboxInstanceId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX_INSTANCE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getSandboxInstanceId() {
+    return sandboxInstanceId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX_INSTANCE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSandboxInstanceId(@javax.annotation.Nullable String sandboxInstanceId) {
+    this.sandboxInstanceId = sandboxInstanceId;
   }
 
   public ListRequest includeArchived(@javax.annotation.Nullable Boolean includeArchived) {
@@ -411,7 +471,9 @@ public class ListRequest {
       return false;
     }
     ListRequest listRequest = (ListRequest) o;
-    return Objects.equals(this.includeArchived, listRequest.includeArchived) &&
+    return Objects.equals(this.sandboxSandboxId, listRequest.sandboxSandboxId) &&
+        Objects.equals(this.sandboxInstanceId, listRequest.sandboxInstanceId) &&
+        Objects.equals(this.includeArchived, listRequest.includeArchived) &&
         Objects.equals(this.agentId, listRequest.agentId) &&
         Objects.equals(this.agentVersion, listRequest.agentVersion) &&
         Objects.equals(this.createdAtGt, listRequest.createdAtGt) &&
@@ -427,13 +489,15 @@ public class ListRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(includeArchived, agentId, agentVersion, createdAtGt, createdAtGte, createdAtLt, createdAtLte, limit, memoryStoreId, order, page, status);
+    return Objects.hash(sandboxSandboxId, sandboxInstanceId, includeArchived, agentId, agentVersion, createdAtGt, createdAtGte, createdAtLt, createdAtLte, limit, memoryStoreId, order, page, status);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListRequest {\n");
+    sb.append("    sandboxSandboxId: ").append(toIndentedString(sandboxSandboxId)).append("\n");
+    sb.append("    sandboxInstanceId: ").append(toIndentedString(sandboxInstanceId)).append("\n");
     sb.append("    includeArchived: ").append(toIndentedString(includeArchived)).append("\n");
     sb.append("    agentId: ").append(toIndentedString(agentId)).append("\n");
     sb.append("    agentVersion: ").append(toIndentedString(agentVersion)).append("\n");
@@ -470,6 +534,14 @@ public class ListRequest {
       this.instance = instance;
     }
 
+    public ListRequest.Builder sandboxSandboxId(String sandboxSandboxId) {
+      this.instance.sandboxSandboxId = sandboxSandboxId;
+      return this;
+    }
+    public ListRequest.Builder sandboxInstanceId(String sandboxInstanceId) {
+      this.instance.sandboxInstanceId = sandboxInstanceId;
+      return this;
+    }
     public ListRequest.Builder includeArchived(Boolean includeArchived) {
       this.instance.includeArchived = includeArchived;
       return this;
@@ -552,6 +624,8 @@ public class ListRequest {
   */
   public ListRequest.Builder toBuilder() {
     return new ListRequest.Builder()
+      .sandboxSandboxId(getSandboxSandboxId())
+      .sandboxInstanceId(getSandboxInstanceId())
       .includeArchived(getIncludeArchived())
       .agentId(getAgentId())
       .agentVersion(getAgentVersion())

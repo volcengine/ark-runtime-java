@@ -31,6 +31,8 @@ import java.util.Objects;
  * ARK Managed Agents 控制面 Environment 资源。
  */
 @JsonPropertyOrder({
+  Environment.JSON_PROPERTY_TAG,
+  Environment.JSON_PROPERTY_TEMPLATE_VERSION,
   Environment.JSON_PROPERTY_ID,
   Environment.JSON_PROPERTY_TYPE,
   Environment.JSON_PROPERTY_NAME,
@@ -45,6 +47,49 @@ import java.util.Objects;
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class Environment {
+  /**
+   * 资源来源：template 为平台只读场景模板，environment 为用户环境。旧服务可省略。
+   */
+  public enum TagEnum {
+    TEMPLATE(String.valueOf("template")),
+
+    ENVIRONMENT(String.valueOf("environment"));
+
+    private String value;
+
+    TagEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static TagEnum fromValue(String value) {
+      for (TagEnum b : TagEnum.values()) {
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_TAG = "tag";
+  @javax.annotation.Nullable
+  private TagEnum tag;
+
+  public static final String JSON_PROPERTY_TEMPLATE_VERSION = "template_version";
+  @javax.annotation.Nullable
+  private String templateVersion;
+
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
   private String id;
@@ -135,6 +180,56 @@ public class Environment {
     this.archivedAt = archivedAt;
   }
 
+  public Environment tag(@javax.annotation.Nullable TagEnum tag) {
+
+    this.tag = tag;
+    return this;
+  }
+
+  /**
+   * 资源来源：template 为平台只读场景模板，environment 为用户环境。旧服务可省略。
+   * @return tag
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public TagEnum getTag() {
+    return tag;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTag(@javax.annotation.Nullable TagEnum tag) {
+    this.tag = tag;
+  }
+
+  public Environment templateVersion(@javax.annotation.Nullable String templateVersion) {
+
+    this.templateVersion = templateVersion;
+    return this;
+  }
+
+  /**
+   * 仅模板项返回最新业务版本（如 1.10）；创建实例时连同 id 传 template_id/template_version。
+   * @return templateVersion
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TEMPLATE_VERSION, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getTemplateVersion() {
+    return templateVersion;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TEMPLATE_VERSION, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTemplateVersion(@javax.annotation.Nullable String templateVersion) {
+    this.templateVersion = templateVersion;
+  }
+
   public Environment id(@javax.annotation.Nonnull String id) {
 
     this.id = id;
@@ -142,7 +237,7 @@ public class Environment {
   }
 
   /**
-   * Environment ID，形如 &#x60;env-...&#x60;。
+   * 资源 ID；tag&#x3D;template 时是场景 template_id，否则形如 &#x60;env-...&#x60;。
    * @return id
    */
   @javax.annotation.Nonnull
@@ -425,7 +520,9 @@ public class Environment {
       return false;
     }
     Environment environment = (Environment) o;
-    return Objects.equals(this.id, environment.id) &&
+    return Objects.equals(this.tag, environment.tag) &&
+        Objects.equals(this.templateVersion, environment.templateVersion) &&
+        Objects.equals(this.id, environment.id) &&
         Objects.equals(this.type, environment.type) &&
         Objects.equals(this.name, environment.name) &&
         Objects.equals(this.description, environment.description) &&
@@ -440,13 +537,15 @@ public class Environment {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, name, description, config, metadata, scope, archivedAt, createdAt, updatedAt, overriddenFields);
+    return Objects.hash(tag, templateVersion, id, type, name, description, config, metadata, scope, archivedAt, createdAt, updatedAt, overriddenFields);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Environment {\n");
+    sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
+    sb.append("    templateVersion: ").append(toIndentedString(templateVersion)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
@@ -482,6 +581,14 @@ public class Environment {
       this.instance = instance;
     }
 
+    public Environment.Builder tag(TagEnum tag) {
+      this.instance.tag = tag;
+      return this;
+    }
+    public Environment.Builder templateVersion(String templateVersion) {
+      this.instance.templateVersion = templateVersion;
+      return this;
+    }
     public Environment.Builder id(String id) {
       this.instance.id = id;
       return this;
@@ -560,6 +667,8 @@ public class Environment {
   */
   public Environment.Builder toBuilder() {
     return new Environment.Builder()
+      .tag(getTag())
+      .templateVersion(getTemplateVersion())
       .id(getId())
       .type(getType())
       .name(getName())

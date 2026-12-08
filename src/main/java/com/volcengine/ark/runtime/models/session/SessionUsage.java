@@ -22,13 +22,15 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.Objects;
 
 /**
- * 会话 token / 缓存用量。
+ * 会话累计用量；历史响应可省略运行时长和工具明细。
  */
 @JsonPropertyOrder({
   SessionUsage.JSON_PROPERTY_INPUT_TOKENS,
   SessionUsage.JSON_PROPERTY_OUTPUT_TOKENS,
   SessionUsage.JSON_PROPERTY_CACHE_READ_INPUT_TOKENS,
-  SessionUsage.JSON_PROPERTY_CACHE_CREATION
+  SessionUsage.JSON_PROPERTY_CACHE_CREATION,
+  SessionUsage.JSON_PROPERTY_ACTIVE_SECONDS,
+  SessionUsage.JSON_PROPERTY_SERVER_TOOL_USE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class SessionUsage {
@@ -47,6 +49,14 @@ public class SessionUsage {
   public static final String JSON_PROPERTY_CACHE_CREATION = "cache_creation";
   @javax.annotation.Nullable
   private CacheCreation cacheCreation;
+
+  public static final String JSON_PROPERTY_ACTIVE_SECONDS = "active_seconds";
+  @javax.annotation.Nullable
+  private Double activeSeconds;
+
+  public static final String JSON_PROPERTY_SERVER_TOOL_USE = "server_tool_use";
+  @javax.annotation.Nullable
+  private ServerToolUse serverToolUse;
 
   public SessionUsage() {
   }
@@ -151,6 +161,56 @@ public class SessionUsage {
     this.cacheCreation = cacheCreation;
   }
 
+  public SessionUsage activeSeconds(@javax.annotation.Nullable Double activeSeconds) {
+
+    this.activeSeconds = activeSeconds;
+    return this;
+  }
+
+  /**
+   * Get activeSeconds
+   * @return activeSeconds
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ACTIVE_SECONDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Double getActiveSeconds() {
+    return activeSeconds;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ACTIVE_SECONDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setActiveSeconds(@javax.annotation.Nullable Double activeSeconds) {
+    this.activeSeconds = activeSeconds;
+  }
+
+  public SessionUsage serverToolUse(@javax.annotation.Nullable ServerToolUse serverToolUse) {
+
+    this.serverToolUse = serverToolUse;
+    return this;
+  }
+
+  /**
+   * Get serverToolUse
+   * @return serverToolUse
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SERVER_TOOL_USE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public ServerToolUse getServerToolUse() {
+    return serverToolUse;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SERVER_TOOL_USE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setServerToolUse(@javax.annotation.Nullable ServerToolUse serverToolUse) {
+    this.serverToolUse = serverToolUse;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -164,12 +224,14 @@ public class SessionUsage {
     return Objects.equals(this.inputTokens, sessionUsage.inputTokens) &&
         Objects.equals(this.outputTokens, sessionUsage.outputTokens) &&
         Objects.equals(this.cacheReadInputTokens, sessionUsage.cacheReadInputTokens) &&
-        Objects.equals(this.cacheCreation, sessionUsage.cacheCreation);
+        Objects.equals(this.cacheCreation, sessionUsage.cacheCreation) &&
+        Objects.equals(this.activeSeconds, sessionUsage.activeSeconds) &&
+        Objects.equals(this.serverToolUse, sessionUsage.serverToolUse);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(inputTokens, outputTokens, cacheReadInputTokens, cacheCreation);
+    return Objects.hash(inputTokens, outputTokens, cacheReadInputTokens, cacheCreation, activeSeconds, serverToolUse);
   }
 
   @Override
@@ -180,6 +242,8 @@ public class SessionUsage {
     sb.append("    outputTokens: ").append(toIndentedString(outputTokens)).append("\n");
     sb.append("    cacheReadInputTokens: ").append(toIndentedString(cacheReadInputTokens)).append("\n");
     sb.append("    cacheCreation: ").append(toIndentedString(cacheCreation)).append("\n");
+    sb.append("    activeSeconds: ").append(toIndentedString(activeSeconds)).append("\n");
+    sb.append("    serverToolUse: ").append(toIndentedString(serverToolUse)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -220,6 +284,14 @@ public class SessionUsage {
       this.instance.cacheCreation = cacheCreation;
       return this;
     }
+    public SessionUsage.Builder activeSeconds(Double activeSeconds) {
+      this.instance.activeSeconds = activeSeconds;
+      return this;
+    }
+    public SessionUsage.Builder serverToolUse(ServerToolUse serverToolUse) {
+      this.instance.serverToolUse = serverToolUse;
+      return this;
+    }
 
 
     /**
@@ -257,7 +329,9 @@ public class SessionUsage {
       .inputTokens(getInputTokens())
       .outputTokens(getOutputTokens())
       .cacheReadInputTokens(getCacheReadInputTokens())
-      .cacheCreation(getCacheCreation());
+      .cacheCreation(getCacheCreation())
+      .activeSeconds(getActiveSeconds())
+      .serverToolUse(getServerToolUse());
   }
 
 

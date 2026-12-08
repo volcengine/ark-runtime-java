@@ -27,13 +27,23 @@ import java.util.Objects;
  * List SessionResources 响应体。
  */
 @JsonPropertyOrder({
-  ListSessionResourcesResponse.JSON_PROPERTY_DATA
+  ListSessionResourcesResponse.JSON_PROPERTY_DATA,
+  ListSessionResourcesResponse.JSON_PROPERTY_HAS_MORE,
+  ListSessionResourcesResponse.JSON_PROPERTY_NEXT_PAGE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ListSessionResourcesResponse {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nonnull
   private List<SessionResource> data;
+
+  public static final String JSON_PROPERTY_HAS_MORE = "has_more";
+  @javax.annotation.Nullable
+  private Boolean hasMore;
+
+  public static final String JSON_PROPERTY_NEXT_PAGE = "next_page";
+  @javax.annotation.Nullable
+  private String nextPage;
 
   public ListSessionResourcesResponse() {
   }
@@ -71,6 +81,56 @@ public class ListSessionResourcesResponse {
     this.data = data;
   }
 
+  public ListSessionResourcesResponse hasMore(@javax.annotation.Nullable Boolean hasMore) {
+
+    this.hasMore = hasMore;
+    return this;
+  }
+
+  /**
+   * Get hasMore
+   * @return hasMore
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_HAS_MORE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getHasMore() {
+    return hasMore;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_HAS_MORE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setHasMore(@javax.annotation.Nullable Boolean hasMore) {
+    this.hasMore = hasMore;
+  }
+
+  public ListSessionResourcesResponse nextPage(@javax.annotation.Nullable String nextPage) {
+
+    this.nextPage = nextPage;
+    return this;
+  }
+
+  /**
+   * Get nextPage
+   * @return nextPage
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_NEXT_PAGE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getNextPage() {
+    return nextPage;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_NEXT_PAGE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setNextPage(@javax.annotation.Nullable String nextPage) {
+    this.nextPage = nextPage;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -81,12 +141,14 @@ public class ListSessionResourcesResponse {
       return false;
     }
     ListSessionResourcesResponse listSessionResourcesResponse = (ListSessionResourcesResponse) o;
-    return Objects.equals(this.data, listSessionResourcesResponse.data);
+    return Objects.equals(this.data, listSessionResourcesResponse.data) &&
+        Objects.equals(this.hasMore, listSessionResourcesResponse.hasMore) &&
+        Objects.equals(this.nextPage, listSessionResourcesResponse.nextPage);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data);
+    return Objects.hash(data, hasMore, nextPage);
   }
 
   @Override
@@ -94,6 +156,8 @@ public class ListSessionResourcesResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListSessionResourcesResponse {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    hasMore: ").append(toIndentedString(hasMore)).append("\n");
+    sb.append("    nextPage: ").append(toIndentedString(nextPage)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -120,6 +184,14 @@ public class ListSessionResourcesResponse {
 
     public ListSessionResourcesResponse.Builder data(List<SessionResource> data) {
       this.instance.data = data;
+      return this;
+    }
+    public ListSessionResourcesResponse.Builder hasMore(Boolean hasMore) {
+      this.instance.hasMore = hasMore;
+      return this;
+    }
+    public ListSessionResourcesResponse.Builder nextPage(String nextPage) {
+      this.instance.nextPage = nextPage;
       return this;
     }
 
@@ -156,7 +228,9 @@ public class ListSessionResourcesResponse {
   */
   public ListSessionResourcesResponse.Builder toBuilder() {
     return new ListSessionResourcesResponse.Builder()
-      .data(getData());
+      .data(getData())
+      .hasMore(getHasMore())
+      .nextPage(getNextPage());
   }
 
 

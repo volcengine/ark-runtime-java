@@ -31,6 +31,9 @@ import java.util.Objects;
  * 一次 Agent 会话。  &#x60;agent&#x60; 字段是创建时刻的 Agent 快照（同 &#x60;Ark.Agent&#x60; 命名空间下 Agent 的 wire shape）。为保持本模块自足，此处用 &#x60;Record&lt;unknown&gt;&#x60; 承载；SDK 侧 需要强类型时可自行反序列化到 agent 包的 &#x60;Agent&#x60;。
  */
 @JsonPropertyOrder({
+  Session.JSON_PROPERTY_FORKED_FROM,
+  Session.JSON_PROPERTY_SANDBOX,
+  Session.JSON_PROPERTY_SANDBOX_INSTANCE_ID,
   Session.JSON_PROPERTY_ID,
   Session.JSON_PROPERTY_TYPE,
   Session.JSON_PROPERTY_STATUS,
@@ -43,11 +46,24 @@ import java.util.Objects;
   Session.JSON_PROPERTY_RESOURCES,
   Session.JSON_PROPERTY_VAULT_IDS,
   Session.JSON_PROPERTY_USAGE,
+  Session.JSON_PROPERTY_STATS,
   Session.JSON_PROPERTY_TAGS,
   Session.JSON_PROPERTY_ENVIRONMENT
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class Session {
+  public static final String JSON_PROPERTY_FORKED_FROM = "forked_from";
+  @javax.annotation.Nullable
+  private ForkedFrom forkedFrom;
+
+  public static final String JSON_PROPERTY_SANDBOX = "sandbox";
+  @javax.annotation.Nullable
+  private SandboxBinding sandbox;
+
+  public static final String JSON_PROPERTY_SANDBOX_INSTANCE_ID = "sandbox_instance_id";
+  @javax.annotation.Nullable
+  private String sandboxInstanceId;
+
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
   private String id;
@@ -94,7 +110,7 @@ public class Session {
   private SessionStatus status;
 
   public static final String JSON_PROPERTY_ENVIRONMENT_ID = "environment_id";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String environmentId;
 
   public static final String JSON_PROPERTY_AGENT = "agent";
@@ -129,6 +145,10 @@ public class Session {
   @javax.annotation.Nullable
   private SessionUsage usage;
 
+  public static final String JSON_PROPERTY_STATS = "stats";
+  @javax.annotation.Nullable
+  private SessionStats stats;
+
   public static final String JSON_PROPERTY_TAGS = "tags";
   @javax.annotation.Nullable
   private List<Tag> tags;
@@ -138,6 +158,83 @@ public class Session {
   private Map<String, Object> environment;
 
   public Session() {
+  }
+
+  public Session forkedFrom(@javax.annotation.Nullable ForkedFrom forkedFrom) {
+
+    this.forkedFrom = forkedFrom;
+    return this;
+  }
+
+  /**
+   * 分叉来源和实际历史边界。只有 Fork 创建的会话返回。
+   * @return forkedFrom
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_FORKED_FROM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public ForkedFrom getForkedFrom() {
+    return forkedFrom;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FORKED_FROM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setForkedFrom(@javax.annotation.Nullable ForkedFrom forkedFrom) {
+    this.forkedFrom = forkedFrom;
+  }
+
+  public Session sandbox(@javax.annotation.Nullable SandboxBinding sandbox) {
+
+    this.sandbox = sandbox;
+    return this;
+  }
+
+  /**
+   * 独立沙箱绑定；查询响应同时返回实际环境视图，互斥校验仅用于写请求。
+   * @return sandbox
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public SandboxBinding getSandbox() {
+    return sandbox;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSandbox(@javax.annotation.Nullable SandboxBinding sandbox) {
+    this.sandbox = sandbox;
+  }
+
+  public Session sandboxInstanceId(@javax.annotation.Nullable String sandboxInstanceId) {
+
+    this.sandboxInstanceId = sandboxInstanceId;
+    return this;
+  }
+
+  /**
+   * 已开白的共享 Codex 会话在旧 REST 响应中使用此字段回显绑定。读取绑定时也需识别 sandbox.sandbox_id。
+   * @return sandboxInstanceId
+   * @deprecated
+   */
+  @Deprecated
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX_INSTANCE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getSandboxInstanceId() {
+    return sandboxInstanceId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX_INSTANCE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSandboxInstanceId(@javax.annotation.Nullable String sandboxInstanceId) {
+    this.sandboxInstanceId = sandboxInstanceId;
   }
 
   public Session id(@javax.annotation.Nonnull String id) {
@@ -215,7 +312,7 @@ public class Session {
     this.status = status;
   }
 
-  public Session environmentId(@javax.annotation.Nonnull String environmentId) {
+  public Session environmentId(@javax.annotation.Nullable String environmentId) {
 
     this.environmentId = environmentId;
     return this;
@@ -225,18 +322,18 @@ public class Session {
    * 关联的 Environment ID。
    * @return environmentId
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_ENVIRONMENT_ID, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ENVIRONMENT_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getEnvironmentId() {
     return environmentId;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_ENVIRONMENT_ID, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setEnvironmentId(@javax.annotation.Nonnull String environmentId) {
+  @JsonProperty(value = JSON_PROPERTY_ENVIRONMENT_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setEnvironmentId(@javax.annotation.Nullable String environmentId) {
     this.environmentId = environmentId;
   }
 
@@ -461,6 +558,31 @@ public class Session {
     this.usage = usage;
   }
 
+  public Session stats(@javax.annotation.Nullable SessionStats stats) {
+
+    this.stats = stats;
+    return this;
+  }
+
+  /**
+   * Get stats
+   * @return stats
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_STATS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public SessionStats getStats() {
+    return stats;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_STATS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setStats(@javax.annotation.Nullable SessionStats stats) {
+    this.stats = stats;
+  }
+
   public Session tags(@javax.annotation.Nullable List<Tag> tags) {
 
     this.tags = tags;
@@ -537,7 +659,10 @@ public class Session {
       return false;
     }
     Session session = (Session) o;
-    return Objects.equals(this.id, session.id) &&
+    return Objects.equals(this.forkedFrom, session.forkedFrom) &&
+        Objects.equals(this.sandbox, session.sandbox) &&
+        Objects.equals(this.sandboxInstanceId, session.sandboxInstanceId) &&
+        Objects.equals(this.id, session.id) &&
         Objects.equals(this.type, session.type) &&
         Objects.equals(this.status, session.status) &&
         Objects.equals(this.environmentId, session.environmentId) &&
@@ -549,19 +674,23 @@ public class Session {
         Objects.equals(this.resources, session.resources) &&
         Objects.equals(this.vaultIds, session.vaultIds) &&
         Objects.equals(this.usage, session.usage) &&
+        Objects.equals(this.stats, session.stats) &&
         Objects.equals(this.tags, session.tags) &&
         Objects.equals(this.environment, session.environment);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, status, environmentId, agent, createdAt, updatedAt, archivedAt, title, resources, vaultIds, usage, tags, environment);
+    return Objects.hash(forkedFrom, sandbox, sandboxInstanceId, id, type, status, environmentId, agent, createdAt, updatedAt, archivedAt, title, resources, vaultIds, usage, stats, tags, environment);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Session {\n");
+    sb.append("    forkedFrom: ").append(toIndentedString(forkedFrom)).append("\n");
+    sb.append("    sandbox: ").append(toIndentedString(sandbox)).append("\n");
+    sb.append("    sandboxInstanceId: ").append(toIndentedString(sandboxInstanceId)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
@@ -574,6 +703,7 @@ public class Session {
     sb.append("    resources: ").append(toIndentedString(resources)).append("\n");
     sb.append("    vaultIds: ").append(toIndentedString(vaultIds)).append("\n");
     sb.append("    usage: ").append(toIndentedString(usage)).append("\n");
+    sb.append("    stats: ").append(toIndentedString(stats)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    environment: ").append(toIndentedString(environment)).append("\n");
     sb.append("}");
@@ -600,6 +730,18 @@ public class Session {
       this.instance = instance;
     }
 
+    public Session.Builder forkedFrom(ForkedFrom forkedFrom) {
+      this.instance.forkedFrom = forkedFrom;
+      return this;
+    }
+    public Session.Builder sandbox(SandboxBinding sandbox) {
+      this.instance.sandbox = sandbox;
+      return this;
+    }
+    public Session.Builder sandboxInstanceId(String sandboxInstanceId) {
+      this.instance.sandboxInstanceId = sandboxInstanceId;
+      return this;
+    }
     public Session.Builder id(String id) {
       this.instance.id = id;
       return this;
@@ -648,6 +790,10 @@ public class Session {
       this.instance.usage = usage;
       return this;
     }
+    public Session.Builder stats(SessionStats stats) {
+      this.instance.stats = stats;
+      return this;
+    }
     public Session.Builder tags(List<Tag> tags) {
       this.instance.tags = tags;
       return this;
@@ -690,6 +836,9 @@ public class Session {
   */
   public Session.Builder toBuilder() {
     return new Session.Builder()
+      .forkedFrom(getForkedFrom())
+      .sandbox(getSandbox())
+      .sandboxInstanceId(getSandboxInstanceId())
       .id(getId())
       .type(getType())
       .status(getStatus())
@@ -702,6 +851,7 @@ public class Session {
       .resources(getResources())
       .vaultIds(getVaultIds())
       .usage(getUsage())
+      .stats(getStats())
       .tags(getTags())
       .environment(getEnvironment());
   }

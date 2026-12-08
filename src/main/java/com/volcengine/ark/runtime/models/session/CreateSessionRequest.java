@@ -27,8 +27,11 @@ import java.util.Objects;
  * 创建会话请求。  &#x60;agent&#x60; 字段承载两种 wire 形态： - 裸 &#x60;agent_id&#x60; 字符串 - AgentRef 对象：&#x60;{\&quot;type\&quot;:\&quot;agent\&quot;,\&quot;id\&quot;:\&quot;agent_...\&quot;,\&quot;version\&quot;:1}&#x60;
  */
 @JsonPropertyOrder({
+  CreateSessionRequest.JSON_PROPERTY_SANDBOX,
+  CreateSessionRequest.JSON_PROPERTY_SANDBOX_INSTANCE_ID,
   CreateSessionRequest.JSON_PROPERTY_AGENT,
   CreateSessionRequest.JSON_PROPERTY_ENVIRONMENT_ID,
+  CreateSessionRequest.JSON_PROPERTY_INITIAL_EVENTS,
   CreateSessionRequest.JSON_PROPERTY_ENVIRONMENT,
   CreateSessionRequest.JSON_PROPERTY_TAGS,
   CreateSessionRequest.JSON_PROPERTY_RESOURCES,
@@ -39,6 +42,14 @@ import java.util.Objects;
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class CreateSessionRequest {
+  public static final String JSON_PROPERTY_SANDBOX = "sandbox";
+  @javax.annotation.Nullable
+  private SandboxBinding sandbox;
+
+  public static final String JSON_PROPERTY_SANDBOX_INSTANCE_ID = "sandbox_instance_id";
+  @javax.annotation.Nullable
+  private String sandboxInstanceId;
+
   public static final String JSON_PROPERTY_AGENT = "agent";
   @javax.annotation.Nullable
   private AgentIdentifier agent;
@@ -46,6 +57,10 @@ public class CreateSessionRequest {
   public static final String JSON_PROPERTY_ENVIRONMENT_ID = "environment_id";
   @javax.annotation.Nullable
   private String environmentId;
+
+  public static final String JSON_PROPERTY_INITIAL_EVENTS = "initial_events";
+  @javax.annotation.Nullable
+  private Object initialEvents = null;
 
   public static final String JSON_PROPERTY_ENVIRONMENT = "environment";
   @javax.annotation.Nullable
@@ -76,6 +91,58 @@ public class CreateSessionRequest {
   private CheckpointRestoreConfig checkpointRestoreConfig;
 
   public CreateSessionRequest() {
+  }
+
+  public CreateSessionRequest sandbox(@javax.annotation.Nullable SandboxBinding sandbox) {
+
+    this.sandbox = sandbox;
+    return this;
+  }
+
+  /**
+   * 创建时绑定，与 environment/environment_id 互斥。普通沙箱支持共享文件和会话私有记忆库。旧共享 Codex 沙箱仅支持文件。
+   * @return sandbox
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public SandboxBinding getSandbox() {
+    return sandbox;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSandbox(@javax.annotation.Nullable SandboxBinding sandbox) {
+    this.sandbox = sandbox;
+  }
+
+  public CreateSessionRequest sandboxInstanceId(@javax.annotation.Nullable String sandboxInstanceId) {
+
+    this.sandboxInstanceId = sandboxInstanceId;
+    return this;
+  }
+
+  /**
+   * 已开白业务创建共享会话时使用的旧 REST 字段，与 environment/environment_id 互斥。仅传旧绑定时，environment、environment_id 和 resources 显式 null 均按省略处理。resources 仅支持已注册文件。两种绑定都传时，服务端要求 ID 一致。
+   * @return sandboxInstanceId
+   * @deprecated
+   */
+  @Deprecated
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX_INSTANCE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getSandboxInstanceId() {
+    return sandboxInstanceId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SANDBOX_INSTANCE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSandboxInstanceId(@javax.annotation.Nullable String sandboxInstanceId) {
+    this.sandboxInstanceId = sandboxInstanceId;
   }
 
   public CreateSessionRequest agent(@javax.annotation.Nullable AgentIdentifier agent) {
@@ -110,7 +177,7 @@ public class CreateSessionRequest {
   }
 
   /**
-   * 关联的 Environment ID。与 &#x60;environment&#x60; 二选一；恢复时省略则继承快照。
+   * Get environmentId
    * @return environmentId
    */
   @javax.annotation.Nullable
@@ -128,6 +195,31 @@ public class CreateSessionRequest {
     this.environmentId = environmentId;
   }
 
+  public CreateSessionRequest initialEvents(@javax.annotation.Nullable Object initialEvents) {
+
+    this.initialEvents = initialEvents;
+    return this;
+  }
+
+  /**
+   * 创建后投递到新会话的初始事件。
+   * @return initialEvents
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_INITIAL_EVENTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Object getInitialEvents() {
+    return initialEvents;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INITIAL_EVENTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInitialEvents(@javax.annotation.Nullable Object initialEvents) {
+    this.initialEvents = initialEvents;
+  }
+
   public CreateSessionRequest environment(@javax.annotation.Nullable EnvironmentWithOverrides environment) {
 
     this.environment = environment;
@@ -135,7 +227,7 @@ public class CreateSessionRequest {
   }
 
   /**
-   * 关联 Environment 的覆写引用。与 &#x60;environment_id&#x60; 二选一。
+   * Get environment
    * @return environment
    */
   @javax.annotation.Nullable
@@ -201,7 +293,7 @@ public class CreateSessionRequest {
   }
 
   /**
-   * 挂载资源列表。普通创建可指定；基于 Checkpoint 恢复时**必须省略** （同账号 / 跨账号都完整继承 Checkpoint 资源，显式传空数组也返回 400）。
+   * Get resources
    * @return resources
    */
   @javax.annotation.Nullable
@@ -337,8 +429,11 @@ public class CreateSessionRequest {
       return false;
     }
     CreateSessionRequest createSessionRequest = (CreateSessionRequest) o;
-    return Objects.equals(this.agent, createSessionRequest.agent) &&
+    return Objects.equals(this.sandbox, createSessionRequest.sandbox) &&
+        Objects.equals(this.sandboxInstanceId, createSessionRequest.sandboxInstanceId) &&
+        Objects.equals(this.agent, createSessionRequest.agent) &&
         Objects.equals(this.environmentId, createSessionRequest.environmentId) &&
+        Objects.equals(this.initialEvents, createSessionRequest.initialEvents) &&
         Objects.equals(this.environment, createSessionRequest.environment) &&
         Objects.equals(this.tags, createSessionRequest.tags) &&
         Objects.equals(this.resources, createSessionRequest.resources) &&
@@ -350,15 +445,18 @@ public class CreateSessionRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(agent, environmentId, environment, tags, resources, title, vaultIds, checkpointId, checkpointRestoreConfig);
+    return Objects.hash(sandbox, sandboxInstanceId, agent, environmentId, initialEvents, environment, tags, resources, title, vaultIds, checkpointId, checkpointRestoreConfig);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateSessionRequest {\n");
+    sb.append("    sandbox: ").append(toIndentedString(sandbox)).append("\n");
+    sb.append("    sandboxInstanceId: ").append(toIndentedString(sandboxInstanceId)).append("\n");
     sb.append("    agent: ").append(toIndentedString(agent)).append("\n");
     sb.append("    environmentId: ").append(toIndentedString(environmentId)).append("\n");
+    sb.append("    initialEvents: ").append(toIndentedString(initialEvents)).append("\n");
     sb.append("    environment: ").append(toIndentedString(environment)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    resources: ").append(toIndentedString(resources)).append("\n");
@@ -390,12 +488,24 @@ public class CreateSessionRequest {
       this.instance = instance;
     }
 
+    public CreateSessionRequest.Builder sandbox(SandboxBinding sandbox) {
+      this.instance.sandbox = sandbox;
+      return this;
+    }
+    public CreateSessionRequest.Builder sandboxInstanceId(String sandboxInstanceId) {
+      this.instance.sandboxInstanceId = sandboxInstanceId;
+      return this;
+    }
     public CreateSessionRequest.Builder agent(AgentIdentifier agent) {
       this.instance.agent = agent;
       return this;
     }
     public CreateSessionRequest.Builder environmentId(String environmentId) {
       this.instance.environmentId = environmentId;
+      return this;
+    }
+    public CreateSessionRequest.Builder initialEvents(Object initialEvents) {
+      this.instance.initialEvents = initialEvents;
       return this;
     }
     public CreateSessionRequest.Builder environment(EnvironmentWithOverrides environment) {
@@ -460,8 +570,11 @@ public class CreateSessionRequest {
   */
   public CreateSessionRequest.Builder toBuilder() {
     return new CreateSessionRequest.Builder()
+      .sandbox(getSandbox())
+      .sandboxInstanceId(getSandboxInstanceId())
       .agent(getAgent())
       .environmentId(getEnvironmentId())
+      .initialEvents(getInitialEvents())
       .environment(getEnvironment())
       .tags(getTags())
       .resources(getResources())

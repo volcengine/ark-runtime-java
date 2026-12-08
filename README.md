@@ -10,14 +10,14 @@ The official Java library for accessing ModelArk on Volcengine and BytePlus. It 
 <dependency>
     <groupId>com.volcengine</groupId>
     <artifactId>ark-runtime</artifactId>
-    <version>0.24.0</version>
+    <version>0.25.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'com.volcengine:ark-runtime:0.24.0'
+implementation 'com.volcengine:ark-runtime:0.25.0'
 ```
 
 ## Choose Volcengine or BytePlus
@@ -294,5 +294,5 @@ See [FileUrlUploadExample](examples/volc/src/main/java/com/volcengine/ark/runtim
 for HTTP(S) and TOS URI imports, optional video preprocessing via `ARK_MODEL`,
 and polling the resulting file status. The current generated `Video` model has
 `model` and `fps`; the legacy example's `maxVideoTokens` and `minFrames` setters
-are not available in this SDK. The new overload and example require version `0.24.0` or later. Before that
+are not available in this SDK. The new overload and example require version `0.25.0` or later. Before that
 version is published, build and install this revision locally with `mvn install`.

@@ -20,6 +20,8 @@ import com.volcengine.ark.runtime.models.agent.ListAgentsResponse;
 import com.volcengine.ark.runtime.models.agent.UpdateAgentRequest;
 import com.volcengine.ark.runtime.models.audio_generation.AudioGenerationRequest;
 import com.volcengine.ark.runtime.models.audio_generation.AudioGenerationResponse;
+import com.volcengine.ark.runtime.models.base_template.BaseTemplateVersion;
+import com.volcengine.ark.runtime.models.base_template.BaseTemplatesListResponse;
 import com.volcengine.ark.runtime.models.chat.ChatCompletionRequest;
 import com.volcengine.ark.runtime.models.chat.ChatCompletionResponse;
 import com.volcengine.ark.runtime.models.chat.ChatCompletionStreamResponse;
@@ -33,8 +35,10 @@ import com.volcengine.ark.runtime.models.embedding.EmbeddingResponse;
 import com.volcengine.ark.runtime.models.environment.CreateEnvironmentRequest;
 import com.volcengine.ark.runtime.models.environment.DeleteEnvironmentResponse;
 import com.volcengine.ark.runtime.models.environment.Environment;
+import com.volcengine.ark.runtime.models.environment.EnvironmentBuild;
 import com.volcengine.ark.runtime.models.environment.EnvironmentWorkPoll200Response;
 import com.volcengine.ark.runtime.models.environment.HeartbeatWorkResponse;
+import com.volcengine.ark.runtime.models.environment.ListEnvironmentBuildsResponse;
 import com.volcengine.ark.runtime.models.environment.ListEnvironmentsResponse;
 import com.volcengine.ark.runtime.models.environment.StopWorkBody;
 import com.volcengine.ark.runtime.models.environment.UpdateEnvironmentRequest;
@@ -61,17 +65,31 @@ import com.volcengine.ark.runtime.models.multimodal_embedding.MultiModalEmbeddin
 import com.volcengine.ark.runtime.models.multimodal_embedding.MultiModalEmbeddingResponse;
 import com.volcengine.ark.runtime.models.responses.DeleteResponseRequest;
 import com.volcengine.ark.runtime.models.responses.DeleteResponseResponse;
-import com.volcengine.ark.runtime.models.responses.GetResponseRequest;
 import com.volcengine.ark.runtime.models.responses.ListInputItemsRequest;
 import com.volcengine.ark.runtime.models.responses.ListInputItemsResponse;
 import com.volcengine.ark.runtime.models.responses.Response;
 import com.volcengine.ark.runtime.models.responses.ResponseIncludable;
 import com.volcengine.ark.runtime.models.responses.ResponseStreamEvent;
 import com.volcengine.ark.runtime.models.responses.ResponsesRequest;
+import com.volcengine.ark.runtime.models.sandbox_instance.CreateSandboxInstanceRequest;
+import com.volcengine.ark.runtime.models.sandbox_instance.ListSandboxInstanceEventsResponse;
+import com.volcengine.ark.runtime.models.sandbox_instance.ListSandboxInstancesResponse;
+import com.volcengine.ark.runtime.models.sandbox_instance.PauseSandboxInstanceRequest;
+import com.volcengine.ark.runtime.models.sandbox_instance.ResumeSandboxInstanceRequest;
+import com.volcengine.ark.runtime.models.sandbox_instance.SandboxInstance;
+import com.volcengine.ark.runtime.models.sandbox_instance.SandboxTerminal;
+import com.volcengine.ark.runtime.models.sandbox_instance.UpdateSandboxInstanceRequest;
+import com.volcengine.ark.runtime.models.sandbox_metric.GetSandboxMetricsResponse;
+import com.volcengine.ark.runtime.models.sandbox_metric.ListSandboxMetricsResponse;
+import com.volcengine.ark.runtime.models.sandbox_snapshot.CreateSandboxSnapshotRequest;
+import com.volcengine.ark.runtime.models.sandbox_snapshot.ListSandboxSnapshotsResponse;
+import com.volcengine.ark.runtime.models.sandbox_snapshot.RestoreSandboxSnapshotRequest;
+import com.volcengine.ark.runtime.models.sandbox_snapshot.SandboxSnapshot;
 import com.volcengine.ark.runtime.models.session.CreateSessionRequest;
 import com.volcengine.ark.runtime.models.session.CreateSessionResourceRequest;
 import com.volcengine.ark.runtime.models.session.CreateSessionUpgradeRequest;
 import com.volcengine.ark.runtime.models.session.DeleteSessionResponse;
+import com.volcengine.ark.runtime.models.session.ForkSessionRequest;
 import com.volcengine.ark.runtime.models.session.ListSessionEventsResponse;
 import com.volcengine.ark.runtime.models.session.ListSessionResourcesResponse;
 import com.volcengine.ark.runtime.models.session.ListSessionThreadsResponse;
@@ -473,10 +491,17 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
         return stream(api.streamResponse(request, request.getModel(), customHeaders), ResponseStreamEvent.class);
     }
 
+    // BEGIN GENERATED QUERY BINDING: getResponse
+    /** Sends the request with its OpenAPI query parameters. */
     @Override
-    public Response getResponse(GetResponseRequest request) {
-        return execute(api.getResponse(request.getResponseId(), new HashMap<>()));
+    public Response getResponse(
+            com.volcengine.ark.runtime.models.responses.GetResponseRequest request) {
+        return execute(api.getResponse(
+                request.getResponseId(),
+                queryEnumValues(request.getInclude()),
+                new HashMap<>()));
     }
+    // END GENERATED QUERY BINDING: getResponse
 
     @Override
     public DeleteResponseResponse deleteResponse(DeleteResponseRequest request) {
@@ -652,6 +677,160 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
     // typespec/{agent, environment, memory, session, skill, vault} for
     // the source of truth on shapes and semantics.
 
+    // BEGIN ark-apis environment sandbox operations
+    public ListEnvironmentsResponse listEnvironments(String tag, Boolean includeArchived, String page, Integer limit) {
+        return execute(api.listEnvironments(tag, includeArchived, page, limit, new HashMap<>()));
+    }
+
+    public EnvironmentBuild createEnvironmentBuild(String environmentId, String idempotencyKey) {
+        if (environmentId == null || environmentId.isEmpty()) throw new IllegalArgumentException("environmentId is required");
+        if (idempotencyKey == null || idempotencyKey.isEmpty()) throw new IllegalArgumentException("idempotencyKey is required");
+        return execute(api.createEnvironmentBuild(environmentId, idempotencyKey, new HashMap<>()));
+    }
+
+    public ListEnvironmentBuildsResponse listEnvironmentBuilds(String environmentId, String before, Integer limit) {
+        if (environmentId == null || environmentId.isEmpty()) throw new IllegalArgumentException("environmentId is required");
+        return execute(api.listEnvironmentBuilds(environmentId, before, limit, new HashMap<>()));
+    }
+    // END ark-apis environment sandbox operations
+
+    // BEGIN ark-apis session sandbox operations
+    public ListSessionsResponse listSessions(com.volcengine.ark.runtime.models.session.ListRequest filters) {
+        if (filters == null) throw new IllegalArgumentException("filters is required");
+        return execute(api.listSessions(filters.getSandboxSandboxId(), filters.getSandboxInstanceId(), filters.getIncludeArchived(), filters.getAgentId(), filters.getAgentVersion(), filters.getCreatedAtGt(), filters.getCreatedAtGte(), filters.getCreatedAtLt(), filters.getCreatedAtLte(), filters.getLimit(), filters.getMemoryStoreId(), filters.getOrder() == null ? null : filters.getOrder().getValue(), filters.getPage(), filters.getStatus() == null ? null : filters.getStatus().stream().map(Object::toString).collect(java.util.stream.Collectors.toList()), new HashMap<>()));
+    }
+
+    public Session forkSession(String sessionId, ForkSessionRequest request) {
+        if (sessionId == null || sessionId.isEmpty()) throw new IllegalArgumentException("sessionId is required");
+        return execute(api.forkSession(sessionId, request, new HashMap<>()));
+    }
+
+    public ListSessionResourcesResponse listSessionResources(String sessionId, Integer limit, String after) {
+        if (sessionId == null || sessionId.isEmpty()) throw new IllegalArgumentException("sessionId is required");
+        return execute(api.listSessionResources(sessionId, limit, after, new HashMap<>()));
+    }
+
+    public SessionResource getSessionResource(String sessionId, String resourceId) {
+        if (sessionId == null || sessionId.isEmpty()) throw new IllegalArgumentException("sessionId is required");
+        if (resourceId == null || resourceId.isEmpty()) throw new IllegalArgumentException("resourceId is required");
+        return execute(api.getSessionResource(sessionId, resourceId, new HashMap<>()));
+    }
+    // END ark-apis session sandbox operations
+
+    // BEGIN ark-apis sandbox_instance sandbox operations
+    public SandboxInstance createSandboxInstance(String idempotencyKey, CreateSandboxInstanceRequest request) {
+        if (idempotencyKey == null || idempotencyKey.isEmpty()) throw new IllegalArgumentException("idempotencyKey is required");
+        return execute(api.createSandboxInstance(idempotencyKey, request, new HashMap<>()));
+    }
+
+    public ListSandboxInstancesResponse listSandboxInstances(String instanceName, String sandboxId, String status, Long limit, String page) {
+        return execute(api.listSandboxInstances(instanceName, sandboxId, status, limit, page, new HashMap<>()));
+    }
+
+    public SandboxInstance getSandboxInstance(String id) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        return execute(api.getSandboxInstance(id, new HashMap<>()));
+    }
+
+    public SandboxInstance updateSandboxInstance(String id, UpdateSandboxInstanceRequest request) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        return execute(api.updateSandboxInstance(id, request, new HashMap<>()));
+    }
+
+    @javax.annotation.Nullable
+    public SandboxInstance deleteSandboxInstance(String id, Boolean force) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        try {
+            return api.deleteSandboxInstance(id, force, new HashMap<>()).blockingGet();
+        } catch (HttpException e) {
+            throw translateHttpException(e);
+        }
+    }
+
+    public ListSandboxInstanceEventsResponse listSandboxInstanceEvents(String id, String startTime, String endTime, Long limit, String page) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        return execute(api.listSandboxInstanceEvents(id, startTime, endTime, limit, page, new HashMap<>()));
+    }
+
+    public SandboxInstance pauseSandboxInstance(String id, String idempotencyKey, PauseSandboxInstanceRequest request) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        if (idempotencyKey == null || idempotencyKey.isEmpty()) throw new IllegalArgumentException("idempotencyKey is required");
+        return execute(api.pauseSandboxInstance(id, idempotencyKey, request, new HashMap<>()));
+    }
+
+    public SandboxInstance resumeSandboxInstance(String id, String idempotencyKey, ResumeSandboxInstanceRequest request) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        if (idempotencyKey == null || idempotencyKey.isEmpty()) throw new IllegalArgumentException("idempotencyKey is required");
+        return execute(api.resumeSandboxInstance(id, idempotencyKey, request, new HashMap<>()));
+    }
+
+    public SandboxTerminal createSandboxTerminal(String id) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        return execute(api.createSandboxTerminal(id, new HashMap<>()));
+    }
+    // END ark-apis sandbox_instance sandbox operations
+
+    // BEGIN ark-apis sandbox_snapshot sandbox operations
+    public SandboxSnapshot createSandboxSnapshot(String idempotencyKey, CreateSandboxSnapshotRequest request) {
+        if (idempotencyKey == null || idempotencyKey.isEmpty()) throw new IllegalArgumentException("idempotencyKey is required");
+        return execute(api.createSandboxSnapshot(idempotencyKey, request, new HashMap<>()));
+    }
+
+    public ListSandboxSnapshotsResponse listSandboxSnapshots(String status, String environmentId, String sandboxInstanceId, Long limit, String page) {
+        return execute(api.listSandboxSnapshots(status, environmentId, sandboxInstanceId, limit, page, new HashMap<>()));
+    }
+
+    public SandboxSnapshot getSandboxSnapshot(String id) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        return execute(api.getSandboxSnapshot(id, new HashMap<>()));
+    }
+
+    public SandboxSnapshot deleteSandboxSnapshot(String id) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        return execute(api.deleteSandboxSnapshot(id, new HashMap<>()));
+    }
+
+    public com.volcengine.ark.runtime.models.sandbox_snapshot.SandboxInstance restoreSandboxSnapshot(String id, String idempotencyKey, RestoreSandboxSnapshotRequest request) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        if (idempotencyKey == null || idempotencyKey.isEmpty()) throw new IllegalArgumentException("idempotencyKey is required");
+        return execute(api.restoreSandboxSnapshot(id, idempotencyKey, request, new HashMap<>()));
+    }
+    // END ark-apis sandbox_snapshot sandbox operations
+
+    // BEGIN ark-apis base_template sandbox operations
+    public BaseTemplatesListResponse listBaseTemplates(Long limit, String page) {
+        return execute(api.listBaseTemplates(limit, page, new HashMap<>()));
+    }
+
+    public BaseTemplateVersion getBaseTemplate(String templateId) {
+        if (templateId == null || templateId.isEmpty()) throw new IllegalArgumentException("templateId is required");
+        return execute(api.getBaseTemplate(templateId, new HashMap<>()));
+    }
+
+    public BaseTemplatesListResponse listBaseTemplateVersions(String templateId, Long limit, String page) {
+        if (templateId == null || templateId.isEmpty()) throw new IllegalArgumentException("templateId is required");
+        return execute(api.listBaseTemplateVersions(templateId, limit, page, new HashMap<>()));
+    }
+
+    public BaseTemplateVersion getBaseTemplateVersion(String templateId, String version) {
+        if (templateId == null || templateId.isEmpty()) throw new IllegalArgumentException("templateId is required");
+        if (version == null || version.isEmpty()) throw new IllegalArgumentException("version is required");
+        return execute(api.getBaseTemplateVersion(templateId, version, new HashMap<>()));
+    }
+    // END ark-apis base_template sandbox operations
+
+    // BEGIN ark-apis sandbox_metric sandbox operations
+    public ListSandboxMetricsResponse listSandboxMetrics(List<String> ids) {
+        if (ids == null || ids.isEmpty()) throw new IllegalArgumentException("ids is required");
+        return execute(api.listSandboxMetrics(ids, new HashMap<>()));
+    }
+
+    public GetSandboxMetricsResponse getSandboxMetrics(String id, Long start, Long end) {
+        if (id == null || id.isEmpty()) throw new IllegalArgumentException("id is required");
+        return execute(api.getSandboxMetrics(id, start, end, new HashMap<>()));
+    }
+    // END ark-apis sandbox_metric sandbox operations
+
     // ---- Environment ----
     public Environment createEnvironment(CreateEnvironmentRequest request) {
         return execute(api.createEnvironment(request, new HashMap<>()));
@@ -733,6 +912,17 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
         return execute(api.getAgent(agentId, new HashMap<>()));
     }
 
+    // BEGIN GENERATED QUERY BINDING: getAgent
+    /** Sends the request with its OpenAPI query parameters. */
+    public Agent getAgent(
+            com.volcengine.ark.runtime.models.agent.RetrieveRequest request) {
+        return execute(api.getAgent(
+                request.getAgentId(),
+                request.getVersion(),
+                new HashMap<>()));
+    }
+    // END GENERATED QUERY BINDING: getAgent
+
     /**
      * List agents with optional filters. Any of the filter args may be null;
      * all null args are omitted from the query string.
@@ -753,6 +943,22 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
     public ListAgentsResponse listAgents(Integer limit, String page, String createdAtGte, String createdAtLte, Boolean includeArchived) {
         return execute(api.listAgents(limit, page, createdAtGte, createdAtLte, includeArchived, new HashMap<>()));
     }
+
+    // BEGIN GENERATED QUERY BINDING: listAgents
+    /** Sends the request with its OpenAPI query parameters. */
+    public ListAgentsResponse listAgents(
+            com.volcengine.ark.runtime.models.agent.ListRequest request) {
+        return execute(api.listAgents(
+                request.getIncludeArchived(),
+                request.getLimit(),
+                request.getPage(),
+                request.getName(),
+                request.getDisplayName(),
+                request.getCreatedAtGte(),
+                request.getCreatedAtLte(),
+                new HashMap<>()));
+    }
+    // END GENERATED QUERY BINDING: listAgents
 
     public Agent updateAgent(String agentId, UpdateAgentRequest request) {
         return execute(api.updateAgent(agentId, request, new HashMap<>()));
@@ -893,6 +1099,17 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
         return execute(api.getSession(sessionId, new HashMap<>()));
     }
 
+    // BEGIN GENERATED QUERY BINDING: getSession
+    /** Sends the request with its OpenAPI query parameters. */
+    public Session getSessionWithRequest(
+            com.volcengine.ark.runtime.models.session.GetSessionRequest request) {
+        return execute(api.getSession(
+                request.getSessionId(),
+                request.getSandboxSandboxId(),
+                new HashMap<>()));
+    }
+    // END GENERATED QUERY BINDING: getSession
+
     public ListSessionsResponse listSessions(String agentId, Integer agentVersion,
                                               String createdAtGt, String createdAtGte,
                                               String createdAtLt, String createdAtLte,
@@ -902,6 +1119,14 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
         return execute(api.listSessions(agentId, agentVersion, createdAtGt, createdAtGte,
             createdAtLt, createdAtLte, limit, memoryStoreId, order, page, status,
             new HashMap<>()));
+    }
+
+    public Session archiveSession(String sessionId, com.volcengine.ark.runtime.models.session.ArchiveSessionRequest request) {
+        if (sessionId == null || sessionId.isEmpty()) {
+            throw new IllegalArgumentException("session_id is required");
+        }
+        if (request == null) return archiveSession(sessionId);
+        return execute(api.archiveSession(sessionId, request, new HashMap<>()));
     }
 
     public Session archiveSession(String sessionId) {
@@ -965,6 +1190,17 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
     public Call<ResponseBody> streamSessionEvents(String sessionId, List<String> eventDeltas) {
         return api.streamSessionEvents(sessionId, eventDeltas, new HashMap<>());
     }
+
+    // BEGIN GENERATED QUERY BINDING: streamSessionEvents
+    /** Sends the request with its OpenAPI query parameters. */
+    public Call<ResponseBody> streamSessionEvents(
+            com.volcengine.ark.runtime.models.session.StreamSessionEventsRequest request) {
+        return api.streamSessionEventsWithQuery(
+                request.getSessionId(),
+                request.getEventDeltas(),
+                new HashMap<>());
+    }
+    // END GENERATED QUERY BINDING: streamSessionEvents
 
     /**
      * List historical session events. The response wraps the wire body
@@ -1049,6 +1285,18 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
                                                         List<String> eventDeltas) {
         return api.streamSessionThreadEvents(sessionId, threadId, eventDeltas, new HashMap<>());
     }
+
+    // BEGIN GENERATED QUERY BINDING: streamSessionThreadEvents
+    /** Sends the request with its OpenAPI query parameters. */
+    public Call<ResponseBody> streamSessionThreadEvents(
+            com.volcengine.ark.runtime.models.session.StreamEventsRequest request) {
+        return api.streamSessionThreadEventsWithQuery(
+                request.getSessionId(),
+                request.getThreadId(),
+                request.getEventDeltas(),
+                new HashMap<>());
+    }
+    // END GENERATED QUERY BINDING: streamSessionThreadEvents
 
     public static class Builder {
         private String ak;
@@ -1182,6 +1430,18 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
 
     /** Wire values of an enum list query parameter; null when it is not set. */
     private static List<String> contentGenerationQueryValues(List<?> values) {
+        if (values == null) {
+            return null;
+        }
+        List<String> wireValues = new ArrayList<>(values.size());
+        for (Object value : values) {
+            wireValues.add(String.valueOf(value));
+        }
+        return wireValues;
+    }
+
+    /** Wire values of an enum list query parameter; null when it is not set. */
+    private static List<String> queryEnumValues(List<?> values) {
         if (values == null) {
             return null;
         }
