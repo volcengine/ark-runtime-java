@@ -248,7 +248,7 @@ public class ChatCompletionResponse {
   }
 
   /**
-   * Usage statistics for the completion request.
+   * Get usage
    * @return usage
    */
   @javax.annotation.Nullable

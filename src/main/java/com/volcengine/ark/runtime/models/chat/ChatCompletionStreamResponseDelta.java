@@ -65,7 +65,7 @@ public class ChatCompletionStreamResponseDelta {
   }
 
   /**
-   * The role of the author of this message.
+   * Get role
    * @return role
    */
   @javax.annotation.Nullable

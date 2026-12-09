@@ -76,3 +76,8 @@ mvn -q -f examples/byteplus/pom.xml clean compile
 ```
 
 The cloud example POMs default to SDK 0.8.0. To check another locally installed SDK version, pass `-Dark-runtime.version=<version>` to each example Maven command.
+
+`com.volcengine.ark.runtime.examples.volc.SystemOneExample` calls
+`ArkService.evaluateSystemOne` at `/api/v3/systemone`. Set `ARK_MODEL` to a model
+supporting System One. The example passes the temporary
+`ark-beta-systemone-api: true` header explicitly; the service does not inject it.

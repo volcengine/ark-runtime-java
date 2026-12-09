@@ -253,7 +253,7 @@ public class ChatCompletionStreamResponse {
    */
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_USAGE, required = false)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public CompletionUsage getUsage() {
     return usage;
@@ -261,7 +261,7 @@ public class ChatCompletionStreamResponse {
 
 
   @JsonProperty(value = JSON_PROPERTY_USAGE, required = false)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setUsage(@javax.annotation.Nullable CompletionUsage usage) {
     this.usage = usage;
   }

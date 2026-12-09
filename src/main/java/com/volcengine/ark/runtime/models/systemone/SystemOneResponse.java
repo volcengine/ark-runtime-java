@@ -19,6 +19,7 @@ package com.volcengine.ark.runtime.models.systemone;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -26,12 +27,17 @@ import java.util.Objects;
  * Complete synchronous evaluation result. No partial-success answer envelope is returned.
  */
 @JsonPropertyOrder({
+  SystemOneResponse.JSON_PROPERTY_ID,
   SystemOneResponse.JSON_PROPERTY_MODEL,
   SystemOneResponse.JSON_PROPERTY_ANSWERS,
   SystemOneResponse.JSON_PROPERTY_USAGE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class SystemOneResponse {
+  public static final String JSON_PROPERTY_ID = "id";
+  @javax.annotation.Nonnull
+  private String id;
+
   public static final String JSON_PROPERTY_MODEL = "model";
   @javax.annotation.Nonnull
   private String model;
@@ -45,6 +51,31 @@ public class SystemOneResponse {
   private Usage usage;
 
   public SystemOneResponse() {
+  }
+
+  public SystemOneResponse id(@javax.annotation.Nonnull String id) {
+
+    this.id = id;
+    return this;
+  }
+
+  /**
+   * Request identifier, identical to the X-Request-Id response header. Save this value when reporting a problem.
+   * @return id
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getId() {
+    return id;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setId(@javax.annotation.Nonnull String id) {
+    this.id = id;
   }
 
   public SystemOneResponse model(@javax.annotation.Nonnull String model) {
@@ -79,6 +110,9 @@ public class SystemOneResponse {
   }
 
   public SystemOneResponse putAnswersItem(String key, Answer answersItem) {
+    if (this.answers == null) {
+      this.answers = new LinkedHashMap<>();
+    }
     this.answers.put(key, answersItem);
     return this;
   }
@@ -137,20 +171,22 @@ public class SystemOneResponse {
       return false;
     }
     SystemOneResponse systemOneResponse = (SystemOneResponse) o;
-    return Objects.equals(this.model, systemOneResponse.model) &&
+    return Objects.equals(this.id, systemOneResponse.id) &&
+        Objects.equals(this.model, systemOneResponse.model) &&
         Objects.equals(this.answers, systemOneResponse.answers) &&
         Objects.equals(this.usage, systemOneResponse.usage);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(model, answers, usage);
+    return Objects.hash(id, model, answers, usage);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SystemOneResponse {\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    model: ").append(toIndentedString(model)).append("\n");
     sb.append("    answers: ").append(toIndentedString(answers)).append("\n");
     sb.append("    usage: ").append(toIndentedString(usage)).append("\n");
@@ -178,6 +214,10 @@ public class SystemOneResponse {
       this.instance = instance;
     }
 
+    public SystemOneResponse.Builder id(String id) {
+      this.instance.id = id;
+      return this;
+    }
     public SystemOneResponse.Builder model(String model) {
       this.instance.model = model;
       return this;
@@ -224,6 +264,7 @@ public class SystemOneResponse {
   */
   public SystemOneResponse.Builder toBuilder() {
     return new SystemOneResponse.Builder()
+      .id(getId())
       .model(getModel())
       .answers(getAnswers())
       .usage(getUsage());

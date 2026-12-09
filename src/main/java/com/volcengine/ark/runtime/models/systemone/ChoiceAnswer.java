@@ -19,6 +19,7 @@ package com.volcengine.ark.runtime.models.systemone;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -109,6 +110,9 @@ public class ChoiceAnswer implements Answer {
   }
 
   public ChoiceAnswer putProbabilitiesItem(String key, Double probabilitiesItem) {
+    if (this.probabilities == null) {
+      this.probabilities = new LinkedHashMap<>();
+    }
     this.probabilities.put(key, probabilitiesItem);
     return this;
   }

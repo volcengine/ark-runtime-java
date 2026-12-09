@@ -32,7 +32,7 @@ import java.util.Objects;
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class InputTokensDetails {
   public static final String JSON_PROPERTY_CACHED_TOKENS = "cached_tokens";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Long cachedTokens;
 
   public static final String JSON_PROPERTY_AUDIO_TOKENS = "audio_tokens";
@@ -46,7 +46,7 @@ public class InputTokensDetails {
   public InputTokensDetails() {
   }
 
-  public InputTokensDetails cachedTokens(@javax.annotation.Nonnull Long cachedTokens) {
+  public InputTokensDetails cachedTokens(@javax.annotation.Nullable Long cachedTokens) {
 
     this.cachedTokens = cachedTokens;
     return this;
@@ -56,18 +56,18 @@ public class InputTokensDetails {
    * Get cachedTokens
    * @return cachedTokens
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_CACHED_TOKENS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CACHED_TOKENS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Long getCachedTokens() {
     return cachedTokens;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_CACHED_TOKENS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCachedTokens(@javax.annotation.Nonnull Long cachedTokens) {
+  @JsonProperty(value = JSON_PROPERTY_CACHED_TOKENS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCachedTokens(@javax.annotation.Nullable Long cachedTokens) {
     this.cachedTokens = cachedTokens;
   }
 

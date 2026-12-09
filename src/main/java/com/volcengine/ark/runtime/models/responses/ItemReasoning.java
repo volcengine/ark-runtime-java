@@ -29,10 +29,10 @@ import java.util.Objects;
 @JsonPropertyOrder({
   ItemReasoning.JSON_PROPERTY_ID,
   ItemReasoning.JSON_PROPERTY_TYPE,
-  ItemReasoning.JSON_PROPERTY_STATUS,
   ItemReasoning.JSON_PROPERTY_SUMMARY,
   ItemReasoning.JSON_PROPERTY_CONTENT,
-  ItemReasoning.JSON_PROPERTY_ENCRYPTED_CONTENT
+  ItemReasoning.JSON_PROPERTY_ENCRYPTED_CONTENT,
+  ItemReasoning.JSON_PROPERTY_STATUS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ItemReasoning implements InputItem, OutputItem {
@@ -43,10 +43,6 @@ public class ItemReasoning implements InputItem, OutputItem {
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nonnull
   private ItemType type = ItemType.REASONING;
-
-  public static final String JSON_PROPERTY_STATUS = "status";
-  @javax.annotation.Nullable
-  private ItemStatus status;
 
   public static final String JSON_PROPERTY_SUMMARY = "summary";
   @javax.annotation.Nullable
@@ -59,6 +55,10 @@ public class ItemReasoning implements InputItem, OutputItem {
   public static final String JSON_PROPERTY_ENCRYPTED_CONTENT = "encrypted_content";
   @javax.annotation.Nullable
   private String encryptedContent;
+
+  public static final String JSON_PROPERTY_STATUS = "status";
+  @javax.annotation.Nullable
+  private ItemStatus status;
 
   public ItemReasoning() {
   }
@@ -113,31 +113,6 @@ public class ItemReasoning implements InputItem, OutputItem {
     this.type = type;
   }
 
-  public ItemReasoning status(@javax.annotation.Nullable ItemStatus status) {
-
-    this.status = status;
-    return this;
-  }
-
-  /**
-   * Get status
-   * @return status
-   */
-  @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public ItemStatus getStatus() {
-    return status;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStatus(@javax.annotation.Nullable ItemStatus status) {
-    this.status = status;
-  }
-
   public ItemReasoning summary(@javax.annotation.Nullable List<ReasoningSummaryPart> summary) {
 
     this.summary = summary;
@@ -158,7 +133,7 @@ public class ItemReasoning implements InputItem, OutputItem {
    */
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_SUMMARY, required = false)
-  @JsonInclude(value = JsonInclude.Include.NON_EMPTY)
+  @JsonInclude(value = JsonInclude.Include.NON_NULL)
 
   public List<ReasoningSummaryPart> getSummary() {
     return summary;
@@ -166,7 +141,7 @@ public class ItemReasoning implements InputItem, OutputItem {
 
 
   @JsonProperty(value = JSON_PROPERTY_SUMMARY, required = false)
-  @JsonInclude(value = JsonInclude.Include.NON_EMPTY)
+  @JsonInclude(value = JsonInclude.Include.NON_NULL)
   public void setSummary(@javax.annotation.Nullable List<ReasoningSummaryPart> summary) {
     this.summary = summary;
   }
@@ -191,7 +166,7 @@ public class ItemReasoning implements InputItem, OutputItem {
    */
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_CONTENT, required = false)
-  @JsonInclude(value = JsonInclude.Include.NON_EMPTY)
+  @JsonInclude(value = JsonInclude.Include.NON_NULL)
 
   public List<OutputContentItem> getContent() {
     return content;
@@ -199,7 +174,7 @@ public class ItemReasoning implements InputItem, OutputItem {
 
 
   @JsonProperty(value = JSON_PROPERTY_CONTENT, required = false)
-  @JsonInclude(value = JsonInclude.Include.NON_EMPTY)
+  @JsonInclude(value = JsonInclude.Include.NON_NULL)
   public void setContent(@javax.annotation.Nullable List<OutputContentItem> content) {
     this.content = content;
   }
@@ -229,6 +204,31 @@ public class ItemReasoning implements InputItem, OutputItem {
     this.encryptedContent = encryptedContent;
   }
 
+  public ItemReasoning status(@javax.annotation.Nullable ItemStatus status) {
+
+    this.status = status;
+    return this;
+  }
+
+  /**
+   * Get status
+   * @return status
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public ItemStatus getStatus() {
+    return status;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setStatus(@javax.annotation.Nullable ItemStatus status) {
+    this.status = status;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -241,15 +241,15 @@ public class ItemReasoning implements InputItem, OutputItem {
     ItemReasoning itemReasoning = (ItemReasoning) o;
     return Objects.equals(this.id, itemReasoning.id) &&
         Objects.equals(this.type, itemReasoning.type) &&
-        Objects.equals(this.status, itemReasoning.status) &&
         Objects.equals(this.summary, itemReasoning.summary) &&
         Objects.equals(this.content, itemReasoning.content) &&
-        Objects.equals(this.encryptedContent, itemReasoning.encryptedContent);
+        Objects.equals(this.encryptedContent, itemReasoning.encryptedContent) &&
+        Objects.equals(this.status, itemReasoning.status);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, status, summary, content, encryptedContent);
+    return Objects.hash(id, type, summary, content, encryptedContent, status);
   }
 
   @Override
@@ -258,10 +258,10 @@ public class ItemReasoning implements InputItem, OutputItem {
     sb.append("class ItemReasoning {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
-    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    summary: ").append(toIndentedString(summary)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    encryptedContent: ").append(toIndentedString(encryptedContent)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -294,10 +294,6 @@ public class ItemReasoning implements InputItem, OutputItem {
       this.instance.type = type;
       return this;
     }
-    public ItemReasoning.Builder status(ItemStatus status) {
-      this.instance.status = status;
-      return this;
-    }
     public ItemReasoning.Builder summary(List<ReasoningSummaryPart> summary) {
       this.instance.summary = summary;
       return this;
@@ -308,6 +304,10 @@ public class ItemReasoning implements InputItem, OutputItem {
     }
     public ItemReasoning.Builder encryptedContent(String encryptedContent) {
       this.instance.encryptedContent = encryptedContent;
+      return this;
+    }
+    public ItemReasoning.Builder status(ItemStatus status) {
+      this.instance.status = status;
       return this;
     }
 
@@ -346,10 +346,10 @@ public class ItemReasoning implements InputItem, OutputItem {
     return new ItemReasoning.Builder()
       .id(getId())
       .type(getType())
-      .status(getStatus())
       .summary(getSummary())
       .content(getContent())
-      .encryptedContent(getEncryptedContent());
+      .encryptedContent(getEncryptedContent())
+      .status(getStatus());
   }
 
 

@@ -26,6 +26,7 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({
   Usage.JSON_PROPERTY_INPUT_TOKENS,
+  Usage.JSON_PROPERTY_INPUT_TOKENS_DETAILS,
   Usage.JSON_PROPERTY_OUTPUT_TOKENS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
@@ -33,6 +34,10 @@ public class Usage {
   public static final String JSON_PROPERTY_INPUT_TOKENS = "input_tokens";
   @javax.annotation.Nonnull
   private Long inputTokens;
+
+  public static final String JSON_PROPERTY_INPUT_TOKENS_DETAILS = "input_tokens_details";
+  @javax.annotation.Nonnull
+  private InputTokensDetails inputTokensDetails;
 
   public static final String JSON_PROPERTY_OUTPUT_TOKENS = "output_tokens";
   @javax.annotation.Nonnull
@@ -65,6 +70,31 @@ public class Usage {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setInputTokens(@javax.annotation.Nonnull Long inputTokens) {
     this.inputTokens = inputTokens;
+  }
+
+  public Usage inputTokensDetails(@javax.annotation.Nonnull InputTokensDetails inputTokensDetails) {
+
+    this.inputTokensDetails = inputTokensDetails;
+    return this;
+  }
+
+  /**
+   * Input-token breakdown. Do not add cached_tokens to input_tokens. Uncached input tokens equal input_tokens minus cached_tokens; consult model pricing for their respective rates.
+   * @return inputTokensDetails
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_INPUT_TOKENS_DETAILS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public InputTokensDetails getInputTokensDetails() {
+    return inputTokensDetails;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INPUT_TOKENS_DETAILS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setInputTokensDetails(@javax.annotation.Nonnull InputTokensDetails inputTokensDetails) {
+    this.inputTokensDetails = inputTokensDetails;
   }
 
   public Usage outputTokens(@javax.annotation.Nonnull Long outputTokens) {
@@ -104,12 +134,13 @@ public class Usage {
     }
     Usage usage = (Usage) o;
     return Objects.equals(this.inputTokens, usage.inputTokens) &&
+        Objects.equals(this.inputTokensDetails, usage.inputTokensDetails) &&
         Objects.equals(this.outputTokens, usage.outputTokens);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(inputTokens, outputTokens);
+    return Objects.hash(inputTokens, inputTokensDetails, outputTokens);
   }
 
   @Override
@@ -117,6 +148,7 @@ public class Usage {
     StringBuilder sb = new StringBuilder();
     sb.append("class Usage {\n");
     sb.append("    inputTokens: ").append(toIndentedString(inputTokens)).append("\n");
+    sb.append("    inputTokensDetails: ").append(toIndentedString(inputTokensDetails)).append("\n");
     sb.append("    outputTokens: ").append(toIndentedString(outputTokens)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -144,6 +176,10 @@ public class Usage {
 
     public Usage.Builder inputTokens(Long inputTokens) {
       this.instance.inputTokens = inputTokens;
+      return this;
+    }
+    public Usage.Builder inputTokensDetails(InputTokensDetails inputTokensDetails) {
+      this.instance.inputTokensDetails = inputTokensDetails;
       return this;
     }
     public Usage.Builder outputTokens(Long outputTokens) {
@@ -185,6 +221,7 @@ public class Usage {
   public Usage.Builder toBuilder() {
     return new Usage.Builder()
       .inputTokens(getInputTokens())
+      .inputTokensDetails(getInputTokensDetails())
       .outputTokens(getOutputTokens());
   }
 

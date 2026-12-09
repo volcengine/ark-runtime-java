@@ -566,7 +566,7 @@ public class Response {
    */
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_TOOLS, required = false)
-  @JsonInclude(value = JsonInclude.Include.NON_EMPTY)
+  @JsonInclude(value = JsonInclude.Include.NON_NULL)
 
   public List<Tool> getTools() {
     return tools;
@@ -574,7 +574,7 @@ public class Response {
 
 
   @JsonProperty(value = JSON_PROPERTY_TOOLS, required = false)
-  @JsonInclude(value = JsonInclude.Include.NON_EMPTY)
+  @JsonInclude(value = JsonInclude.Include.NON_NULL)
   public void setTools(@javax.annotation.Nullable List<Tool> tools) {
     this.tools = tools;
   }
