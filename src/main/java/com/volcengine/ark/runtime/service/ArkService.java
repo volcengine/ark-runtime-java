@@ -102,6 +102,8 @@ import com.volcengine.ark.runtime.models.session.SessionThread;
 import com.volcengine.ark.runtime.models.session.UpdateSessionRequest;
 import com.volcengine.ark.runtime.models.skill.Skill;
 import com.volcengine.ark.runtime.models.skill.SkillVersion;
+import com.volcengine.ark.runtime.models.systemone.SystemOneRequest;
+import com.volcengine.ark.runtime.models.systemone.SystemOneResponse;
 import com.volcengine.ark.runtime.models.tokenization.TokenizationRequest;
 import com.volcengine.ark.runtime.models.tokenization.TokenizationResponse;
 import com.volcengine.ark.runtime.models.vault.CreateCredentialRequest;
@@ -337,6 +339,15 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
             throw new ArkException("streaming is not supported for batch chat completions");
         }
         return execute(api.createBatchChatCompletion(request, request.getModel(), customHeaders));
+    }
+
+    /** Evaluate questions synchronously. Supply the beta header through customHeaders. */
+    public SystemOneResponse evaluateSystemOne(SystemOneRequest request) {
+        return evaluateSystemOne(request, new HashMap<>());
+    }
+
+    public SystemOneResponse evaluateSystemOne(SystemOneRequest request, Map<String, String> customHeaders) {
+        return execute(api.evaluateSystemOne(request, request.getModel(), customHeaders));
     }
 
     public EmbeddingResponse createEmbeddings(EmbeddingRequest request) {

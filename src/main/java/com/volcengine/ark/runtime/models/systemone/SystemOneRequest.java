@@ -19,6 +19,7 @@ package com.volcengine.ark.runtime.models.systemone;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -104,6 +105,9 @@ public class SystemOneRequest {
   }
 
   public SystemOneRequest putQuestionsItem(String key, Question questionsItem) {
+    if (this.questions == null) {
+      this.questions = new LinkedHashMap<>();
+    }
     this.questions.put(key, questionsItem);
     return this;
   }

@@ -19,6 +19,7 @@ package com.volcengine.ark.runtime.models.systemone;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -115,6 +116,9 @@ public class ScoreAnswer implements Answer {
   }
 
   public ScoreAnswer putLegendItem(String key, Instructions legendItem) {
+    if (this.legend == null) {
+      this.legend = new LinkedHashMap<>();
+    }
     this.legend.put(key, legendItem);
     return this;
   }
@@ -145,6 +149,9 @@ public class ScoreAnswer implements Answer {
   }
 
   public ScoreAnswer putProbabilitiesItem(String key, Double probabilitiesItem) {
+    if (this.probabilities == null) {
+      this.probabilities = new LinkedHashMap<>();
+    }
     this.probabilities.put(key, probabilitiesItem);
     return this;
   }

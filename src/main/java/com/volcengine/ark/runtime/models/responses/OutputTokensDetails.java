@@ -30,13 +30,13 @@ import java.util.Objects;
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class OutputTokensDetails {
   public static final String JSON_PROPERTY_REASONING_TOKENS = "reasoning_tokens";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Long reasoningTokens;
 
   public OutputTokensDetails() {
   }
 
-  public OutputTokensDetails reasoningTokens(@javax.annotation.Nonnull Long reasoningTokens) {
+  public OutputTokensDetails reasoningTokens(@javax.annotation.Nullable Long reasoningTokens) {
 
     this.reasoningTokens = reasoningTokens;
     return this;
@@ -46,18 +46,18 @@ public class OutputTokensDetails {
    * Get reasoningTokens
    * @return reasoningTokens
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_REASONING_TOKENS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_REASONING_TOKENS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Long getReasoningTokens() {
     return reasoningTokens;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_REASONING_TOKENS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setReasoningTokens(@javax.annotation.Nonnull Long reasoningTokens) {
+  @JsonProperty(value = JSON_PROPERTY_REASONING_TOKENS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setReasoningTokens(@javax.annotation.Nullable Long reasoningTokens) {
     this.reasoningTokens = reasoningTokens;
   }
 

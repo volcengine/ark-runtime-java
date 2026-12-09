@@ -48,11 +48,11 @@ public class ResponseUsage {
   private Long totalTokens;
 
   public static final String JSON_PROPERTY_INPUT_TOKENS_DETAILS = "input_tokens_details";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private InputTokensDetails inputTokensDetails;
 
   public static final String JSON_PROPERTY_OUTPUT_TOKENS_DETAILS = "output_tokens_details";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private OutputTokensDetails outputTokensDetails;
 
   public static final String JSON_PROPERTY_TOOL_USAGE = "tool_usage";
@@ -141,53 +141,53 @@ public class ResponseUsage {
     this.totalTokens = totalTokens;
   }
 
-  public ResponseUsage inputTokensDetails(@javax.annotation.Nonnull InputTokensDetails inputTokensDetails) {
+  public ResponseUsage inputTokensDetails(@javax.annotation.Nullable InputTokensDetails inputTokensDetails) {
 
     this.inputTokensDetails = inputTokensDetails;
     return this;
   }
 
   /**
-   * A detailed breakdown of the input tokens.
+   * Get inputTokensDetails
    * @return inputTokensDetails
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_INPUT_TOKENS_DETAILS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_INPUT_TOKENS_DETAILS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public InputTokensDetails getInputTokensDetails() {
     return inputTokensDetails;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_INPUT_TOKENS_DETAILS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setInputTokensDetails(@javax.annotation.Nonnull InputTokensDetails inputTokensDetails) {
+  @JsonProperty(value = JSON_PROPERTY_INPUT_TOKENS_DETAILS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInputTokensDetails(@javax.annotation.Nullable InputTokensDetails inputTokensDetails) {
     this.inputTokensDetails = inputTokensDetails;
   }
 
-  public ResponseUsage outputTokensDetails(@javax.annotation.Nonnull OutputTokensDetails outputTokensDetails) {
+  public ResponseUsage outputTokensDetails(@javax.annotation.Nullable OutputTokensDetails outputTokensDetails) {
 
     this.outputTokensDetails = outputTokensDetails;
     return this;
   }
 
   /**
-   * A detailed breakdown of the output tokens.
+   * Get outputTokensDetails
    * @return outputTokensDetails
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_OUTPUT_TOKENS_DETAILS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_OUTPUT_TOKENS_DETAILS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public OutputTokensDetails getOutputTokensDetails() {
     return outputTokensDetails;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_OUTPUT_TOKENS_DETAILS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setOutputTokensDetails(@javax.annotation.Nonnull OutputTokensDetails outputTokensDetails) {
+  @JsonProperty(value = JSON_PROPERTY_OUTPUT_TOKENS_DETAILS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setOutputTokensDetails(@javax.annotation.Nullable OutputTokensDetails outputTokensDetails) {
     this.outputTokensDetails = outputTokensDetails;
   }
 

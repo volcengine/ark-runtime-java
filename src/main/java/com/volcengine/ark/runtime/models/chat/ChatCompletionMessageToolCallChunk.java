@@ -83,7 +83,7 @@ public class ChatCompletionMessageToolCallChunk {
   }
 
   /**
-   * The ID of the tool call.
+   * Get id
    * @return id
    */
   @javax.annotation.Nullable

@@ -21,6 +21,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -379,6 +380,9 @@ public class MemoryStore {
   }
 
   public MemoryStore putMetadataItem(String key, String metadataItem) {
+    if (this.metadata == null) {
+      this.metadata = new LinkedHashMap<>();
+    }
     this.metadata.put(key, metadataItem);
     return this;
   }

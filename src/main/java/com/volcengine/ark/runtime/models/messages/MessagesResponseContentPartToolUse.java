@@ -19,6 +19,7 @@ package com.volcengine.ark.runtime.models.messages;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -134,6 +135,9 @@ public class MessagesResponseContentPartToolUse implements MessagesResponseConte
   }
 
   public MessagesResponseContentPartToolUse putInputItem(String key, Object inputItem) {
+    if (this.input == null) {
+      this.input = new LinkedHashMap<>();
+    }
     this.input.put(key, inputItem);
     return this;
   }

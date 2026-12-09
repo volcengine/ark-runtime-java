@@ -46,11 +46,11 @@ public class CompletionUsage {
   private Integer totalTokens;
 
   public static final String JSON_PROPERTY_PROMPT_TOKENS_DETAILS = "prompt_tokens_details";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private PromptTokensDetails promptTokensDetails;
 
   public static final String JSON_PROPERTY_COMPLETION_TOKENS_DETAILS = "completion_tokens_details";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private CompletionTokensDetails completionTokensDetails;
 
   public CompletionUsage() {
@@ -131,53 +131,53 @@ public class CompletionUsage {
     this.totalTokens = totalTokens;
   }
 
-  public CompletionUsage promptTokensDetails(@javax.annotation.Nonnull PromptTokensDetails promptTokensDetails) {
+  public CompletionUsage promptTokensDetails(@javax.annotation.Nullable PromptTokensDetails promptTokensDetails) {
 
     this.promptTokensDetails = promptTokensDetails;
     return this;
   }
 
   /**
-   * A detailed breakdown of the prompt tokens.
+   * Get promptTokensDetails
    * @return promptTokensDetails
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_PROMPT_TOKENS_DETAILS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PROMPT_TOKENS_DETAILS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public PromptTokensDetails getPromptTokensDetails() {
     return promptTokensDetails;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_PROMPT_TOKENS_DETAILS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPromptTokensDetails(@javax.annotation.Nonnull PromptTokensDetails promptTokensDetails) {
+  @JsonProperty(value = JSON_PROPERTY_PROMPT_TOKENS_DETAILS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPromptTokensDetails(@javax.annotation.Nullable PromptTokensDetails promptTokensDetails) {
     this.promptTokensDetails = promptTokensDetails;
   }
 
-  public CompletionUsage completionTokensDetails(@javax.annotation.Nonnull CompletionTokensDetails completionTokensDetails) {
+  public CompletionUsage completionTokensDetails(@javax.annotation.Nullable CompletionTokensDetails completionTokensDetails) {
 
     this.completionTokensDetails = completionTokensDetails;
     return this;
   }
 
   /**
-   * A detailed breakdown of the completion tokens.
+   * Get completionTokensDetails
    * @return completionTokensDetails
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_COMPLETION_TOKENS_DETAILS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_COMPLETION_TOKENS_DETAILS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public CompletionTokensDetails getCompletionTokensDetails() {
     return completionTokensDetails;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_COMPLETION_TOKENS_DETAILS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCompletionTokensDetails(@javax.annotation.Nonnull CompletionTokensDetails completionTokensDetails) {
+  @JsonProperty(value = JSON_PROPERTY_COMPLETION_TOKENS_DETAILS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCompletionTokensDetails(@javax.annotation.Nullable CompletionTokensDetails completionTokensDetails) {
     this.completionTokensDetails = completionTokensDetails;
   }
 

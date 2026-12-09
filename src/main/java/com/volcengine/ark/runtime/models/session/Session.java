@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -344,6 +345,9 @@ public class Session {
   }
 
   public Session putAgentItem(String key, Object agentItem) {
+    if (this.agent == null) {
+      this.agent = new LinkedHashMap<>();
+    }
     this.agent.put(key, agentItem);
     return this;
   }

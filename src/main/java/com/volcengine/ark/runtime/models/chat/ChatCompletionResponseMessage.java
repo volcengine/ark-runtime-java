@@ -40,7 +40,7 @@ public class ChatCompletionResponseMessage {
   private ChatCompletionRole role;
 
   public static final String JSON_PROPERTY_CONTENT = "content";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String content;
 
   public static final String JSON_PROPERTY_REASONING_CONTENT = "reasoning_content";
@@ -83,28 +83,28 @@ public class ChatCompletionResponseMessage {
     this.role = role;
   }
 
-  public ChatCompletionResponseMessage content(@javax.annotation.Nonnull String content) {
+  public ChatCompletionResponseMessage content(@javax.annotation.Nullable String content) {
 
     this.content = content;
     return this;
   }
 
   /**
-   * The contents of the message.
+   * Get content
    * @return content
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_CONTENT, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CONTENT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getContent() {
     return content;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_CONTENT, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setContent(@javax.annotation.Nonnull String content) {
+  @JsonProperty(value = JSON_PROPERTY_CONTENT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setContent(@javax.annotation.Nullable String content) {
     this.content = content;
   }
 

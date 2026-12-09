@@ -42,7 +42,7 @@ public class ChatCompletionResponseChoice {
   private ChatCompletionResponseMessage message;
 
   public static final String JSON_PROPERTY_FINISH_REASON = "finish_reason";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private FinishReason finishReason;
 
   public static final String JSON_PROPERTY_MODERATION_HIT_TYPE = "moderation_hit_type";
@@ -106,28 +106,28 @@ public class ChatCompletionResponseChoice {
     this.message = message;
   }
 
-  public ChatCompletionResponseChoice finishReason(@javax.annotation.Nonnull FinishReason finishReason) {
+  public ChatCompletionResponseChoice finishReason(@javax.annotation.Nullable FinishReason finishReason) {
 
     this.finishReason = finishReason;
     return this;
   }
 
   /**
-   * The reason the model stopped generating tokens.
+   * Get finishReason
    * @return finishReason
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_FINISH_REASON, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_FINISH_REASON, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public FinishReason getFinishReason() {
     return finishReason;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_FINISH_REASON, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setFinishReason(@javax.annotation.Nonnull FinishReason finishReason) {
+  @JsonProperty(value = JSON_PROPERTY_FINISH_REASON, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setFinishReason(@javax.annotation.Nullable FinishReason finishReason) {
     this.finishReason = finishReason;
   }
 

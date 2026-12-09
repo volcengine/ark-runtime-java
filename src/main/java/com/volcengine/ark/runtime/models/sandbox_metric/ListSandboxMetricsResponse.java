@@ -19,6 +19,7 @@ package com.volcengine.ark.runtime.models.sandbox_metric;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -44,6 +45,9 @@ public class ListSandboxMetricsResponse {
   }
 
   public ListSandboxMetricsResponse putDataItem(String key, SandboxMetric dataItem) {
+    if (this.data == null) {
+      this.data = new LinkedHashMap<>();
+    }
     this.data.put(key, dataItem);
     return this;
   }

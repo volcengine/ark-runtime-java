@@ -84,6 +84,8 @@ import com.volcengine.ark.runtime.models.session.SessionThread;
 import com.volcengine.ark.runtime.models.session.UpdateSessionRequest;
 import com.volcengine.ark.runtime.models.skill.Skill;
 import com.volcengine.ark.runtime.models.skill.SkillVersion;
+import com.volcengine.ark.runtime.models.systemone.SystemOneRequest;
+import com.volcengine.ark.runtime.models.systemone.SystemOneResponse;
 import com.volcengine.ark.runtime.models.tokenization.TokenizationRequest;
 import com.volcengine.ark.runtime.models.tokenization.TokenizationResponse;
 import com.volcengine.ark.runtime.models.vault.CreateCredentialRequest;
@@ -118,6 +120,9 @@ public interface ArkApi {
     @Streaming
     @POST("/api/v3/chat/completions")
     Call<ResponseBody> streamChatCompletion(@Body ChatCompletionRequest request, @Header(Const.REQUEST_MODEL) String model, @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/systemone")
+    Single<SystemOneResponse> evaluateSystemOne(@Body SystemOneRequest request, @Header(Const.REQUEST_MODEL) String model, @HeaderMap Map<String, String> customHeaders);
 
     @POST("/api/v3/embeddings")
     Single<EmbeddingResponse> createEmbeddings(@Body EmbeddingRequest request, @Header(Const.REQUEST_MODEL) String model, @HeaderMap Map<String, String> customHeaders);
