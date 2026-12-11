@@ -27,7 +27,8 @@ import java.util.Objects;
 @JsonPropertyOrder({
   ResponseCreatedEvent.JSON_PROPERTY_TYPE,
   ResponseCreatedEvent.JSON_PROPERTY_RESPONSE,
-  ResponseCreatedEvent.JSON_PROPERTY_SEQUENCE_NUMBER
+  ResponseCreatedEvent.JSON_PROPERTY_SEQUENCE_NUMBER,
+  ResponseCreatedEvent.JSON_PROPERTY_SERVICE_TIER
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ResponseCreatedEvent implements ResponseStreamEvent {
@@ -42,6 +43,10 @@ public class ResponseCreatedEvent implements ResponseStreamEvent {
   public static final String JSON_PROPERTY_SEQUENCE_NUMBER = "sequence_number";
   @javax.annotation.Nonnull
   private Long sequenceNumber;
+
+  public static final String JSON_PROPERTY_SERVICE_TIER = "service_tier";
+  @javax.annotation.Nullable
+  private ServiceTier serviceTier;
 
   public ResponseCreatedEvent() {
   }
@@ -121,6 +126,31 @@ public class ResponseCreatedEvent implements ResponseStreamEvent {
     this.sequenceNumber = sequenceNumber;
   }
 
+  public ResponseCreatedEvent serviceTier(@javax.annotation.Nullable ServiceTier serviceTier) {
+
+    this.serviceTier = serviceTier;
+    return this;
+  }
+
+  /**
+   * Get serviceTier
+   * @return serviceTier
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SERVICE_TIER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public ServiceTier getServiceTier() {
+    return serviceTier;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SERVICE_TIER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setServiceTier(@javax.annotation.Nullable ServiceTier serviceTier) {
+    this.serviceTier = serviceTier;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -133,12 +163,13 @@ public class ResponseCreatedEvent implements ResponseStreamEvent {
     ResponseCreatedEvent responseCreatedEvent = (ResponseCreatedEvent) o;
     return Objects.equals(this.type, responseCreatedEvent.type) &&
         Objects.equals(this.response, responseCreatedEvent.response) &&
-        Objects.equals(this.sequenceNumber, responseCreatedEvent.sequenceNumber);
+        Objects.equals(this.sequenceNumber, responseCreatedEvent.sequenceNumber) &&
+        Objects.equals(this.serviceTier, responseCreatedEvent.serviceTier);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, response, sequenceNumber);
+    return Objects.hash(type, response, sequenceNumber, serviceTier);
   }
 
   @Override
@@ -148,6 +179,7 @@ public class ResponseCreatedEvent implements ResponseStreamEvent {
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    response: ").append(toIndentedString(response)).append("\n");
     sb.append("    sequenceNumber: ").append(toIndentedString(sequenceNumber)).append("\n");
+    sb.append("    serviceTier: ").append(toIndentedString(serviceTier)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -182,6 +214,10 @@ public class ResponseCreatedEvent implements ResponseStreamEvent {
     }
     public ResponseCreatedEvent.Builder sequenceNumber(Long sequenceNumber) {
       this.instance.sequenceNumber = sequenceNumber;
+      return this;
+    }
+    public ResponseCreatedEvent.Builder serviceTier(ServiceTier serviceTier) {
+      this.instance.serviceTier = serviceTier;
       return this;
     }
 
@@ -220,7 +256,8 @@ public class ResponseCreatedEvent implements ResponseStreamEvent {
     return new ResponseCreatedEvent.Builder()
       .type(getType())
       .response(getResponse())
-      .sequenceNumber(getSequenceNumber());
+      .sequenceNumber(getSequenceNumber())
+      .serviceTier(getServiceTier());
   }
 
 
