@@ -124,6 +124,18 @@ public class ListSessionEventsResponse {
         if (id instanceof String) {
             ev.setId((String) id);
         }
+        Object turn = item.get("turn_id");
+        if (turn instanceof String || (turn == null && item.containsKey("turn_id"))) {
+            ev.setTurnId((String) turn);
+        }
+        Object thread = item.get("session_thread_id");
+        if (thread instanceof String) {
+            ev.setSessionThreadId((String) thread);
+        }
+        Object created = item.get("created_at");
+        if (created instanceof String) {
+            ev.setCreatedAt((String) created);
+        }
         Object at = item.get("processed_at");
         if (at instanceof String) {
             ev.setProcessedAt((String) at);

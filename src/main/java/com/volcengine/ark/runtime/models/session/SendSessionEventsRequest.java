@@ -27,15 +27,45 @@ import java.util.Objects;
  * SendSessionEvents 请求体。
  */
 @JsonPropertyOrder({
+  SendSessionEventsRequest.JSON_PROPERTY_DRY_RUN,
   SendSessionEventsRequest.JSON_PROPERTY_EVENTS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class SendSessionEventsRequest {
+  public static final String JSON_PROPERTY_DRY_RUN = "dry_run";
+  @javax.annotation.Nullable
+  private Boolean dryRun;
+
   public static final String JSON_PROPERTY_EVENTS = "events";
   @javax.annotation.Nonnull
   private List<ManagedAgentsEventParams> events;
 
   public SendSessionEventsRequest() {
+  }
+
+  public SendSessionEventsRequest dryRun(@javax.annotation.Nullable Boolean dryRun) {
+
+    this.dryRun = dryRun;
+    return this;
+  }
+
+  /**
+   * 仅校验本批事件。
+   * @return dryRun
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_DRY_RUN, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getDryRun() {
+    return dryRun;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DRY_RUN, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDryRun(@javax.annotation.Nullable Boolean dryRun) {
+    this.dryRun = dryRun;
   }
 
   public SendSessionEventsRequest events(@javax.annotation.Nonnull List<ManagedAgentsEventParams> events) {
@@ -81,18 +111,20 @@ public class SendSessionEventsRequest {
       return false;
     }
     SendSessionEventsRequest sendSessionEventsRequest = (SendSessionEventsRequest) o;
-    return Objects.equals(this.events, sendSessionEventsRequest.events);
+    return Objects.equals(this.dryRun, sendSessionEventsRequest.dryRun) &&
+        Objects.equals(this.events, sendSessionEventsRequest.events);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(events);
+    return Objects.hash(dryRun, events);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SendSessionEventsRequest {\n");
+    sb.append("    dryRun: ").append(toIndentedString(dryRun)).append("\n");
     sb.append("    events: ").append(toIndentedString(events)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -118,6 +150,10 @@ public class SendSessionEventsRequest {
       this.instance = instance;
     }
 
+    public SendSessionEventsRequest.Builder dryRun(Boolean dryRun) {
+      this.instance.dryRun = dryRun;
+      return this;
+    }
     public SendSessionEventsRequest.Builder events(List<ManagedAgentsEventParams> events) {
       this.instance.events = events;
       return this;
@@ -156,6 +192,7 @@ public class SendSessionEventsRequest {
   */
   public SendSessionEventsRequest.Builder toBuilder() {
     return new SendSessionEventsRequest.Builder()
+      .dryRun(getDryRun())
       .events(getEvents());
   }
 

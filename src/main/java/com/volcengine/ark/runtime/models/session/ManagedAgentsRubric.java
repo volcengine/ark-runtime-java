@@ -26,6 +26,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = ManagedAgentsTextRubricParams.class, name = "text"),
 })
 
+@com.volcengine.ark.runtime.utils.UnknownVariantFallback(UnknownManagedAgentsRubric.class)
 public interface ManagedAgentsRubric {
     public ManagedAgentsRubricType getType();
 }

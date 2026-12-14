@@ -28,15 +28,53 @@ import java.util.Objects;
  * SendSessionEvents 响应体（回执）。
  */
 @JsonPropertyOrder({
+  SendSessionEventsResponse.JSON_PROPERTY_ACCEPTED_EVENT_IDS,
   SendSessionEventsResponse.JSON_PROPERTY_DATA
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class SendSessionEventsResponse {
+  public static final String JSON_PROPERTY_ACCEPTED_EVENT_IDS = "accepted_event_ids";
+  @javax.annotation.Nullable
+  private List<String> acceptedEventIds;
+
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nonnull
   private List<Map<String, Object>> data;
 
   public SendSessionEventsResponse() {
+  }
+
+  public SendSessionEventsResponse acceptedEventIds(@javax.annotation.Nullable List<String> acceptedEventIds) {
+
+    this.acceptedEventIds = acceptedEventIds;
+    return this;
+  }
+
+  public SendSessionEventsResponse addAcceptedEventIdsItem(String acceptedEventIdsItem) {
+    if (this.acceptedEventIds == null) {
+      this.acceptedEventIds = new ArrayList<>();
+    }
+    this.acceptedEventIds.add(acceptedEventIdsItem);
+    return this;
+  }
+
+  /**
+   * 运行时确认已持久化的 Fork 初始输入 ID。
+   * @return acceptedEventIds
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ACCEPTED_EVENT_IDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.NON_NULL)
+
+  public List<String> getAcceptedEventIds() {
+    return acceptedEventIds;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ACCEPTED_EVENT_IDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.NON_NULL)
+  public void setAcceptedEventIds(@javax.annotation.Nullable List<String> acceptedEventIds) {
+    this.acceptedEventIds = acceptedEventIds;
   }
 
   public SendSessionEventsResponse data(@javax.annotation.Nonnull List<Map<String, Object>> data) {
@@ -82,18 +120,20 @@ public class SendSessionEventsResponse {
       return false;
     }
     SendSessionEventsResponse sendSessionEventsResponse = (SendSessionEventsResponse) o;
-    return Objects.equals(this.data, sendSessionEventsResponse.data);
+    return Objects.equals(this.acceptedEventIds, sendSessionEventsResponse.acceptedEventIds) &&
+        Objects.equals(this.data, sendSessionEventsResponse.data);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data);
+    return Objects.hash(acceptedEventIds, data);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SendSessionEventsResponse {\n");
+    sb.append("    acceptedEventIds: ").append(toIndentedString(acceptedEventIds)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -119,6 +159,10 @@ public class SendSessionEventsResponse {
       this.instance = instance;
     }
 
+    public SendSessionEventsResponse.Builder acceptedEventIds(List<String> acceptedEventIds) {
+      this.instance.acceptedEventIds = acceptedEventIds;
+      return this;
+    }
     public SendSessionEventsResponse.Builder data(List<Map<String, Object>> data) {
       this.instance.data = data;
       return this;
@@ -157,6 +201,7 @@ public class SendSessionEventsResponse {
   */
   public SendSessionEventsResponse.Builder toBuilder() {
     return new SendSessionEventsResponse.Builder()
+      .acceptedEventIds(getAcceptedEventIds())
       .data(getData());
   }
 

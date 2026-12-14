@@ -22,6 +22,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type", visible = true)
 @JsonSubTypes({
+  @JsonSubTypes.Type(value = SpanHookResultParams.class, name = "span.hook_result"),
   @JsonSubTypes.Type(value = ManagedAgentsSystemMessageEventParams.class, name = "system.message"),
   @JsonSubTypes.Type(value = ManagedAgentsUserCustomToolResultEventParams.class, name = "user.custom_tool_result"),
   @JsonSubTypes.Type(value = ManagedAgentsUserDefineOutcomeEventParams.class, name = "user.define_outcome"),

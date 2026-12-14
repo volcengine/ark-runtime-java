@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * ListSessionEvents wire response. The &#x60;data&#x60; field carries the raw SessionEvent union (30+ variants: agent.* / session.* / span.* / user.* echoes); the Go SDK dispatches each item into a concrete ManagedAgentsSessionEvent typed variant on the client side. This model is the internal wire shape — SDKs expose a friendlier struct with a typed Events slice.
+ * 历史事件保留原始 JSON。已知类型可按 KnownSessionEvent 解码，未知类型由调用方按需处理。 event_start 和 event_delta 只出现在 SSE 流中。
  */
 @JsonPropertyOrder({
   ListSessionEventsResponseWire.JSON_PROPERTY_DATA,

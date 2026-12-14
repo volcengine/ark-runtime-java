@@ -27,6 +27,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = UrlVideoSource.class, name = "url"),
 })
 
+@com.volcengine.ark.runtime.utils.UnknownVariantFallback(UnknownVideoSource.class)
 public interface VideoSource {
     public VideoSourceType getType();
 }

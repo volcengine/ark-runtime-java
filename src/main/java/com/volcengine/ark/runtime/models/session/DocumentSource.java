@@ -28,6 +28,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = UrlDocumentSource.class, name = "url"),
 })
 
+@com.volcengine.ark.runtime.utils.UnknownVariantFallback(UnknownDocumentSource.class)
 public interface DocumentSource {
     public DocumentSourceType getType();
 }

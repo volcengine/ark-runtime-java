@@ -25,6 +25,11 @@ import com.fasterxml.jackson.annotation.JsonValue;
  */
 public enum ContentBlockType {
 
+  // SDK-only sentinel; original unknown wire value lives on UnknownVariant.
+  UNKNOWN("__ark_unknown_variant__"),
+
+  AUDIO("audio"),
+
   DOCUMENT("document"),
 
   IMAGE("image"),
@@ -54,6 +59,7 @@ public enum ContentBlockType {
   @JsonCreator
   public static ContentBlockType fromValue(String value) {
     for (ContentBlockType b : ContentBlockType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }

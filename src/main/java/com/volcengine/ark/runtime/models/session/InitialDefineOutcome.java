@@ -25,16 +25,20 @@ import java.util.Objects;
  * 初始目标事件必须单独提交。
  */
 @JsonPropertyOrder({
+  InitialDefineOutcome.JSON_PROPERTY_TYPE,
   InitialDefineOutcome.JSON_PROPERTY_DESCRIPTION,
   InitialDefineOutcome.JSON_PROPERTY_OUTCOME_ID,
   InitialDefineOutcome.JSON_PROPERTY_RUBRIC,
   InitialDefineOutcome.JSON_PROPERTY_MAX_ITERATIONS,
   InitialDefineOutcome.JSON_PROPERTY_SESSION_ID,
-  InitialDefineOutcome.JSON_PROPERTY_ID,
-  InitialDefineOutcome.JSON_PROPERTY_TYPE
+  InitialDefineOutcome.JSON_PROPERTY_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class InitialDefineOutcome implements SessionInitialEvent {
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nonnull
+  private SessionInitialEventType type = SessionInitialEventType.USER_DEFINE_OUTCOME;
+
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   @javax.annotation.Nonnull
   private String description;
@@ -59,11 +63,32 @@ public class InitialDefineOutcome implements SessionInitialEvent {
   @javax.annotation.Nullable
   private String id;
 
-  public static final String JSON_PROPERTY_TYPE = "type";
-  @javax.annotation.Nonnull
-  private SessionInitialEventType type = SessionInitialEventType.USER_DEFINE_OUTCOME;
-
   public InitialDefineOutcome() {
+  }
+
+  public InitialDefineOutcome type(@javax.annotation.Nonnull SessionInitialEventType type) {
+
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Get type
+   * @return type
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public SessionInitialEventType getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setType(@javax.annotation.Nonnull SessionInitialEventType type) {
+    this.type = type;
   }
 
   public InitialDefineOutcome description(@javax.annotation.Nonnull String description) {
@@ -216,31 +241,6 @@ public class InitialDefineOutcome implements SessionInitialEvent {
     this.id = id;
   }
 
-  public InitialDefineOutcome type(@javax.annotation.Nonnull SessionInitialEventType type) {
-
-    this.type = type;
-    return this;
-  }
-
-  /**
-   * Get type
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public SessionInitialEventType getType() {
-    return type;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(@javax.annotation.Nonnull SessionInitialEventType type) {
-    this.type = type;
-  }
-
 
   @Override
   public boolean equals(Object o) {
@@ -251,31 +251,31 @@ public class InitialDefineOutcome implements SessionInitialEvent {
       return false;
     }
     InitialDefineOutcome initialDefineOutcome = (InitialDefineOutcome) o;
-    return Objects.equals(this.description, initialDefineOutcome.description) &&
+    return Objects.equals(this.type, initialDefineOutcome.type) &&
+        Objects.equals(this.description, initialDefineOutcome.description) &&
         Objects.equals(this.outcomeId, initialDefineOutcome.outcomeId) &&
         Objects.equals(this.rubric, initialDefineOutcome.rubric) &&
         Objects.equals(this.maxIterations, initialDefineOutcome.maxIterations) &&
         Objects.equals(this.sessionId, initialDefineOutcome.sessionId) &&
-        Objects.equals(this.id, initialDefineOutcome.id) &&
-        Objects.equals(this.type, initialDefineOutcome.type);
+        Objects.equals(this.id, initialDefineOutcome.id);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, outcomeId, rubric, maxIterations, sessionId, id, type);
+    return Objects.hash(type, description, outcomeId, rubric, maxIterations, sessionId, id);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class InitialDefineOutcome {\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    outcomeId: ").append(toIndentedString(outcomeId)).append("\n");
     sb.append("    rubric: ").append(toIndentedString(rubric)).append("\n");
     sb.append("    maxIterations: ").append(toIndentedString(maxIterations)).append("\n");
     sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -300,6 +300,10 @@ public class InitialDefineOutcome implements SessionInitialEvent {
       this.instance = instance;
     }
 
+    public InitialDefineOutcome.Builder type(SessionInitialEventType type) {
+      this.instance.type = type;
+      return this;
+    }
     public InitialDefineOutcome.Builder description(String description) {
       this.instance.description = description;
       return this;
@@ -322,10 +326,6 @@ public class InitialDefineOutcome implements SessionInitialEvent {
     }
     public InitialDefineOutcome.Builder id(String id) {
       this.instance.id = id;
-      return this;
-    }
-    public InitialDefineOutcome.Builder type(SessionInitialEventType type) {
-      this.instance.type = type;
       return this;
     }
 
@@ -362,13 +362,13 @@ public class InitialDefineOutcome implements SessionInitialEvent {
   */
   public InitialDefineOutcome.Builder toBuilder() {
     return new InitialDefineOutcome.Builder()
+      .type(getType())
       .description(getDescription())
       .outcomeId(getOutcomeId())
       .rubric(getRubric())
       .maxIterations(getMaxIterations())
       .sessionId(getSessionId())
-      .id(getId())
-      .type(getType());
+      .id(getId());
   }
 
 

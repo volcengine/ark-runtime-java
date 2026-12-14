@@ -25,6 +25,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
  */
 public enum ManagedAgentsSessionStopReasonType {
 
+  // SDK-only sentinel; original unknown wire value lives on UnknownVariant.
+  UNKNOWN("__ark_unknown_variant__"),
+
   END_TURN("end_turn"),
 
   REQUIRES_ACTION("requires_action"),
@@ -50,6 +53,7 @@ public enum ManagedAgentsSessionStopReasonType {
   @JsonCreator
   public static ManagedAgentsSessionStopReasonType fromValue(String value) {
     for (ManagedAgentsSessionStopReasonType b : ManagedAgentsSessionStopReasonType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }

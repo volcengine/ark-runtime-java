@@ -27,13 +27,17 @@ import java.util.Objects;
  * &#x60;system.message&#x60;：把 system 侧的显式消息插入到 turn 输入（用于 rubric 补充、外部 world state 灌注等场景）。&#x60;content&#x60; 是文本 block 列表。
  */
 @JsonPropertyOrder({
+  ManagedAgentsSystemMessageEventParams.JSON_PROPERTY_TYPE,
   ManagedAgentsSystemMessageEventParams.JSON_PROPERTY_CONTENT,
   ManagedAgentsSystemMessageEventParams.JSON_PROPERTY_SESSION_ID,
-  ManagedAgentsSystemMessageEventParams.JSON_PROPERTY_SESSION_THREAD_ID,
-  ManagedAgentsSystemMessageEventParams.JSON_PROPERTY_TYPE
+  ManagedAgentsSystemMessageEventParams.JSON_PROPERTY_SESSION_THREAD_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ManagedAgentsSystemMessageEventParams implements ManagedAgentsEventParams {
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nonnull
+  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.SYSTEM_MESSAGE;
+
   public static final String JSON_PROPERTY_CONTENT = "content";
   @javax.annotation.Nullable
   private List<ManagedAgentsTextBlock> content;
@@ -46,11 +50,32 @@ public class ManagedAgentsSystemMessageEventParams implements ManagedAgentsEvent
   @javax.annotation.Nullable
   private String sessionThreadId;
 
-  public static final String JSON_PROPERTY_TYPE = "type";
-  @javax.annotation.Nonnull
-  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.SYSTEM_MESSAGE;
-
   public ManagedAgentsSystemMessageEventParams() {
+  }
+
+  public ManagedAgentsSystemMessageEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Get type
+   * @return type
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public ManagedAgentsEventParamsType getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+    this.type = type;
   }
 
   public ManagedAgentsSystemMessageEventParams content(@javax.annotation.Nullable List<ManagedAgentsTextBlock> content) {
@@ -136,31 +161,6 @@ public class ManagedAgentsSystemMessageEventParams implements ManagedAgentsEvent
     this.sessionThreadId = sessionThreadId;
   }
 
-  public ManagedAgentsSystemMessageEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-
-    this.type = type;
-    return this;
-  }
-
-  /**
-   * Get type
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public ManagedAgentsEventParamsType getType() {
-    return type;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-    this.type = type;
-  }
-
 
   @Override
   public boolean equals(Object o) {
@@ -171,25 +171,25 @@ public class ManagedAgentsSystemMessageEventParams implements ManagedAgentsEvent
       return false;
     }
     ManagedAgentsSystemMessageEventParams managedAgentsSystemMessageEventParams = (ManagedAgentsSystemMessageEventParams) o;
-    return Objects.equals(this.content, managedAgentsSystemMessageEventParams.content) &&
+    return Objects.equals(this.type, managedAgentsSystemMessageEventParams.type) &&
+        Objects.equals(this.content, managedAgentsSystemMessageEventParams.content) &&
         Objects.equals(this.sessionId, managedAgentsSystemMessageEventParams.sessionId) &&
-        Objects.equals(this.sessionThreadId, managedAgentsSystemMessageEventParams.sessionThreadId) &&
-        Objects.equals(this.type, managedAgentsSystemMessageEventParams.type);
+        Objects.equals(this.sessionThreadId, managedAgentsSystemMessageEventParams.sessionThreadId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(content, sessionId, sessionThreadId, type);
+    return Objects.hash(type, content, sessionId, sessionThreadId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ManagedAgentsSystemMessageEventParams {\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
     sb.append("    sessionThreadId: ").append(toIndentedString(sessionThreadId)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -214,6 +214,10 @@ public class ManagedAgentsSystemMessageEventParams implements ManagedAgentsEvent
       this.instance = instance;
     }
 
+    public ManagedAgentsSystemMessageEventParams.Builder type(ManagedAgentsEventParamsType type) {
+      this.instance.type = type;
+      return this;
+    }
     public ManagedAgentsSystemMessageEventParams.Builder content(List<ManagedAgentsTextBlock> content) {
       this.instance.content = content;
       return this;
@@ -224,10 +228,6 @@ public class ManagedAgentsSystemMessageEventParams implements ManagedAgentsEvent
     }
     public ManagedAgentsSystemMessageEventParams.Builder sessionThreadId(String sessionThreadId) {
       this.instance.sessionThreadId = sessionThreadId;
-      return this;
-    }
-    public ManagedAgentsSystemMessageEventParams.Builder type(ManagedAgentsEventParamsType type) {
-      this.instance.type = type;
       return this;
     }
 
@@ -264,10 +264,10 @@ public class ManagedAgentsSystemMessageEventParams implements ManagedAgentsEvent
   */
   public ManagedAgentsSystemMessageEventParams.Builder toBuilder() {
     return new ManagedAgentsSystemMessageEventParams.Builder()
+      .type(getType())
       .content(getContent())
       .sessionId(getSessionId())
-      .sessionThreadId(getSessionThreadId())
-      .type(getType());
+      .sessionThreadId(getSessionThreadId());
   }
 
 

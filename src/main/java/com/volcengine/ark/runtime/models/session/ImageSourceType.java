@@ -25,6 +25,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
  */
 public enum ImageSourceType {
 
+  // SDK-only sentinel; original unknown wire value lives on UnknownVariant.
+  UNKNOWN("__ark_unknown_variant__"),
+
   BASE64("base64"),
 
   FILE("file"),
@@ -50,6 +53,7 @@ public enum ImageSourceType {
   @JsonCreator
   public static ImageSourceType fromValue(String value) {
     for (ImageSourceType b : ImageSourceType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }

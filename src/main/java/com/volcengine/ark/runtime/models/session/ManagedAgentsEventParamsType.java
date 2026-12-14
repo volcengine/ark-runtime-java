@@ -25,6 +25,8 @@ import com.fasterxml.jackson.annotation.JsonValue;
  */
 public enum ManagedAgentsEventParamsType {
 
+  SPAN_HOOK_RESULT("span.hook_result"),
+
   SYSTEM_MESSAGE("system.message"),
 
   USER_CUSTOM_TOOL_RESULT("user.custom_tool_result"),

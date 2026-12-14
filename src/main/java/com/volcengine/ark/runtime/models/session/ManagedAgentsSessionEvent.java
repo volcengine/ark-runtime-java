@@ -25,6 +25,9 @@ import java.util.Objects;
  * 会话流上的一个事件。&#x60;type&#x60; 是判别式，其余字段随 type 变化。SDK 层建议 把这个模型作为出流事件的公共 envelope；具体 variant 的 payload 可以在 消费侧按 &#x60;type&#x60; 再解构。&#x60;event_start&#x60; / &#x60;event_delta&#x60; 的强类型结构见 &#x60;ManagedAgentsStreamPreviewEvent&#x60;；这两种瞬时预览帧不携带 &#x60;id&#x60; / &#x60;processed_at&#x60;。
  */
 @JsonPropertyOrder({
+  ManagedAgentsSessionEvent.JSON_PROPERTY_CREATED_AT,
+  ManagedAgentsSessionEvent.JSON_PROPERTY_SESSION_THREAD_ID,
+  ManagedAgentsSessionEvent.JSON_PROPERTY_TURN_ID,
   ManagedAgentsSessionEvent.JSON_PROPERTY_TYPE,
   ManagedAgentsSessionEvent.JSON_PROPERTY_ID,
   ManagedAgentsSessionEvent.JSON_PROPERTY_PROCESSED_AT,
@@ -32,6 +35,30 @@ import java.util.Objects;
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ManagedAgentsSessionEvent {
+  public static final String JSON_PROPERTY_CREATED_AT = "created_at";
+  @javax.annotation.Nullable
+  private String createdAt;
+
+  public static final String JSON_PROPERTY_SESSION_THREAD_ID = "session_thread_id";
+  @javax.annotation.Nullable
+  private String sessionThreadId;
+
+  public static final String JSON_PROPERTY_TURN_ID = "turn_id";
+  @javax.annotation.Nullable
+  private String turnId;
+  private boolean turnIdPresent;
+
+  public boolean hasTurnId() {
+    return turnIdPresent;
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_TURN_ID, required = false)
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Object wireTurnId() {
+    if (!turnIdPresent) return null;
+    return turnId == null ? com.fasterxml.jackson.databind.node.NullNode.instance : turnId;
+  }
+
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nonnull
   private String type;
@@ -49,6 +76,81 @@ public class ManagedAgentsSessionEvent {
   private ManagedAgentsSessionStopReason stopReason;
 
   public ManagedAgentsSessionEvent() {
+  }
+
+  public ManagedAgentsSessionEvent createdAt(@javax.annotation.Nullable String createdAt) {
+
+    this.createdAt = createdAt;
+    return this;
+  }
+
+  /**
+   * Get createdAt
+   * @return createdAt
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getCreatedAt() {
+    return createdAt;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCreatedAt(@javax.annotation.Nullable String createdAt) {
+    this.createdAt = createdAt;
+  }
+
+  public ManagedAgentsSessionEvent sessionThreadId(@javax.annotation.Nullable String sessionThreadId) {
+
+    this.sessionThreadId = sessionThreadId;
+    return this;
+  }
+
+  /**
+   * Get sessionThreadId
+   * @return sessionThreadId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SESSION_THREAD_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getSessionThreadId() {
+    return sessionThreadId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SESSION_THREAD_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSessionThreadId(@javax.annotation.Nullable String sessionThreadId) {
+    this.sessionThreadId = sessionThreadId;
+  }
+
+  public ManagedAgentsSessionEvent turnId(@javax.annotation.Nullable String turnId) {
+
+    this.turnId = turnId;
+    this.turnIdPresent = true;
+    return this;
+  }
+
+  /**
+   * Get turnId
+   * @return turnId
+   */
+  @javax.annotation.Nullable
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  public String getTurnId() {
+    return turnId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TURN_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTurnId(@javax.annotation.Nullable String turnId) {
+    this.turnId = turnId;
+    this.turnIdPresent = true;
   }
 
   public ManagedAgentsSessionEvent type(@javax.annotation.Nonnull String type) {
@@ -161,7 +263,11 @@ public class ManagedAgentsSessionEvent {
       return false;
     }
     ManagedAgentsSessionEvent managedAgentsSessionEvent = (ManagedAgentsSessionEvent) o;
-    return Objects.equals(this.type, managedAgentsSessionEvent.type) &&
+    return Objects.equals(this.createdAt, managedAgentsSessionEvent.createdAt) &&
+        Objects.equals(this.sessionThreadId, managedAgentsSessionEvent.sessionThreadId) &&
+        this.turnIdPresent == ((ManagedAgentsSessionEvent) o).turnIdPresent &&
+        Objects.equals(this.turnId, managedAgentsSessionEvent.turnId) &&
+        Objects.equals(this.type, managedAgentsSessionEvent.type) &&
         Objects.equals(this.id, managedAgentsSessionEvent.id) &&
         Objects.equals(this.processedAt, managedAgentsSessionEvent.processedAt) &&
         Objects.equals(this.stopReason, managedAgentsSessionEvent.stopReason);
@@ -169,13 +275,16 @@ public class ManagedAgentsSessionEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, id, processedAt, stopReason);
+    return Objects.hash(turnIdPresent, createdAt, sessionThreadId, turnId, type, id, processedAt, stopReason);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ManagedAgentsSessionEvent {\n");
+    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    sessionThreadId: ").append(toIndentedString(sessionThreadId)).append("\n");
+    sb.append("    turnId: ").append(toIndentedString(turnId)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    processedAt: ").append(toIndentedString(processedAt)).append("\n");
@@ -204,6 +313,23 @@ public class ManagedAgentsSessionEvent {
       this.instance = instance;
     }
 
+    public ManagedAgentsSessionEvent.Builder createdAt(String createdAt) {
+      this.instance.createdAt = createdAt;
+      return this;
+    }
+    public ManagedAgentsSessionEvent.Builder sessionThreadId(String sessionThreadId) {
+      this.instance.sessionThreadId = sessionThreadId;
+      return this;
+    }
+    private Builder copyTurnId(ManagedAgentsSessionEvent source) {
+      if (source.hasTurnId()) turnId(source.getTurnId());
+      return this;
+    }
+
+    public ManagedAgentsSessionEvent.Builder turnId(String turnId) {
+      this.instance.setTurnId(turnId);
+      return this;
+    }
     public ManagedAgentsSessionEvent.Builder type(String type) {
       this.instance.type = type;
       return this;
@@ -254,6 +380,9 @@ public class ManagedAgentsSessionEvent {
   */
   public ManagedAgentsSessionEvent.Builder toBuilder() {
     return new ManagedAgentsSessionEvent.Builder()
+      .createdAt(getCreatedAt())
+      .sessionThreadId(getSessionThreadId())
+      .copyTurnId(this)
       .type(getType())
       .id(getId())
       .processedAt(getProcessedAt())

@@ -27,6 +27,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = ManagedAgentsSessionRetriesExhausted.class, name = "retries_exhausted"),
 })
 
+@com.volcengine.ark.runtime.utils.UnknownVariantFallback(UnknownManagedAgentsSessionStopReason.class)
 public interface ManagedAgentsSessionStopReason {
     public ManagedAgentsSessionStopReasonType getType();
 }
