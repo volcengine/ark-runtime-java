@@ -31,7 +31,9 @@ public enum RequestServiceTier {
 
   FAST("fast"),
 
-  FLEX("flex");
+  FLEX("flex"),
+
+  GUARANTEED_PAYGO("guaranteed_paygo");
 
   private String value;
 

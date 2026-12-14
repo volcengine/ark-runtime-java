@@ -34,6 +34,8 @@ public enum ResponseServiceTier {
 
   FLEX("flex"),
 
+  GUARANTEED_PAYGO("guaranteed_paygo"),
+
   // SDK-only fallback for forward-compatible response decoding.
   UNKNOWN("__ark_unknown__");
 
