@@ -22,6 +22,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type", visible = true)
 @JsonSubTypes({
+  @JsonSubTypes.Type(value = ManagedAgentsAudioBlock.class, name = "audio"),
   @JsonSubTypes.Type(value = ManagedAgentsDocumentBlock.class, name = "document"),
   @JsonSubTypes.Type(value = ManagedAgentsImageBlock.class, name = "image"),
   @JsonSubTypes.Type(value = ManagedAgentsSearchResultBlock.class, name = "search_result"),
@@ -29,6 +30,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = ManagedAgentsVideoBlock.class, name = "video"),
 })
 
+@com.volcengine.ark.runtime.utils.UnknownVariantFallback(UnknownManagedAgentsToolResultContentBlock.class)
 public interface ManagedAgentsToolResultContentBlock {
     public ContentBlockType getType();
 }

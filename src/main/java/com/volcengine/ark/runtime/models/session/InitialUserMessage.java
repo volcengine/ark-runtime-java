@@ -27,12 +27,16 @@ import java.util.Objects;
  * 初始消息必须带非空 content，可提供事件 ID。
  */
 @JsonPropertyOrder({
+  InitialUserMessage.JSON_PROPERTY_TYPE,
   InitialUserMessage.JSON_PROPERTY_ID,
-  InitialUserMessage.JSON_PROPERTY_CONTENT,
-  InitialUserMessage.JSON_PROPERTY_TYPE
+  InitialUserMessage.JSON_PROPERTY_CONTENT
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class InitialUserMessage implements SessionInitialEvent {
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nonnull
+  private SessionInitialEventType type = SessionInitialEventType.USER_MESSAGE;
+
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
   private String id;
@@ -41,11 +45,32 @@ public class InitialUserMessage implements SessionInitialEvent {
   @javax.annotation.Nonnull
   private List<ManagedAgentsMessageContentBlock> content;
 
-  public static final String JSON_PROPERTY_TYPE = "type";
-  @javax.annotation.Nonnull
-  private SessionInitialEventType type = SessionInitialEventType.USER_MESSAGE;
-
   public InitialUserMessage() {
+  }
+
+  public InitialUserMessage type(@javax.annotation.Nonnull SessionInitialEventType type) {
+
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Get type
+   * @return type
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public SessionInitialEventType getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setType(@javax.annotation.Nonnull SessionInitialEventType type) {
+    this.type = type;
   }
 
   public InitialUserMessage id(@javax.annotation.Nullable String id) {
@@ -106,31 +131,6 @@ public class InitialUserMessage implements SessionInitialEvent {
     this.content = content;
   }
 
-  public InitialUserMessage type(@javax.annotation.Nonnull SessionInitialEventType type) {
-
-    this.type = type;
-    return this;
-  }
-
-  /**
-   * Get type
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public SessionInitialEventType getType() {
-    return type;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(@javax.annotation.Nonnull SessionInitialEventType type) {
-    this.type = type;
-  }
-
 
   @Override
   public boolean equals(Object o) {
@@ -141,23 +141,23 @@ public class InitialUserMessage implements SessionInitialEvent {
       return false;
     }
     InitialUserMessage initialUserMessage = (InitialUserMessage) o;
-    return Objects.equals(this.id, initialUserMessage.id) &&
-        Objects.equals(this.content, initialUserMessage.content) &&
-        Objects.equals(this.type, initialUserMessage.type);
+    return Objects.equals(this.type, initialUserMessage.type) &&
+        Objects.equals(this.id, initialUserMessage.id) &&
+        Objects.equals(this.content, initialUserMessage.content);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, content, type);
+    return Objects.hash(type, id, content);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class InitialUserMessage {\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -182,16 +182,16 @@ public class InitialUserMessage implements SessionInitialEvent {
       this.instance = instance;
     }
 
+    public InitialUserMessage.Builder type(SessionInitialEventType type) {
+      this.instance.type = type;
+      return this;
+    }
     public InitialUserMessage.Builder id(String id) {
       this.instance.id = id;
       return this;
     }
     public InitialUserMessage.Builder content(List<ManagedAgentsMessageContentBlock> content) {
       this.instance.content = content;
-      return this;
-    }
-    public InitialUserMessage.Builder type(SessionInitialEventType type) {
-      this.instance.type = type;
       return this;
     }
 
@@ -228,9 +228,9 @@ public class InitialUserMessage implements SessionInitialEvent {
   */
   public InitialUserMessage.Builder toBuilder() {
     return new InitialUserMessage.Builder()
+      .type(getType())
       .id(getId())
-      .content(getContent())
-      .type(getType());
+      .content(getContent());
   }
 
 

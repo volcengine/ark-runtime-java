@@ -20,19 +20,35 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /**
  * &#x60;user.message&#x60;：发一条用户输入到 agent。&#x60;content&#x60; 是多模态 block 列表。  关于 &#x60;content&#x60; optional 语义：CMA / utoipa 把 &#x60;content&#x60; 标 required，但 wire 层实际 sonic.Unmarshal 后 nil slice 与显式 &#x60;[]&#x60; 等价，服务端把两者都视作 \&quot;no-op user.message\&quot;（旧客户端的 keepalive/ping 调用依赖它）。因此这里 declare 成 optional，让 SDK 可以 marshal 出不带 &#x60;content&#x60; 字段的 wire body。
  */
 @JsonPropertyOrder({
+  ManagedAgentsUserMessageEventParams.JSON_PROPERTY_TYPE,
+  ManagedAgentsUserMessageEventParams.JSON_PROPERTY_TOOL_OUTPUT,
+  ManagedAgentsUserMessageEventParams.JSON_PROPERTY_ADDITIONAL_CONTEXT,
   ManagedAgentsUserMessageEventParams.JSON_PROPERTY_CONTENT,
-  ManagedAgentsUserMessageEventParams.JSON_PROPERTY_SESSION_ID,
-  ManagedAgentsUserMessageEventParams.JSON_PROPERTY_TYPE
+  ManagedAgentsUserMessageEventParams.JSON_PROPERTY_SESSION_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ManagedAgentsUserMessageEventParams implements ManagedAgentsEventParams {
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nonnull
+  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_MESSAGE;
+
+  public static final String JSON_PROPERTY_TOOL_OUTPUT = "tool_output";
+  @javax.annotation.Nullable
+  private String toolOutput;
+
+  public static final String JSON_PROPERTY_ADDITIONAL_CONTEXT = "additional_context";
+  @javax.annotation.Nullable
+  private Map<String, AdditionalContextEntry> additionalContext;
+
   public static final String JSON_PROPERTY_CONTENT = "content";
   @javax.annotation.Nullable
   private List<ManagedAgentsMessageContentBlock> content;
@@ -41,11 +57,90 @@ public class ManagedAgentsUserMessageEventParams implements ManagedAgentsEventPa
   @javax.annotation.Nullable
   private String sessionId;
 
-  public static final String JSON_PROPERTY_TYPE = "type";
-  @javax.annotation.Nonnull
-  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_MESSAGE;
-
   public ManagedAgentsUserMessageEventParams() {
+  }
+
+  public ManagedAgentsUserMessageEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Get type
+   * @return type
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public ManagedAgentsEventParamsType getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+    this.type = type;
+  }
+
+  public ManagedAgentsUserMessageEventParams toolOutput(@javax.annotation.Nullable String toolOutput) {
+
+    this.toolOutput = toolOutput;
+    return this;
+  }
+
+  /**
+   * Codex 后台工具结果标记，形如 &#x60;&lt;tool_output name&#x3D;\&quot;export\&quot;/&gt;&#x60;，要求非空 content。
+   * @return toolOutput
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TOOL_OUTPUT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getToolOutput() {
+    return toolOutput;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TOOL_OUTPUT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setToolOutput(@javax.annotation.Nullable String toolOutput) {
+    this.toolOutput = toolOutput;
+  }
+
+  public ManagedAgentsUserMessageEventParams additionalContext(@javax.annotation.Nullable Map<String, AdditionalContextEntry> additionalContext) {
+
+    this.additionalContext = additionalContext;
+    return this;
+  }
+
+  public ManagedAgentsUserMessageEventParams putAdditionalContextItem(String key, AdditionalContextEntry additionalContextItem) {
+    if (this.additionalContext == null) {
+      this.additionalContext = new HashMap<>();
+    }
+    this.additionalContext.put(key, additionalContextItem);
+    return this;
+  }
+
+  /**
+   * Codex 消息的补充上下文，按来源区分。不能与 tool_output 同传。
+   * @return additionalContext
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_CONTEXT, required = false)
+  @JsonInclude(value = JsonInclude.Include.NON_EMPTY)
+
+  public Map<String, AdditionalContextEntry> getAdditionalContext() {
+    return additionalContext;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_CONTEXT, required = false)
+  @JsonInclude(value = JsonInclude.Include.NON_EMPTY)
+  public void setAdditionalContext(@javax.annotation.Nullable Map<String, AdditionalContextEntry> additionalContext) {
+    this.additionalContext = additionalContext;
   }
 
   public ManagedAgentsUserMessageEventParams content(@javax.annotation.Nullable List<ManagedAgentsMessageContentBlock> content) {
@@ -63,7 +158,7 @@ public class ManagedAgentsUserMessageEventParams implements ManagedAgentsEventPa
   }
 
   /**
-   * 消息 content：多模态 block 列表（text / image / document / video）。
+   * 消息 content：多模态 block 列表（text / image / document / video / audio）。
    * @return content
    */
   @javax.annotation.Nullable
@@ -106,31 +201,6 @@ public class ManagedAgentsUserMessageEventParams implements ManagedAgentsEventPa
     this.sessionId = sessionId;
   }
 
-  public ManagedAgentsUserMessageEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-
-    this.type = type;
-    return this;
-  }
-
-  /**
-   * Get type
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public ManagedAgentsEventParamsType getType() {
-    return type;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-    this.type = type;
-  }
-
 
   @Override
   public boolean equals(Object o) {
@@ -141,23 +211,27 @@ public class ManagedAgentsUserMessageEventParams implements ManagedAgentsEventPa
       return false;
     }
     ManagedAgentsUserMessageEventParams managedAgentsUserMessageEventParams = (ManagedAgentsUserMessageEventParams) o;
-    return Objects.equals(this.content, managedAgentsUserMessageEventParams.content) &&
-        Objects.equals(this.sessionId, managedAgentsUserMessageEventParams.sessionId) &&
-        Objects.equals(this.type, managedAgentsUserMessageEventParams.type);
+    return Objects.equals(this.type, managedAgentsUserMessageEventParams.type) &&
+        Objects.equals(this.toolOutput, managedAgentsUserMessageEventParams.toolOutput) &&
+        Objects.equals(this.additionalContext, managedAgentsUserMessageEventParams.additionalContext) &&
+        Objects.equals(this.content, managedAgentsUserMessageEventParams.content) &&
+        Objects.equals(this.sessionId, managedAgentsUserMessageEventParams.sessionId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(content, sessionId, type);
+    return Objects.hash(type, toolOutput, additionalContext, content, sessionId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ManagedAgentsUserMessageEventParams {\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    toolOutput: ").append(toIndentedString(toolOutput)).append("\n");
+    sb.append("    additionalContext: ").append(toIndentedString(additionalContext)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -182,16 +256,24 @@ public class ManagedAgentsUserMessageEventParams implements ManagedAgentsEventPa
       this.instance = instance;
     }
 
+    public ManagedAgentsUserMessageEventParams.Builder type(ManagedAgentsEventParamsType type) {
+      this.instance.type = type;
+      return this;
+    }
+    public ManagedAgentsUserMessageEventParams.Builder toolOutput(String toolOutput) {
+      this.instance.toolOutput = toolOutput;
+      return this;
+    }
+    public ManagedAgentsUserMessageEventParams.Builder additionalContext(Map<String, AdditionalContextEntry> additionalContext) {
+      this.instance.additionalContext = additionalContext;
+      return this;
+    }
     public ManagedAgentsUserMessageEventParams.Builder content(List<ManagedAgentsMessageContentBlock> content) {
       this.instance.content = content;
       return this;
     }
     public ManagedAgentsUserMessageEventParams.Builder sessionId(String sessionId) {
       this.instance.sessionId = sessionId;
-      return this;
-    }
-    public ManagedAgentsUserMessageEventParams.Builder type(ManagedAgentsEventParamsType type) {
-      this.instance.type = type;
       return this;
     }
 
@@ -228,9 +310,11 @@ public class ManagedAgentsUserMessageEventParams implements ManagedAgentsEventPa
   */
   public ManagedAgentsUserMessageEventParams.Builder toBuilder() {
     return new ManagedAgentsUserMessageEventParams.Builder()
+      .type(getType())
+      .toolOutput(getToolOutput())
+      .additionalContext(getAdditionalContext())
       .content(getContent())
-      .sessionId(getSessionId())
-      .type(getType());
+      .sessionId(getSessionId());
   }
 
 

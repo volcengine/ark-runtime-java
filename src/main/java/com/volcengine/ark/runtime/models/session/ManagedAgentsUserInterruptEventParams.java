@@ -16,22 +16,66 @@
 
 package com.volcengine.ark.runtime.models.session;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Objects;
 
 /**
  * &#x60;user.interrupt&#x60;：打断当前进行中的 turn。
  */
 @JsonPropertyOrder({
+  ManagedAgentsUserInterruptEventParams.JSON_PROPERTY_TYPE,
+  ManagedAgentsUserInterruptEventParams.JSON_PROPERTY_SCOPE,
   ManagedAgentsUserInterruptEventParams.JSON_PROPERTY_REASON,
   ManagedAgentsUserInterruptEventParams.JSON_PROPERTY_SESSION_ID,
-  ManagedAgentsUserInterruptEventParams.JSON_PROPERTY_SESSION_THREAD_ID,
-  ManagedAgentsUserInterruptEventParams.JSON_PROPERTY_TYPE
+  ManagedAgentsUserInterruptEventParams.JSON_PROPERTY_SESSION_THREAD_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ManagedAgentsUserInterruptEventParams implements ManagedAgentsEventParams {
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nonnull
+  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_INTERRUPT;
+
+  /**
+   * turn 只中断活跃轮次；省略时还会停止目标线程的后台任务。
+   */
+  public enum ScopeEnum {
+    TURN(String.valueOf("turn"));
+
+    private String value;
+
+    ScopeEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static ScopeEnum fromValue(String value) {
+      for (ScopeEnum b : ScopeEnum.values()) {
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_SCOPE = "scope";
+  @javax.annotation.Nullable
+  private ScopeEnum scope;
+
   public static final String JSON_PROPERTY_REASON = "reason";
   @javax.annotation.Nullable
   private String reason;
@@ -44,11 +88,57 @@ public class ManagedAgentsUserInterruptEventParams implements ManagedAgentsEvent
   @javax.annotation.Nullable
   private String sessionThreadId;
 
-  public static final String JSON_PROPERTY_TYPE = "type";
-  @javax.annotation.Nonnull
-  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_INTERRUPT;
-
   public ManagedAgentsUserInterruptEventParams() {
+  }
+
+  public ManagedAgentsUserInterruptEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Get type
+   * @return type
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public ManagedAgentsEventParamsType getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+    this.type = type;
+  }
+
+  public ManagedAgentsUserInterruptEventParams scope(@javax.annotation.Nullable ScopeEnum scope) {
+
+    this.scope = scope;
+    return this;
+  }
+
+  /**
+   * turn 只中断活跃轮次；省略时还会停止目标线程的后台任务。
+   * @return scope
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SCOPE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public ScopeEnum getScope() {
+    return scope;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SCOPE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setScope(@javax.annotation.Nullable ScopeEnum scope) {
+    this.scope = scope;
   }
 
   public ManagedAgentsUserInterruptEventParams reason(@javax.annotation.Nullable String reason) {
@@ -126,31 +216,6 @@ public class ManagedAgentsUserInterruptEventParams implements ManagedAgentsEvent
     this.sessionThreadId = sessionThreadId;
   }
 
-  public ManagedAgentsUserInterruptEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-
-    this.type = type;
-    return this;
-  }
-
-  /**
-   * Get type
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public ManagedAgentsEventParamsType getType() {
-    return type;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-    this.type = type;
-  }
-
 
   @Override
   public boolean equals(Object o) {
@@ -161,25 +226,27 @@ public class ManagedAgentsUserInterruptEventParams implements ManagedAgentsEvent
       return false;
     }
     ManagedAgentsUserInterruptEventParams managedAgentsUserInterruptEventParams = (ManagedAgentsUserInterruptEventParams) o;
-    return Objects.equals(this.reason, managedAgentsUserInterruptEventParams.reason) &&
+    return Objects.equals(this.type, managedAgentsUserInterruptEventParams.type) &&
+        Objects.equals(this.scope, managedAgentsUserInterruptEventParams.scope) &&
+        Objects.equals(this.reason, managedAgentsUserInterruptEventParams.reason) &&
         Objects.equals(this.sessionId, managedAgentsUserInterruptEventParams.sessionId) &&
-        Objects.equals(this.sessionThreadId, managedAgentsUserInterruptEventParams.sessionThreadId) &&
-        Objects.equals(this.type, managedAgentsUserInterruptEventParams.type);
+        Objects.equals(this.sessionThreadId, managedAgentsUserInterruptEventParams.sessionThreadId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reason, sessionId, sessionThreadId, type);
+    return Objects.hash(type, scope, reason, sessionId, sessionThreadId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ManagedAgentsUserInterruptEventParams {\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
     sb.append("    sessionThreadId: ").append(toIndentedString(sessionThreadId)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -204,6 +271,14 @@ public class ManagedAgentsUserInterruptEventParams implements ManagedAgentsEvent
       this.instance = instance;
     }
 
+    public ManagedAgentsUserInterruptEventParams.Builder type(ManagedAgentsEventParamsType type) {
+      this.instance.type = type;
+      return this;
+    }
+    public ManagedAgentsUserInterruptEventParams.Builder scope(ScopeEnum scope) {
+      this.instance.scope = scope;
+      return this;
+    }
     public ManagedAgentsUserInterruptEventParams.Builder reason(String reason) {
       this.instance.reason = reason;
       return this;
@@ -214,10 +289,6 @@ public class ManagedAgentsUserInterruptEventParams implements ManagedAgentsEvent
     }
     public ManagedAgentsUserInterruptEventParams.Builder sessionThreadId(String sessionThreadId) {
       this.instance.sessionThreadId = sessionThreadId;
-      return this;
-    }
-    public ManagedAgentsUserInterruptEventParams.Builder type(ManagedAgentsEventParamsType type) {
-      this.instance.type = type;
       return this;
     }
 
@@ -254,10 +325,11 @@ public class ManagedAgentsUserInterruptEventParams implements ManagedAgentsEvent
   */
   public ManagedAgentsUserInterruptEventParams.Builder toBuilder() {
     return new ManagedAgentsUserInterruptEventParams.Builder()
+      .type(getType())
+      .scope(getScope())
       .reason(getReason())
       .sessionId(getSessionId())
-      .sessionThreadId(getSessionThreadId())
-      .type(getType());
+      .sessionThreadId(getSessionThreadId());
   }
 
 

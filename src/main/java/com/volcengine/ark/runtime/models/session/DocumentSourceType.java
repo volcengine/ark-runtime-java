@@ -25,6 +25,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
  */
 public enum DocumentSourceType {
 
+  // SDK-only sentinel; original unknown wire value lives on UnknownVariant.
+  UNKNOWN("__ark_unknown_variant__"),
+
   BASE64("base64"),
 
   FILE("file"),
@@ -52,6 +55,7 @@ public enum DocumentSourceType {
   @JsonCreator
   public static DocumentSourceType fromValue(String value) {
     for (DocumentSourceType b : DocumentSourceType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }

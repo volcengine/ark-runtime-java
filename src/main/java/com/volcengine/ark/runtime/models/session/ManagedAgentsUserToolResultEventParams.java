@@ -27,15 +27,19 @@ import java.util.Objects;
  * &#x60;user.tool_result&#x60;：客户端侧执行完 MCP / local tool 后回报结果。 &#x60;tool_use_id&#x60; 关联此前 agent.tool_use；&#x60;is_error&#x3D;true&#x60; 表示工具失败。
  */
 @JsonPropertyOrder({
+  ManagedAgentsUserToolResultEventParams.JSON_PROPERTY_TYPE,
   ManagedAgentsUserToolResultEventParams.JSON_PROPERTY_TOOL_USE_ID,
   ManagedAgentsUserToolResultEventParams.JSON_PROPERTY_CONTENT,
   ManagedAgentsUserToolResultEventParams.JSON_PROPERTY_IS_ERROR,
   ManagedAgentsUserToolResultEventParams.JSON_PROPERTY_SESSION_ID,
-  ManagedAgentsUserToolResultEventParams.JSON_PROPERTY_SESSION_THREAD_ID,
-  ManagedAgentsUserToolResultEventParams.JSON_PROPERTY_TYPE
+  ManagedAgentsUserToolResultEventParams.JSON_PROPERTY_SESSION_THREAD_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ManagedAgentsUserToolResultEventParams implements ManagedAgentsEventParams {
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nonnull
+  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_TOOL_RESULT;
+
   public static final String JSON_PROPERTY_TOOL_USE_ID = "tool_use_id";
   @javax.annotation.Nonnull
   private String toolUseId;
@@ -56,11 +60,32 @@ public class ManagedAgentsUserToolResultEventParams implements ManagedAgentsEven
   @javax.annotation.Nullable
   private String sessionThreadId;
 
-  public static final String JSON_PROPERTY_TYPE = "type";
-  @javax.annotation.Nonnull
-  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_TOOL_RESULT;
-
   public ManagedAgentsUserToolResultEventParams() {
+  }
+
+  public ManagedAgentsUserToolResultEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Get type
+   * @return type
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public ManagedAgentsEventParamsType getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+    this.type = type;
   }
 
   public ManagedAgentsUserToolResultEventParams toolUseId(@javax.annotation.Nonnull String toolUseId) {
@@ -196,31 +221,6 @@ public class ManagedAgentsUserToolResultEventParams implements ManagedAgentsEven
     this.sessionThreadId = sessionThreadId;
   }
 
-  public ManagedAgentsUserToolResultEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-
-    this.type = type;
-    return this;
-  }
-
-  /**
-   * Get type
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public ManagedAgentsEventParamsType getType() {
-    return type;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-    this.type = type;
-  }
-
 
   @Override
   public boolean equals(Object o) {
@@ -231,29 +231,29 @@ public class ManagedAgentsUserToolResultEventParams implements ManagedAgentsEven
       return false;
     }
     ManagedAgentsUserToolResultEventParams managedAgentsUserToolResultEventParams = (ManagedAgentsUserToolResultEventParams) o;
-    return Objects.equals(this.toolUseId, managedAgentsUserToolResultEventParams.toolUseId) &&
+    return Objects.equals(this.type, managedAgentsUserToolResultEventParams.type) &&
+        Objects.equals(this.toolUseId, managedAgentsUserToolResultEventParams.toolUseId) &&
         Objects.equals(this.content, managedAgentsUserToolResultEventParams.content) &&
         Objects.equals(this.isError, managedAgentsUserToolResultEventParams.isError) &&
         Objects.equals(this.sessionId, managedAgentsUserToolResultEventParams.sessionId) &&
-        Objects.equals(this.sessionThreadId, managedAgentsUserToolResultEventParams.sessionThreadId) &&
-        Objects.equals(this.type, managedAgentsUserToolResultEventParams.type);
+        Objects.equals(this.sessionThreadId, managedAgentsUserToolResultEventParams.sessionThreadId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(toolUseId, content, isError, sessionId, sessionThreadId, type);
+    return Objects.hash(type, toolUseId, content, isError, sessionId, sessionThreadId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ManagedAgentsUserToolResultEventParams {\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    toolUseId: ").append(toIndentedString(toolUseId)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    isError: ").append(toIndentedString(isError)).append("\n");
     sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
     sb.append("    sessionThreadId: ").append(toIndentedString(sessionThreadId)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -278,6 +278,10 @@ public class ManagedAgentsUserToolResultEventParams implements ManagedAgentsEven
       this.instance = instance;
     }
 
+    public ManagedAgentsUserToolResultEventParams.Builder type(ManagedAgentsEventParamsType type) {
+      this.instance.type = type;
+      return this;
+    }
     public ManagedAgentsUserToolResultEventParams.Builder toolUseId(String toolUseId) {
       this.instance.toolUseId = toolUseId;
       return this;
@@ -296,10 +300,6 @@ public class ManagedAgentsUserToolResultEventParams implements ManagedAgentsEven
     }
     public ManagedAgentsUserToolResultEventParams.Builder sessionThreadId(String sessionThreadId) {
       this.instance.sessionThreadId = sessionThreadId;
-      return this;
-    }
-    public ManagedAgentsUserToolResultEventParams.Builder type(ManagedAgentsEventParamsType type) {
-      this.instance.type = type;
       return this;
     }
 
@@ -336,12 +336,12 @@ public class ManagedAgentsUserToolResultEventParams implements ManagedAgentsEven
   */
   public ManagedAgentsUserToolResultEventParams.Builder toBuilder() {
     return new ManagedAgentsUserToolResultEventParams.Builder()
+      .type(getType())
       .toolUseId(getToolUseId())
       .content(getContent())
       .isError(getIsError())
       .sessionId(getSessionId())
-      .sessionThreadId(getSessionThreadId())
-      .type(getType());
+      .sessionThreadId(getSessionThreadId());
   }
 
 

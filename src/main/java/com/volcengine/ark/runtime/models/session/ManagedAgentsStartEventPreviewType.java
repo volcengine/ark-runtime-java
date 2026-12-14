@@ -25,6 +25,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
  */
 public enum ManagedAgentsStartEventPreviewType {
 
+  // SDK-only sentinel; original unknown wire value lives on UnknownVariant.
+  UNKNOWN("__ark_unknown_variant__"),
+
   AGENT_MESSAGE("agent.message"),
 
   AGENT_THINKING("agent.thinking");
@@ -48,6 +51,7 @@ public enum ManagedAgentsStartEventPreviewType {
   @JsonCreator
   public static ManagedAgentsStartEventPreviewType fromValue(String value) {
     for (ManagedAgentsStartEventPreviewType b : ManagedAgentsStartEventPreviewType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }

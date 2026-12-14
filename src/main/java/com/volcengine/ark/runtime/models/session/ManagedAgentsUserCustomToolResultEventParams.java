@@ -16,9 +16,11 @@
 
 package com.volcengine.ark.runtime.models.session;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -27,15 +29,59 @@ import java.util.Objects;
  * &#x60;user.custom_tool_result&#x60;：custom tool（非 MCP / 非 builtin）执行结果。 &#x60;custom_tool_use_id&#x60; 由 agent.custom_tool_use 提供，与 tool_use 路径区分。
  */
 @JsonPropertyOrder({
+  ManagedAgentsUserCustomToolResultEventParams.JSON_PROPERTY_TYPE,
+  ManagedAgentsUserCustomToolResultEventParams.JSON_PROPERTY_AFTER_RESULT,
   ManagedAgentsUserCustomToolResultEventParams.JSON_PROPERTY_CUSTOM_TOOL_USE_ID,
   ManagedAgentsUserCustomToolResultEventParams.JSON_PROPERTY_CONTENT,
   ManagedAgentsUserCustomToolResultEventParams.JSON_PROPERTY_IS_ERROR,
   ManagedAgentsUserCustomToolResultEventParams.JSON_PROPERTY_SESSION_ID,
-  ManagedAgentsUserCustomToolResultEventParams.JSON_PROPERTY_SESSION_THREAD_ID,
-  ManagedAgentsUserCustomToolResultEventParams.JSON_PROPERTY_TYPE
+  ManagedAgentsUserCustomToolResultEventParams.JSON_PROPERTY_SESSION_THREAD_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ManagedAgentsUserCustomToolResultEventParams implements ManagedAgentsEventParams {
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nonnull
+  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_CUSTOM_TOOL_RESULT;
+
+  /**
+   * 默认 continue。stop 仅限最后一批，同批及同一调用的重试必须保持一致。
+   */
+  public enum AfterResultEnum {
+    CONTINUE(String.valueOf("continue")),
+
+    STOP(String.valueOf("stop"));
+
+    private String value;
+
+    AfterResultEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static AfterResultEnum fromValue(String value) {
+      for (AfterResultEnum b : AfterResultEnum.values()) {
+        if (b.value.equalsIgnoreCase(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_AFTER_RESULT = "after_result";
+  @javax.annotation.Nullable
+  private AfterResultEnum afterResult;
+
   public static final String JSON_PROPERTY_CUSTOM_TOOL_USE_ID = "custom_tool_use_id";
   @javax.annotation.Nonnull
   private String customToolUseId;
@@ -56,11 +102,57 @@ public class ManagedAgentsUserCustomToolResultEventParams implements ManagedAgen
   @javax.annotation.Nullable
   private String sessionThreadId;
 
-  public static final String JSON_PROPERTY_TYPE = "type";
-  @javax.annotation.Nonnull
-  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_CUSTOM_TOOL_RESULT;
-
   public ManagedAgentsUserCustomToolResultEventParams() {
+  }
+
+  public ManagedAgentsUserCustomToolResultEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Get type
+   * @return type
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public ManagedAgentsEventParamsType getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+    this.type = type;
+  }
+
+  public ManagedAgentsUserCustomToolResultEventParams afterResult(@javax.annotation.Nullable AfterResultEnum afterResult) {
+
+    this.afterResult = afterResult;
+    return this;
+  }
+
+  /**
+   * 默认 continue。stop 仅限最后一批，同批及同一调用的重试必须保持一致。
+   * @return afterResult
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_AFTER_RESULT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public AfterResultEnum getAfterResult() {
+    return afterResult;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_AFTER_RESULT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAfterResult(@javax.annotation.Nullable AfterResultEnum afterResult) {
+    this.afterResult = afterResult;
   }
 
   public ManagedAgentsUserCustomToolResultEventParams customToolUseId(@javax.annotation.Nonnull String customToolUseId) {
@@ -196,31 +288,6 @@ public class ManagedAgentsUserCustomToolResultEventParams implements ManagedAgen
     this.sessionThreadId = sessionThreadId;
   }
 
-  public ManagedAgentsUserCustomToolResultEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-
-    this.type = type;
-    return this;
-  }
-
-  /**
-   * Get type
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public ManagedAgentsEventParamsType getType() {
-    return type;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-    this.type = type;
-  }
-
 
   @Override
   public boolean equals(Object o) {
@@ -231,29 +298,31 @@ public class ManagedAgentsUserCustomToolResultEventParams implements ManagedAgen
       return false;
     }
     ManagedAgentsUserCustomToolResultEventParams managedAgentsUserCustomToolResultEventParams = (ManagedAgentsUserCustomToolResultEventParams) o;
-    return Objects.equals(this.customToolUseId, managedAgentsUserCustomToolResultEventParams.customToolUseId) &&
+    return Objects.equals(this.type, managedAgentsUserCustomToolResultEventParams.type) &&
+        Objects.equals(this.afterResult, managedAgentsUserCustomToolResultEventParams.afterResult) &&
+        Objects.equals(this.customToolUseId, managedAgentsUserCustomToolResultEventParams.customToolUseId) &&
         Objects.equals(this.content, managedAgentsUserCustomToolResultEventParams.content) &&
         Objects.equals(this.isError, managedAgentsUserCustomToolResultEventParams.isError) &&
         Objects.equals(this.sessionId, managedAgentsUserCustomToolResultEventParams.sessionId) &&
-        Objects.equals(this.sessionThreadId, managedAgentsUserCustomToolResultEventParams.sessionThreadId) &&
-        Objects.equals(this.type, managedAgentsUserCustomToolResultEventParams.type);
+        Objects.equals(this.sessionThreadId, managedAgentsUserCustomToolResultEventParams.sessionThreadId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customToolUseId, content, isError, sessionId, sessionThreadId, type);
+    return Objects.hash(type, afterResult, customToolUseId, content, isError, sessionId, sessionThreadId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ManagedAgentsUserCustomToolResultEventParams {\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    afterResult: ").append(toIndentedString(afterResult)).append("\n");
     sb.append("    customToolUseId: ").append(toIndentedString(customToolUseId)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    isError: ").append(toIndentedString(isError)).append("\n");
     sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
     sb.append("    sessionThreadId: ").append(toIndentedString(sessionThreadId)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -278,6 +347,14 @@ public class ManagedAgentsUserCustomToolResultEventParams implements ManagedAgen
       this.instance = instance;
     }
 
+    public ManagedAgentsUserCustomToolResultEventParams.Builder type(ManagedAgentsEventParamsType type) {
+      this.instance.type = type;
+      return this;
+    }
+    public ManagedAgentsUserCustomToolResultEventParams.Builder afterResult(AfterResultEnum afterResult) {
+      this.instance.afterResult = afterResult;
+      return this;
+    }
     public ManagedAgentsUserCustomToolResultEventParams.Builder customToolUseId(String customToolUseId) {
       this.instance.customToolUseId = customToolUseId;
       return this;
@@ -296,10 +373,6 @@ public class ManagedAgentsUserCustomToolResultEventParams implements ManagedAgen
     }
     public ManagedAgentsUserCustomToolResultEventParams.Builder sessionThreadId(String sessionThreadId) {
       this.instance.sessionThreadId = sessionThreadId;
-      return this;
-    }
-    public ManagedAgentsUserCustomToolResultEventParams.Builder type(ManagedAgentsEventParamsType type) {
-      this.instance.type = type;
       return this;
     }
 
@@ -336,12 +409,13 @@ public class ManagedAgentsUserCustomToolResultEventParams implements ManagedAgen
   */
   public ManagedAgentsUserCustomToolResultEventParams.Builder toBuilder() {
     return new ManagedAgentsUserCustomToolResultEventParams.Builder()
+      .type(getType())
+      .afterResult(getAfterResult())
       .customToolUseId(getCustomToolUseId())
       .content(getContent())
       .isError(getIsError())
       .sessionId(getSessionId())
-      .sessionThreadId(getSessionThreadId())
-      .type(getType());
+      .sessionThreadId(getSessionThreadId());
   }
 
 

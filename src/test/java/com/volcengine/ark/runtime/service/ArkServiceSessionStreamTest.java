@@ -7,10 +7,17 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.volcengine.ark.runtime.models.session.EventServerToolUse;
+import com.volcengine.ark.runtime.models.session.KnownSessionEvent;
+import com.volcengine.ark.runtime.models.session.ListSessionEventsResponse;
 import com.volcengine.ark.runtime.models.session.ManagedAgentsAgentMessagePreview;
+import com.volcengine.ark.runtime.models.session.ManagedAgentsSessionEvent;
 import com.volcengine.ark.runtime.models.session.ManagedAgentsDeltaEvent;
 import com.volcengine.ark.runtime.models.session.ManagedAgentsStartEvent;
 import com.volcengine.ark.runtime.models.session.ManagedAgentsStreamPreviewEvent;
+import com.volcengine.ark.runtime.models.session.SendSessionEventsResponse;
+import com.volcengine.ark.runtime.models.session.SessionThreadStatusIdleEvent;
+import com.volcengine.ark.runtime.models.session.UnknownKnownSessionEvent;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -32,6 +39,54 @@ import retrofit2.http.GET;
 import retrofit2.http.Query;
 
 public class ArkServiceSessionStreamTest {
+
+    @Test
+    public void receiptPreservesExplicitEmptyAcceptedIds() throws Exception {
+        ObjectMapper mapper = ArkService.defaultObjectMapper();
+        for (String raw : new String[] {
+                "{\"data\":[]}",
+                "{\"data\":[],\"accepted_event_ids\":[]}",
+                "{\"data\":[],\"accepted_event_ids\":[\"evt-1\"]}"}) {
+            SendSessionEventsResponse receipt = mapper.readValue(raw, SendSessionEventsResponse.class);
+            assertEquals(mapper.readTree(raw), mapper.valueToTree(receipt.toBuilder().build()));
+        }
+    }
+
+    @Test
+    public void listAndTypedEventsPreserveTurnIdPresence() throws Exception {
+        ObjectMapper mapper = ArkService.defaultObjectMapper();
+        for (String suffix : new String[] {"", ",\"turn_id\":null", ",\"turn_id\":\"turn-1\""}) {
+            String raw = "{\"type\":\"session.thread_status_idle\",\"id\":\"evt-1\",\"agent_name\":\"worker\","
+                    + "\"session_thread_id\":\"sthr-1\",\"processed_at\":\"2026-12-14T00:00:00Z\","
+                    + "\"stop_reason\":{\"type\":\"end_turn\"}" + suffix + "}";
+            ListSessionEventsResponse page = mapper.readValue("{\"data\":[" + raw + "]}", ListSessionEventsResponse.class);
+            ManagedAgentsSessionEvent envelope = page.getEvents().get(0).toBuilder().build();
+            assertEquals(!suffix.isEmpty(), envelope.hasTurnId());
+            assertEquals(mapper.readTree(raw).get("turn_id"), mapper.valueToTree(envelope).get("turn_id"));
+            SessionThreadStatusIdleEvent idle = (SessionThreadStatusIdleEvent) mapper.readValue(raw, KnownSessionEvent.class);
+            assertEquals(mapper.readTree(raw), mapper.valueToTree(idle.toBuilder().build()));
+        }
+    }
+
+    @Test
+    public void unknownSessionEventRetainsOriginalDiscriminatorAndPayload() throws Exception {
+        ObjectMapper mapper = ArkService.defaultObjectMapper();
+        String raw = "{\"type\":\"future.event\",\"turn_id\":null,\"detail\":{\"count\":1}}";
+        KnownSessionEvent event = mapper.readValue(raw, KnownSessionEvent.class);
+        assertTrue(event instanceof UnknownKnownSessionEvent);
+        assertEquals(mapper.readTree(raw), ((UnknownKnownSessionEvent) event).getRawJson());
+        assertEquals(mapper.readTree(raw), mapper.valueToTree(event));
+    }
+
+    @Test
+    public void assistantModelUsageKeepsWireName() throws Exception {
+        ObjectMapper mapper = ArkService.defaultObjectMapper();
+        String raw = "{\"llm_ask\":[{\"name\":\"model\",\"id\":\"ep-1\",\"requests\":1,"
+                + "\"input_tokens\":2,\"output_tokens\":3,\"total_tokens\":5}]}";
+        EventServerToolUse usage = mapper.readValue(raw, EventServerToolUse.class);
+        assertEquals(Long.valueOf(5), usage.getLlmAskUsage().get(0).getTotalTokens());
+        assertEquals(mapper.readTree(raw), mapper.readTree(mapper.writeValueAsBytes(usage.toBuilder().build())));
+    }
 
     @Test
     public void streamSessionEventsKeepsLegacyAndAddsEventDeltasQueryOverloads() throws Exception {

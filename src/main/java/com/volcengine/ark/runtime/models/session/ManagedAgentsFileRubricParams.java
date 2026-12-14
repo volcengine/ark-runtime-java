@@ -25,45 +25,20 @@ import java.util.Objects;
  * 通过 Files API 上传后引用的 rubric 文件。
  */
 @JsonPropertyOrder({
-  ManagedAgentsFileRubricParams.JSON_PROPERTY_FILE_ID,
-  ManagedAgentsFileRubricParams.JSON_PROPERTY_TYPE
+  ManagedAgentsFileRubricParams.JSON_PROPERTY_TYPE,
+  ManagedAgentsFileRubricParams.JSON_PROPERTY_FILE_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ManagedAgentsFileRubricParams implements ManagedAgentsRubric {
-  public static final String JSON_PROPERTY_FILE_ID = "file_id";
-  @javax.annotation.Nonnull
-  private String fileId;
-
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nonnull
   private ManagedAgentsRubricType type = ManagedAgentsRubricType.FILE;
 
-  public ManagedAgentsFileRubricParams() {
-  }
-
-  public ManagedAgentsFileRubricParams fileId(@javax.annotation.Nonnull String fileId) {
-
-    this.fileId = fileId;
-    return this;
-  }
-
-  /**
-   * file id，形如 &#x60;file_...&#x60;。
-   * @return fileId
-   */
+  public static final String JSON_PROPERTY_FILE_ID = "file_id";
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_FILE_ID, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private String fileId;
 
-  public String getFileId() {
-    return fileId;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_FILE_ID, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setFileId(@javax.annotation.Nonnull String fileId) {
-    this.fileId = fileId;
+  public ManagedAgentsFileRubricParams() {
   }
 
   public ManagedAgentsFileRubricParams type(@javax.annotation.Nonnull ManagedAgentsRubricType type) {
@@ -91,6 +66,31 @@ public class ManagedAgentsFileRubricParams implements ManagedAgentsRubric {
     this.type = type;
   }
 
+  public ManagedAgentsFileRubricParams fileId(@javax.annotation.Nonnull String fileId) {
+
+    this.fileId = fileId;
+    return this;
+  }
+
+  /**
+   * file id，形如 &#x60;file_...&#x60;。
+   * @return fileId
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_FILE_ID, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getFileId() {
+    return fileId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FILE_ID, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setFileId(@javax.annotation.Nonnull String fileId) {
+    this.fileId = fileId;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -101,21 +101,21 @@ public class ManagedAgentsFileRubricParams implements ManagedAgentsRubric {
       return false;
     }
     ManagedAgentsFileRubricParams managedAgentsFileRubricParams = (ManagedAgentsFileRubricParams) o;
-    return Objects.equals(this.fileId, managedAgentsFileRubricParams.fileId) &&
-        Objects.equals(this.type, managedAgentsFileRubricParams.type);
+    return Objects.equals(this.type, managedAgentsFileRubricParams.type) &&
+        Objects.equals(this.fileId, managedAgentsFileRubricParams.fileId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fileId, type);
+    return Objects.hash(type, fileId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ManagedAgentsFileRubricParams {\n");
-    sb.append("    fileId: ").append(toIndentedString(fileId)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    fileId: ").append(toIndentedString(fileId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -140,12 +140,12 @@ public class ManagedAgentsFileRubricParams implements ManagedAgentsRubric {
       this.instance = instance;
     }
 
-    public ManagedAgentsFileRubricParams.Builder fileId(String fileId) {
-      this.instance.fileId = fileId;
-      return this;
-    }
     public ManagedAgentsFileRubricParams.Builder type(ManagedAgentsRubricType type) {
       this.instance.type = type;
+      return this;
+    }
+    public ManagedAgentsFileRubricParams.Builder fileId(String fileId) {
+      this.instance.fileId = fileId;
       return this;
     }
 
@@ -182,8 +182,8 @@ public class ManagedAgentsFileRubricParams implements ManagedAgentsRubric {
   */
   public ManagedAgentsFileRubricParams.Builder toBuilder() {
     return new ManagedAgentsFileRubricParams.Builder()
-      .fileId(getFileId())
-      .type(getType());
+      .type(getType())
+      .fileId(getFileId());
   }
 
 

@@ -25,6 +25,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
  */
 public enum ManagedAgentsRubricType {
 
+  // SDK-only sentinel; original unknown wire value lives on UnknownVariant.
+  UNKNOWN("__ark_unknown_variant__"),
+
   FILE("file"),
 
   TEXT("text");
@@ -48,6 +51,7 @@ public enum ManagedAgentsRubricType {
   @JsonCreator
   public static ManagedAgentsRubricType fromValue(String value) {
     for (ManagedAgentsRubricType b : ManagedAgentsRubricType.values()) {
+      if (b == UNKNOWN) continue;
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }

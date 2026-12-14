@@ -25,16 +25,25 @@ import java.util.Objects;
  * &#x60;user.tool_confirmation&#x60;：响应 agent 发起的 tool 调用授权请求； runtime 收到后放行 / 拒绝当前 tool_use。
  */
 @JsonPropertyOrder({
+  ManagedAgentsUserToolConfirmationEventParams.JSON_PROPERTY_TYPE,
+  ManagedAgentsUserToolConfirmationEventParams.JSON_PROPERTY_PERMISSION_REQUEST_ID,
   ManagedAgentsUserToolConfirmationEventParams.JSON_PROPERTY_RESULT,
   ManagedAgentsUserToolConfirmationEventParams.JSON_PROPERTY_TOOL_USE_ID,
   ManagedAgentsUserToolConfirmationEventParams.JSON_PROPERTY_DENY_MESSAGE,
   ManagedAgentsUserToolConfirmationEventParams.JSON_PROPERTY_SESSION_ID,
   ManagedAgentsUserToolConfirmationEventParams.JSON_PROPERTY_SESSION_THREAD_ID,
-  ManagedAgentsUserToolConfirmationEventParams.JSON_PROPERTY_TURN_ID,
-  ManagedAgentsUserToolConfirmationEventParams.JSON_PROPERTY_TYPE
+  ManagedAgentsUserToolConfirmationEventParams.JSON_PROPERTY_TURN_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ManagedAgentsUserToolConfirmationEventParams implements ManagedAgentsEventParams {
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nonnull
+  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_TOOL_CONFIRMATION;
+
+  public static final String JSON_PROPERTY_PERMISSION_REQUEST_ID = "permission_request_id";
+  @javax.annotation.Nullable
+  private String permissionRequestId;
+
   public static final String JSON_PROPERTY_RESULT = "result";
   @javax.annotation.Nonnull
   private ToolConfirmationResult result;
@@ -59,11 +68,57 @@ public class ManagedAgentsUserToolConfirmationEventParams implements ManagedAgen
   @javax.annotation.Nullable
   private String turnId;
 
-  public static final String JSON_PROPERTY_TYPE = "type";
-  @javax.annotation.Nonnull
-  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_TOOL_CONFIRMATION;
-
   public ManagedAgentsUserToolConfirmationEventParams() {
+  }
+
+  public ManagedAgentsUserToolConfirmationEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Get type
+   * @return type
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public ManagedAgentsEventParamsType getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+    this.type = type;
+  }
+
+  public ManagedAgentsUserToolConfirmationEventParams permissionRequestId(@javax.annotation.Nullable String permissionRequestId) {
+
+    this.permissionRequestId = permissionRequestId;
+    return this;
+  }
+
+  /**
+   * 原样回传工具授权请求的确认卡标识。
+   * @return permissionRequestId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PERMISSION_REQUEST_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getPermissionRequestId() {
+    return permissionRequestId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PERMISSION_REQUEST_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPermissionRequestId(@javax.annotation.Nullable String permissionRequestId) {
+    this.permissionRequestId = permissionRequestId;
   }
 
   public ManagedAgentsUserToolConfirmationEventParams result(@javax.annotation.Nonnull ToolConfirmationResult result) {
@@ -216,31 +271,6 @@ public class ManagedAgentsUserToolConfirmationEventParams implements ManagedAgen
     this.turnId = turnId;
   }
 
-  public ManagedAgentsUserToolConfirmationEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-
-    this.type = type;
-    return this;
-  }
-
-  /**
-   * Get type
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public ManagedAgentsEventParamsType getType() {
-    return type;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-    this.type = type;
-  }
-
 
   @Override
   public boolean equals(Object o) {
@@ -251,31 +281,33 @@ public class ManagedAgentsUserToolConfirmationEventParams implements ManagedAgen
       return false;
     }
     ManagedAgentsUserToolConfirmationEventParams managedAgentsUserToolConfirmationEventParams = (ManagedAgentsUserToolConfirmationEventParams) o;
-    return Objects.equals(this.result, managedAgentsUserToolConfirmationEventParams.result) &&
+    return Objects.equals(this.type, managedAgentsUserToolConfirmationEventParams.type) &&
+        Objects.equals(this.permissionRequestId, managedAgentsUserToolConfirmationEventParams.permissionRequestId) &&
+        Objects.equals(this.result, managedAgentsUserToolConfirmationEventParams.result) &&
         Objects.equals(this.toolUseId, managedAgentsUserToolConfirmationEventParams.toolUseId) &&
         Objects.equals(this.denyMessage, managedAgentsUserToolConfirmationEventParams.denyMessage) &&
         Objects.equals(this.sessionId, managedAgentsUserToolConfirmationEventParams.sessionId) &&
         Objects.equals(this.sessionThreadId, managedAgentsUserToolConfirmationEventParams.sessionThreadId) &&
-        Objects.equals(this.turnId, managedAgentsUserToolConfirmationEventParams.turnId) &&
-        Objects.equals(this.type, managedAgentsUserToolConfirmationEventParams.type);
+        Objects.equals(this.turnId, managedAgentsUserToolConfirmationEventParams.turnId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(result, toolUseId, denyMessage, sessionId, sessionThreadId, turnId, type);
+    return Objects.hash(type, permissionRequestId, result, toolUseId, denyMessage, sessionId, sessionThreadId, turnId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ManagedAgentsUserToolConfirmationEventParams {\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    permissionRequestId: ").append(toIndentedString(permissionRequestId)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("    toolUseId: ").append(toIndentedString(toolUseId)).append("\n");
     sb.append("    denyMessage: ").append(toIndentedString(denyMessage)).append("\n");
     sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
     sb.append("    sessionThreadId: ").append(toIndentedString(sessionThreadId)).append("\n");
     sb.append("    turnId: ").append(toIndentedString(turnId)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -300,6 +332,14 @@ public class ManagedAgentsUserToolConfirmationEventParams implements ManagedAgen
       this.instance = instance;
     }
 
+    public ManagedAgentsUserToolConfirmationEventParams.Builder type(ManagedAgentsEventParamsType type) {
+      this.instance.type = type;
+      return this;
+    }
+    public ManagedAgentsUserToolConfirmationEventParams.Builder permissionRequestId(String permissionRequestId) {
+      this.instance.permissionRequestId = permissionRequestId;
+      return this;
+    }
     public ManagedAgentsUserToolConfirmationEventParams.Builder result(ToolConfirmationResult result) {
       this.instance.result = result;
       return this;
@@ -322,10 +362,6 @@ public class ManagedAgentsUserToolConfirmationEventParams implements ManagedAgen
     }
     public ManagedAgentsUserToolConfirmationEventParams.Builder turnId(String turnId) {
       this.instance.turnId = turnId;
-      return this;
-    }
-    public ManagedAgentsUserToolConfirmationEventParams.Builder type(ManagedAgentsEventParamsType type) {
-      this.instance.type = type;
       return this;
     }
 
@@ -362,13 +398,14 @@ public class ManagedAgentsUserToolConfirmationEventParams implements ManagedAgen
   */
   public ManagedAgentsUserToolConfirmationEventParams.Builder toBuilder() {
     return new ManagedAgentsUserToolConfirmationEventParams.Builder()
+      .type(getType())
+      .permissionRequestId(getPermissionRequestId())
       .result(getResult())
       .toolUseId(getToolUseId())
       .denyMessage(getDenyMessage())
       .sessionId(getSessionId())
       .sessionThreadId(getSessionThreadId())
-      .turnId(getTurnId())
-      .type(getType());
+      .turnId(getTurnId());
   }
 
 

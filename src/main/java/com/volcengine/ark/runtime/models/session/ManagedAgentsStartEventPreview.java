@@ -26,6 +26,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = ManagedAgentsAgentThinkingPreview.class, name = "agent.thinking"),
 })
 
+@com.volcengine.ark.runtime.utils.UnknownVariantFallback(UnknownManagedAgentsStartEventPreview.class)
 public interface ManagedAgentsStartEventPreview {
     public ManagedAgentsStartEventPreviewType getType();
 }

@@ -25,45 +25,20 @@ import java.util.Objects;
  * 直接以字符串内联的 rubric 文本。
  */
 @JsonPropertyOrder({
-  ManagedAgentsTextRubricParams.JSON_PROPERTY_CONTENT,
-  ManagedAgentsTextRubricParams.JSON_PROPERTY_TYPE
+  ManagedAgentsTextRubricParams.JSON_PROPERTY_TYPE,
+  ManagedAgentsTextRubricParams.JSON_PROPERTY_CONTENT
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ManagedAgentsTextRubricParams implements ManagedAgentsRubric {
-  public static final String JSON_PROPERTY_CONTENT = "content";
-  @javax.annotation.Nonnull
-  private String content;
-
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nonnull
   private ManagedAgentsRubricType type = ManagedAgentsRubricType.TEXT;
 
-  public ManagedAgentsTextRubricParams() {
-  }
-
-  public ManagedAgentsTextRubricParams content(@javax.annotation.Nonnull String content) {
-
-    this.content = content;
-    return this;
-  }
-
-  /**
-   * rubric 内容。
-   * @return content
-   */
+  public static final String JSON_PROPERTY_CONTENT = "content";
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_CONTENT, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private String content;
 
-  public String getContent() {
-    return content;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_CONTENT, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setContent(@javax.annotation.Nonnull String content) {
-    this.content = content;
+  public ManagedAgentsTextRubricParams() {
   }
 
   public ManagedAgentsTextRubricParams type(@javax.annotation.Nonnull ManagedAgentsRubricType type) {
@@ -91,6 +66,31 @@ public class ManagedAgentsTextRubricParams implements ManagedAgentsRubric {
     this.type = type;
   }
 
+  public ManagedAgentsTextRubricParams content(@javax.annotation.Nonnull String content) {
+
+    this.content = content;
+    return this;
+  }
+
+  /**
+   * rubric 内容。
+   * @return content
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_CONTENT, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getContent() {
+    return content;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CONTENT, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setContent(@javax.annotation.Nonnull String content) {
+    this.content = content;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -101,21 +101,21 @@ public class ManagedAgentsTextRubricParams implements ManagedAgentsRubric {
       return false;
     }
     ManagedAgentsTextRubricParams managedAgentsTextRubricParams = (ManagedAgentsTextRubricParams) o;
-    return Objects.equals(this.content, managedAgentsTextRubricParams.content) &&
-        Objects.equals(this.type, managedAgentsTextRubricParams.type);
+    return Objects.equals(this.type, managedAgentsTextRubricParams.type) &&
+        Objects.equals(this.content, managedAgentsTextRubricParams.content);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(content, type);
+    return Objects.hash(type, content);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ManagedAgentsTextRubricParams {\n");
-    sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -140,12 +140,12 @@ public class ManagedAgentsTextRubricParams implements ManagedAgentsRubric {
       this.instance = instance;
     }
 
-    public ManagedAgentsTextRubricParams.Builder content(String content) {
-      this.instance.content = content;
-      return this;
-    }
     public ManagedAgentsTextRubricParams.Builder type(ManagedAgentsRubricType type) {
       this.instance.type = type;
+      return this;
+    }
+    public ManagedAgentsTextRubricParams.Builder content(String content) {
+      this.instance.content = content;
       return this;
     }
 
@@ -182,8 +182,8 @@ public class ManagedAgentsTextRubricParams implements ManagedAgentsRubric {
   */
   public ManagedAgentsTextRubricParams.Builder toBuilder() {
     return new ManagedAgentsTextRubricParams.Builder()
-      .content(getContent())
-      .type(getType());
+      .type(getType())
+      .content(getContent());
   }
 
 

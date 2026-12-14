@@ -25,15 +25,19 @@ import java.util.Objects;
  * &#x60;user.define_outcome&#x60;：声明本 session 的目标 / 评估 rubric，runtime 终局 跑评测时使用。&#x60;max_iterations&#x60; 范围 1..&#x3D;20，缺省由 server 解析为 3。
  */
 @JsonPropertyOrder({
+  ManagedAgentsUserDefineOutcomeEventParams.JSON_PROPERTY_TYPE,
   ManagedAgentsUserDefineOutcomeEventParams.JSON_PROPERTY_DESCRIPTION,
   ManagedAgentsUserDefineOutcomeEventParams.JSON_PROPERTY_OUTCOME_ID,
   ManagedAgentsUserDefineOutcomeEventParams.JSON_PROPERTY_RUBRIC,
   ManagedAgentsUserDefineOutcomeEventParams.JSON_PROPERTY_MAX_ITERATIONS,
-  ManagedAgentsUserDefineOutcomeEventParams.JSON_PROPERTY_SESSION_ID,
-  ManagedAgentsUserDefineOutcomeEventParams.JSON_PROPERTY_TYPE
+  ManagedAgentsUserDefineOutcomeEventParams.JSON_PROPERTY_SESSION_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ManagedAgentsUserDefineOutcomeEventParams implements ManagedAgentsEventParams {
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nonnull
+  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_DEFINE_OUTCOME;
+
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   @javax.annotation.Nonnull
   private String description;
@@ -54,11 +58,32 @@ public class ManagedAgentsUserDefineOutcomeEventParams implements ManagedAgentsE
   @javax.annotation.Nullable
   private String sessionId;
 
-  public static final String JSON_PROPERTY_TYPE = "type";
-  @javax.annotation.Nonnull
-  private ManagedAgentsEventParamsType type = ManagedAgentsEventParamsType.USER_DEFINE_OUTCOME;
-
   public ManagedAgentsUserDefineOutcomeEventParams() {
+  }
+
+  public ManagedAgentsUserDefineOutcomeEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Get type
+   * @return type
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public ManagedAgentsEventParamsType getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
+    this.type = type;
   }
 
   public ManagedAgentsUserDefineOutcomeEventParams description(@javax.annotation.Nonnull String description) {
@@ -186,31 +211,6 @@ public class ManagedAgentsUserDefineOutcomeEventParams implements ManagedAgentsE
     this.sessionId = sessionId;
   }
 
-  public ManagedAgentsUserDefineOutcomeEventParams type(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-
-    this.type = type;
-    return this;
-  }
-
-  /**
-   * Get type
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public ManagedAgentsEventParamsType getType() {
-    return type;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(@javax.annotation.Nonnull ManagedAgentsEventParamsType type) {
-    this.type = type;
-  }
-
 
   @Override
   public boolean equals(Object o) {
@@ -221,29 +221,29 @@ public class ManagedAgentsUserDefineOutcomeEventParams implements ManagedAgentsE
       return false;
     }
     ManagedAgentsUserDefineOutcomeEventParams managedAgentsUserDefineOutcomeEventParams = (ManagedAgentsUserDefineOutcomeEventParams) o;
-    return Objects.equals(this.description, managedAgentsUserDefineOutcomeEventParams.description) &&
+    return Objects.equals(this.type, managedAgentsUserDefineOutcomeEventParams.type) &&
+        Objects.equals(this.description, managedAgentsUserDefineOutcomeEventParams.description) &&
         Objects.equals(this.outcomeId, managedAgentsUserDefineOutcomeEventParams.outcomeId) &&
         Objects.equals(this.rubric, managedAgentsUserDefineOutcomeEventParams.rubric) &&
         Objects.equals(this.maxIterations, managedAgentsUserDefineOutcomeEventParams.maxIterations) &&
-        Objects.equals(this.sessionId, managedAgentsUserDefineOutcomeEventParams.sessionId) &&
-        Objects.equals(this.type, managedAgentsUserDefineOutcomeEventParams.type);
+        Objects.equals(this.sessionId, managedAgentsUserDefineOutcomeEventParams.sessionId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, outcomeId, rubric, maxIterations, sessionId, type);
+    return Objects.hash(type, description, outcomeId, rubric, maxIterations, sessionId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ManagedAgentsUserDefineOutcomeEventParams {\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    outcomeId: ").append(toIndentedString(outcomeId)).append("\n");
     sb.append("    rubric: ").append(toIndentedString(rubric)).append("\n");
     sb.append("    maxIterations: ").append(toIndentedString(maxIterations)).append("\n");
     sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -268,6 +268,10 @@ public class ManagedAgentsUserDefineOutcomeEventParams implements ManagedAgentsE
       this.instance = instance;
     }
 
+    public ManagedAgentsUserDefineOutcomeEventParams.Builder type(ManagedAgentsEventParamsType type) {
+      this.instance.type = type;
+      return this;
+    }
     public ManagedAgentsUserDefineOutcomeEventParams.Builder description(String description) {
       this.instance.description = description;
       return this;
@@ -286,10 +290,6 @@ public class ManagedAgentsUserDefineOutcomeEventParams implements ManagedAgentsE
     }
     public ManagedAgentsUserDefineOutcomeEventParams.Builder sessionId(String sessionId) {
       this.instance.sessionId = sessionId;
-      return this;
-    }
-    public ManagedAgentsUserDefineOutcomeEventParams.Builder type(ManagedAgentsEventParamsType type) {
-      this.instance.type = type;
       return this;
     }
 
@@ -326,12 +326,12 @@ public class ManagedAgentsUserDefineOutcomeEventParams implements ManagedAgentsE
   */
   public ManagedAgentsUserDefineOutcomeEventParams.Builder toBuilder() {
     return new ManagedAgentsUserDefineOutcomeEventParams.Builder()
+      .type(getType())
       .description(getDescription())
       .outcomeId(getOutcomeId())
       .rubric(getRubric())
       .maxIterations(getMaxIterations())
-      .sessionId(getSessionId())
-      .type(getType());
+      .sessionId(getSessionId());
   }
 
 
