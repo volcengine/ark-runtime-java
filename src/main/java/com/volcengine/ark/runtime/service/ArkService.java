@@ -199,6 +199,7 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
                 .addInterceptor(new AuthenticationInterceptor(apiKey))
                 .addInterceptor(new RequestIdInterceptor())
                 .addInterceptor(new RetryInterceptor(DEFAULT_RETRY_TIMES))
+                .addNetworkInterceptor(RetryInterceptor::preventImmediateReplay)
                 .addInterceptor(new BatchInterceptor())
                 .dispatcher(defaultBatchDispatcher())
                 .connectionPool(new ConnectionPool(5, 1, TimeUnit.SECONDS))
@@ -211,6 +212,7 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
                 .addInterceptor(new ArkResourceStsAuthenticationInterceptor(ak, sk, region))
                 .addInterceptor(new RequestIdInterceptor())
                 .addInterceptor(new RetryInterceptor(DEFAULT_RETRY_TIMES))
+                .addNetworkInterceptor(RetryInterceptor::preventImmediateReplay)
                 .addInterceptor(new BatchInterceptor())
                 .dispatcher(defaultBatchDispatcher())
                 .connectionPool(new ConnectionPool(5, 1, TimeUnit.SECONDS))
@@ -844,6 +846,9 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
 
     // ---- Environment ----
     public Environment createEnvironment(CreateEnvironmentRequest request) {
+        if (request != null && request.getConfig() != null) {
+            request.getConfig().validateForWrite();
+        }
         return execute(api.createEnvironment(request, new HashMap<>()));
     }
 
@@ -867,6 +872,9 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
     }
 
     public Environment updateEnvironment(String environmentId, UpdateEnvironmentRequest request) {
+        if (request != null && request.getConfig() != null) {
+            request.getConfig().validateForWrite();
+        }
         return execute(api.updateEnvironment(environmentId, request, new HashMap<>()));
     }
 
@@ -1187,7 +1195,7 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
      * (agent.message / span.* / session.*) so this SDK layer stays raw.
      */
     public Call<ResponseBody> streamSessionEvents(String sessionId) {
-        return api.streamSessionEvents(sessionId, new HashMap<>());
+        return new SessionStreamCall(api.streamSessionEvents(sessionId, new HashMap<>()), null);
     }
 
     /**
@@ -1199,17 +1207,35 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
      * Pass {@code null} for the plain buffered-event stream.
      */
     public Call<ResponseBody> streamSessionEvents(String sessionId, List<String> eventDeltas) {
-        return api.streamSessionEvents(sessionId, eventDeltas, new HashMap<>());
+        return streamSessionEvents(sessionId, eventDeltas, true, null);
+    }
+
+    /**
+     * Reopens the session stream by default. The callback receives the last event ID
+     * (empty if unknown) before reading the next stream. No history is replayed.
+     */
+    public Call<ResponseBody> streamSessionEvents(String sessionId, List<String> eventDeltas,
+            boolean autoReconnect, java.util.function.Consumer<String> onReconnect) {
+        Call<ResponseBody> call = api.streamSessionEvents(sessionId, eventDeltas, new HashMap<>());
+        return autoReconnect ? new SessionStreamCall(call, onReconnect) : call;
     }
 
     // BEGIN GENERATED QUERY BINDING: streamSessionEvents
     /** Sends the request with its OpenAPI query parameters. */
     public Call<ResponseBody> streamSessionEvents(
             com.volcengine.ark.runtime.models.session.StreamSessionEventsRequest request) {
-        return api.streamSessionEventsWithQuery(
+        return streamSessionEvents(request, true, null);
+    }
+
+    /** Calls onReconnect with the last event ID before reading the reopened stream. */
+    public Call<ResponseBody> streamSessionEvents(
+            com.volcengine.ark.runtime.models.session.StreamSessionEventsRequest request,
+            boolean autoReconnect, java.util.function.Consumer<String> onReconnect) {
+        Call<ResponseBody> call = api.streamSessionEventsWithQuery(
                 request.getSessionId(),
                 request.getEventDeltas(),
                 new HashMap<>());
+        return autoReconnect ? new SessionStreamCall(call, onReconnect) : call;
     }
     // END GENERATED QUERY BINDING: streamSessionEvents
 
@@ -1426,6 +1452,7 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
             OkHttpClient client = clientBuilder
                     .addInterceptor(new RequestIdInterceptor())
                     .addInterceptor(new RetryInterceptor(retryTimes))
+                    .addNetworkInterceptor(RetryInterceptor::preventImmediateReplay)
                     .addInterceptor(new BatchInterceptor())
                     .readTimeout(timeout.toMillis(), TimeUnit.MILLISECONDS)
                     .callTimeout(callTimeout == null ? timeout.toMillis() : callTimeout.toMillis(), TimeUnit.MILLISECONDS)

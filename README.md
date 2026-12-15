@@ -174,6 +174,29 @@ stream.blockingForEach(chunk -> {
 });
 ```
 
+## Managed Agents session event reconnection
+
+Session event streams automatically reconnect after a server drain, unexpected EOF or transport failure. The initial open still reports errors directly. After a disconnect the SDK tries up to three times with randomized exponential backoff. The first connection uses the configured HTTP retry policy. Reconnects bypass the SDK HTTP retry interceptor. SDK-built clients also prevent OkHttp from immediately replaying 408 and 503 responses on reconnect. When supplying your own Retrofit client via ArkApi, configure its transport retries separately. A server retry delay over 60 seconds ends the stream with the HTTP error. The call timeout and deadline span the entire subscription, including backoff. A data frame or heartbeat resets the retry count. A `session.deleted` event or `[DONE]` ends the stream.
+
+The optional callback runs after each successful reopen, before the next event. It receives the last nonempty event ID, or an empty string if none was observed. The SDK does not replay missed events. Use the callback to reconcile history and deduplicate events when your application needs it.
+
+The same behavior applies to `execute()` and `enqueue()` on `ArkService` session streams. Pass `false` as the third argument for one connection. Close the body or cancel the call to stop.
+
+```java
+Call<ResponseBody> call = service.streamSessionEvents(
+    sessionId, null, true, lastId -> System.out.println("Reconnected after " + lastId));
+Response<ResponseBody> response = call.execute();
+if (!response.isSuccessful()) {
+    throw new retrofit2.HttpException(response);
+}
+try (ResponseBody body = response.body()) {
+    String line;
+    while ((line = body.source().readUtf8Line()) != null) {
+        System.out.println(line);
+    }
+}
+```
+
 ## Function Calling
 
 Build tools with `FunctionTool.builder()` and pass them in the request:

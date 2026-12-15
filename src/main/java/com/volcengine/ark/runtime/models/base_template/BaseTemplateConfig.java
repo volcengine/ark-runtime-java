@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * 可直接传给 CreateEnvironment 的云环境配置；场景模板 ID 与镜像类型分开。
+ * 基础模板返回的云环境配置。场景模板 ID 与镜像类型分开。
  */
 @JsonPropertyOrder({
   BaseTemplateConfig.JSON_PROPERTY_TYPE,
@@ -68,10 +68,18 @@ public class BaseTemplateConfig {
   /**
    * Gets or Sets templateId
    */
+  @com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = TemplateIdEnum.Deserializer.class)
   public enum TemplateIdEnum {
     BASE(String.valueOf("base")),
 
-    BROWSER(String.valueOf("browser"));
+    BROWSER(String.valueOf("browser")),
+
+    COMPUTER(String.valueOf("computer")),
+
+    WINDOWS_AIO(String.valueOf("windows-aio")),
+
+    // SDK-only fallback for forward-compatible response decoding.
+    UNKNOWN("__ark_unknown__");
 
     private String value;
 
@@ -92,11 +100,34 @@ public class BaseTemplateConfig {
     @JsonCreator
     public static TemplateIdEnum fromValue(String value) {
       for (TemplateIdEnum b : TemplateIdEnum.values()) {
+        if (b == UNKNOWN) continue;
         if (b.value.equalsIgnoreCase(value)) {
           return b;
         }
       }
       throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<TemplateIdEnum> {
+      @Override
+      public TemplateIdEnum deserialize(
+          com.fasterxml.jackson.core.JsonParser parser,
+          com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+        if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+          return (TemplateIdEnum) context.handleUnexpectedToken(TemplateIdEnum.class, parser);
+        }
+        String value = parser.getText();
+        if (value.isEmpty()) {
+          throw context.weirdStringException(value, TemplateIdEnum.class, "expected a non-empty string");
+        }
+        for (TemplateIdEnum b : TemplateIdEnum.values()) {
+          if (b == UNKNOWN) continue;
+          if (b.value.equalsIgnoreCase(value)) {
+            return b;
+          }
+        }
+        return UNKNOWN;
+      }
     }
   }
 
@@ -109,8 +140,9 @@ public class BaseTemplateConfig {
   private String buildScript;
 
   /**
-   * 模板公开支持的运行规格，最大为 8x。
+   * 模板返回的运行规格，可随新规格扩展。
    */
+  @com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = SpecEnum.Deserializer.class)
   public enum SpecEnum {
     _1X(String.valueOf("1x")),
 
@@ -118,7 +150,10 @@ public class BaseTemplateConfig {
 
     _4X(String.valueOf("4x")),
 
-    _8X(String.valueOf("8x"));
+    _8X(String.valueOf("8x")),
+
+    // SDK-only fallback for forward-compatible response decoding.
+    UNKNOWN("__ark_unknown__");
 
     private String value;
 
@@ -139,11 +174,34 @@ public class BaseTemplateConfig {
     @JsonCreator
     public static SpecEnum fromValue(String value) {
       for (SpecEnum b : SpecEnum.values()) {
+        if (b == UNKNOWN) continue;
         if (b.value.equalsIgnoreCase(value)) {
           return b;
         }
       }
       throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<SpecEnum> {
+      @Override
+      public SpecEnum deserialize(
+          com.fasterxml.jackson.core.JsonParser parser,
+          com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+        if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+          return (SpecEnum) context.handleUnexpectedToken(SpecEnum.class, parser);
+        }
+        String value = parser.getText();
+        if (value.isEmpty()) {
+          throw context.weirdStringException(value, SpecEnum.class, "expected a non-empty string");
+        }
+        for (SpecEnum b : SpecEnum.values()) {
+          if (b == UNKNOWN) continue;
+          if (b.value.equalsIgnoreCase(value)) {
+            return b;
+          }
+        }
+        return UNKNOWN;
+      }
     }
   }
 
@@ -369,7 +427,7 @@ public class BaseTemplateConfig {
   }
 
   /**
-   * 模板公开支持的运行规格，最大为 8x。
+   * 模板返回的运行规格，可随新规格扩展。
    * @return spec
    */
   @javax.annotation.Nullable

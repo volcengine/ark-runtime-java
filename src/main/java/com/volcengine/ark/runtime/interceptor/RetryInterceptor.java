@@ -13,13 +13,28 @@ import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 import okhttp3.Interceptor;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import okio.Timeout;
 
 public class RetryInterceptor implements Interceptor {
+
+    // Synchronous Retrofit calls run their application interceptors on the caller thread.
+    // Identify the exact call so nested requests (for example authentication) are unaffected.
+    private static final ThreadLocal<SingleAttempt> SINGLE_ATTEMPT = new ThreadLocal<>();
+
+    private static final class SingleAttempt {
+        final Timeout timeout;
+        List<String> retryAfter;
+
+        SingleAttempt(Timeout timeout) {
+            this.timeout = timeout;
+        }
+    }
 
     private final int retryTimes;
     private static final double INITIAL_RETRY_DELAY = 0.5;
@@ -30,11 +45,44 @@ public class RetryInterceptor implements Interceptor {
         this.retryTimes = retryTimes;
     }
 
+    /** Executes one synchronous call whose caller already owns the retry budget. */
+    public static <T> retrofit2.Response<T> executeOnce(retrofit2.Call<T> call) throws IOException {
+        SingleAttempt previous = SINGLE_ATTEMPT.get();
+        SINGLE_ATTEMPT.set(new SingleAttempt(call.timeout()));
+        try {
+            return call.execute();
+        } finally {
+            if (previous == null) {
+                SINGLE_ATTEMPT.remove();
+            } else {
+                SINGLE_ATTEMPT.set(previous);
+            }
+        }
+    }
+
+    /**
+     * Keep OkHttp from replaying 408/503 before the session retry policy sees them.
+     * A positive Retry-After disables that immediate replay. The application
+     * interceptor restores the server's original headers before returning.
+     */
+    public static Response preventImmediateReplay(Chain chain) throws IOException {
+        Response response = chain.proceed(chain.request());
+        SingleAttempt single = SINGLE_ATTEMPT.get();
+        if (single != null && single.timeout == chain.call().timeout()
+                && (response.code() == 408 || response.code() == 503)) {
+            single.retryAfter = response.headers(RETRY_AFTER);
+            return response.newBuilder().header(RETRY_AFTER, "1").build();
+        }
+        return response;
+    }
+
     @Override
     public Response intercept(Chain chain) throws IOException {
         Request request = chain.request();
 
-        int requestRetryTimes = getRetryTimes(request);
+        SingleAttempt single = SINGLE_ATTEMPT.get();
+        boolean managed = single != null && single.timeout == chain.call().timeout();
+        int requestRetryTimes = managed ? 0 : getRetryTimes(request);
         boolean shouldSendRetryCount = request.header(RETRY_COUNT_HEADER) == null;
 
         Response response = null;
@@ -77,10 +125,17 @@ public class RetryInterceptor implements Interceptor {
             retryCount++;
         } while (true);
 
-        if (response != null) {
-            return response;
+        if (response == null) {
+            throw exception;
         }
-        throw exception;
+        if (managed && single.retryAfter != null) {
+            Response.Builder original = response.newBuilder().removeHeader(RETRY_AFTER);
+            for (String value : single.retryAfter) {
+                original.addHeader(RETRY_AFTER, value);
+            }
+            return original.build();
+        }
+        return response;
     }
 
     /**
@@ -131,7 +186,8 @@ public class RetryInterceptor implements Interceptor {
         return Duration.ofNanos((long) (TimeUnit.SECONDS.toNanos(1) * seconds * jitter));
     }
 
-    private Duration parseRetryAfter(Response response) {
+    /** Parses the server's HTTP retry delay for transport and stream retries. */
+    public static Duration parseRetryAfter(Response response) {
         if (response == null) {
             return null;
         }
@@ -155,7 +211,7 @@ public class RetryInterceptor implements Interceptor {
         }
     }
 
-    private Duration parseNumericDuration(String value, TimeUnit unit) {
+    private static Duration parseNumericDuration(String value, TimeUnit unit) {
         if (value == null) {
             return null;
         }
