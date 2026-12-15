@@ -67,6 +67,12 @@ import com.volcengine.ark.runtime.models.sandbox_snapshot.CreateSandboxSnapshotR
 import com.volcengine.ark.runtime.models.sandbox_snapshot.ListSandboxSnapshotsResponse;
 import com.volcengine.ark.runtime.models.sandbox_snapshot.RestoreSandboxSnapshotRequest;
 import com.volcengine.ark.runtime.models.sandbox_snapshot.SandboxSnapshot;
+import com.volcengine.ark.runtime.models.seed_world.CreateSeedWorldRequest;
+import com.volcengine.ark.runtime.models.seed_world.CreateSeedWorldResponse;
+import com.volcengine.ark.runtime.models.seed_world.CreateSeedWorldSessionRequest;
+import com.volcengine.ark.runtime.models.seed_world.CreateSeedWorldSessionResponse;
+import com.volcengine.ark.runtime.models.seed_world.GetSeedWorldResponse;
+import com.volcengine.ark.runtime.models.seed_world.GetSeedWorldSessionResponse;
 import com.volcengine.ark.runtime.models.session.CreateSessionRequest;
 import com.volcengine.ark.runtime.models.session.CreateSessionResourceRequest;
 import com.volcengine.ark.runtime.models.session.CreateSessionUpgradeRequest;
@@ -185,6 +191,25 @@ public interface ArkApi {
 
     @DELETE("/api/v3/contents/generations/tasks/{taskId}")
     Completable deleteContentGenerationTask(@Path("taskId") String taskId, @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/seed_world/worlds")
+    Single<CreateSeedWorldResponse> createSeedWorld(@Body CreateSeedWorldRequest request,
+            @Header(Const.REQUEST_MODEL) String model, @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/seed_world/worlds/{worldId}")
+    Single<GetSeedWorldResponse> getSeedWorld(@Path("worldId") String worldId,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @DELETE("/api/v3/seed_world/worlds/{worldId}")
+    Completable deleteSeedWorld(@Path("worldId") String worldId, @HeaderMap Map<String, String> customHeaders);
+
+    @POST("/api/v3/seed_world/sessions")
+    Single<CreateSeedWorldSessionResponse> createSeedWorldSession(@Body CreateSeedWorldSessionRequest request,
+            @HeaderMap Map<String, String> customHeaders);
+
+    @GET("/api/v3/seed_world/sessions/{sessionId}")
+    Single<GetSeedWorldSessionResponse> getSeedWorldSession(@Path("sessionId") String sessionId,
+            @HeaderMap Map<String, String> customHeaders);
 
     @POST("/api/v3/responses")
     Single<Response> createResponse(@Body ResponsesRequest request, @Header(Const.REQUEST_MODEL) String model, @HeaderMap Map<String, String> customHeaders);
