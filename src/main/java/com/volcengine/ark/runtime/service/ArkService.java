@@ -85,6 +85,12 @@ import com.volcengine.ark.runtime.models.sandbox_snapshot.CreateSandboxSnapshotR
 import com.volcengine.ark.runtime.models.sandbox_snapshot.ListSandboxSnapshotsResponse;
 import com.volcengine.ark.runtime.models.sandbox_snapshot.RestoreSandboxSnapshotRequest;
 import com.volcengine.ark.runtime.models.sandbox_snapshot.SandboxSnapshot;
+import com.volcengine.ark.runtime.models.seed_world.CreateSeedWorldRequest;
+import com.volcengine.ark.runtime.models.seed_world.CreateSeedWorldResponse;
+import com.volcengine.ark.runtime.models.seed_world.CreateSeedWorldSessionRequest;
+import com.volcengine.ark.runtime.models.seed_world.CreateSeedWorldSessionResponse;
+import com.volcengine.ark.runtime.models.seed_world.GetSeedWorldResponse;
+import com.volcengine.ark.runtime.models.seed_world.GetSeedWorldSessionResponse;
 import com.volcengine.ark.runtime.models.session.CreateSessionRequest;
 import com.volcengine.ark.runtime.models.session.CreateSessionResourceRequest;
 import com.volcengine.ark.runtime.models.session.CreateSessionUpgradeRequest;
@@ -479,6 +485,47 @@ public class ArkService extends ArkBaseService implements ArkBaseServiceImpl {
 
     public void deleteContentGenerationTask(String taskId, Map<String, String> customHeaders) {
         execute(api.deleteContentGenerationTask(taskId, customHeaders));
+    }
+
+    public CreateSeedWorldResponse createSeedWorld(CreateSeedWorldRequest request) {
+        return createSeedWorld(request, new HashMap<>());
+    }
+
+    public CreateSeedWorldResponse createSeedWorld(CreateSeedWorldRequest request, Map<String, String> customHeaders) {
+        return execute(api.createSeedWorld(request, request.getModel(), customHeaders));
+    }
+
+    public GetSeedWorldResponse getSeedWorld(String worldId) {
+        return getSeedWorld(worldId, new HashMap<>());
+    }
+
+    public GetSeedWorldResponse getSeedWorld(String worldId, Map<String, String> customHeaders) {
+        return execute(api.getSeedWorld(worldId, customHeaders));
+    }
+
+    public void deleteSeedWorld(String worldId) {
+        deleteSeedWorld(worldId, new HashMap<>());
+    }
+
+    public void deleteSeedWorld(String worldId, Map<String, String> customHeaders) {
+        execute(api.deleteSeedWorld(worldId, customHeaders));
+    }
+
+    public CreateSeedWorldSessionResponse createSeedWorldSession(CreateSeedWorldSessionRequest request) {
+        return createSeedWorldSession(request, new HashMap<>());
+    }
+
+    public CreateSeedWorldSessionResponse createSeedWorldSession(CreateSeedWorldSessionRequest request,
+            Map<String, String> customHeaders) {
+        return execute(api.createSeedWorldSession(request, customHeaders));
+    }
+
+    public GetSeedWorldSessionResponse getSeedWorldSession(String sessionId) {
+        return getSeedWorldSession(sessionId, new HashMap<>());
+    }
+
+    public GetSeedWorldSessionResponse getSeedWorldSession(String sessionId, Map<String, String> customHeaders) {
+        return execute(api.getSeedWorldSession(sessionId, customHeaders));
     }
 
 

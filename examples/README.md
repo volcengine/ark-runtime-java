@@ -67,6 +67,30 @@ Each example releases the client's executor in a `finally` block.
 
 [`self_hosted_mcp_worker/`](./self_hosted_mcp_worker) demonstrates how to discover tools from a local stdio MCP server, convert them into Agent custom tool declarations, and execute them through the self-hosted worker.
 
+## Seed World
+
+Set `ARK_API_KEY` securely and use a Seed World model or endpoint enabled for
+your account. Each command performs one HTTP operation. Create operations may
+incur charges. Running the example without an argument prints its usage.
+
+| Operation | Additional environment variables |
+| --- | --- |
+| `create-world` | `ARK_MODEL`, `ARK_SEED_WORLD_PROMPT` |
+| `get-world`, `create-session`, `delete-world` | `ARK_WORLD_ID` |
+| `get-session` | `ARK_SESSION_ID` |
+
+Use the ID printed by `create-world` as `ARK_WORLD_ID`. Run `get-world` until
+the status is `succeeded` before running `create-session`. The realtime example
+prints the session ID for use as `ARK_SESSION_ID`. The RTC connection uses a
+separate Seed World client.
+
+```bash
+mvn -q -DskipTests install
+mvn -q -f examples/volc/pom.xml -Dark-runtime.version=0.26.0 compile exec:java \
+  -Dexec.mainClass=com.volcengine.ark.runtime.examples.volc.SeedWorldRealtimeExample \
+  -Dexec.args=create-world
+```
+
 To compile both cloud example modules without making API calls, run from the repository root:
 
 ```bash
