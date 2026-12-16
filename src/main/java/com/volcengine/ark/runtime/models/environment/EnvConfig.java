@@ -57,12 +57,20 @@ public class EnvConfig {
   private PackagesConfig packages;
 
   /**
-   * 逻辑基础镜像模板，支持 base 和 browser。
+   * 逻辑基础镜像。创建和更新环境支持 base、browser、computer 和 windows-aio，后两种由服务端校验 CUA 权限。响应可返回新镜像类型。
    */
+  @com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = TemplateIdEnum.Deserializer.class)
   public enum TemplateIdEnum {
     BASE(String.valueOf("base")),
 
-    BROWSER(String.valueOf("browser"));
+    BROWSER(String.valueOf("browser")),
+
+    COMPUTER(String.valueOf("computer")),
+
+    WINDOWS_AIO(String.valueOf("windows-aio")),
+
+    // SDK-only fallback for forward-compatible response decoding.
+    UNKNOWN("__ark_unknown__");
 
     private String value;
 
@@ -83,11 +91,34 @@ public class EnvConfig {
     @JsonCreator
     public static TemplateIdEnum fromValue(String value) {
       for (TemplateIdEnum b : TemplateIdEnum.values()) {
+        if (b == UNKNOWN) continue;
         if (b.value.equalsIgnoreCase(value)) {
           return b;
         }
       }
       throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static final class Deserializer extends com.fasterxml.jackson.databind.JsonDeserializer<TemplateIdEnum> {
+      @Override
+      public TemplateIdEnum deserialize(
+          com.fasterxml.jackson.core.JsonParser parser,
+          com.fasterxml.jackson.databind.DeserializationContext context) throws java.io.IOException {
+        if (parser.currentToken() != com.fasterxml.jackson.core.JsonToken.VALUE_STRING) {
+          return (TemplateIdEnum) context.handleUnexpectedToken(TemplateIdEnum.class, parser);
+        }
+        String value = parser.getText();
+        if (value.isEmpty()) {
+          throw context.weirdStringException(value, TemplateIdEnum.class, "expected a non-empty string");
+        }
+        for (TemplateIdEnum b : TemplateIdEnum.values()) {
+          if (b == UNKNOWN) continue;
+          if (b.value.equalsIgnoreCase(value)) {
+            return b;
+          }
+        }
+        return UNKNOWN;
+      }
     }
   }
 
@@ -204,7 +235,7 @@ public class EnvConfig {
   }
 
   /**
-   * 逻辑基础镜像模板，支持 base 和 browser。
+   * 逻辑基础镜像。创建和更新环境支持 base、browser、computer 和 windows-aio，后两种由服务端校验 CUA 权限。响应可返回新镜像类型。
    * @return templateId
    */
   @javax.annotation.Nullable
@@ -539,5 +570,24 @@ public class EnvConfig {
       .mounts(getMounts());
   }
 
+  /** Keep SDK fallback values out of environment create and update requests. */
+  public void validateForWrite() {
+    if (getTemplateId() == TemplateIdEnum.UNKNOWN) {
+      throw new IllegalArgumentException("config.template_id cannot be the SDK unknown value");
+    }
+    // A caller may copy a BaseTemplateConfig.SpecEnum wire value into this string field.
+    if ("__ark_unknown__".equals(getSpec())) {
+      throw new IllegalArgumentException("config.spec cannot be the SDK unknown value");
+    }
+  }
 
+  // Object lets Jackson select the runtime serializer, including annotations on subclasses.
+  public static final class RequestConfigConverter
+      extends com.fasterxml.jackson.databind.util.StdConverter<EnvConfig, Object> {
+    @Override
+    public EnvConfig convert(EnvConfig config) {
+      config.validateForWrite();
+      return config;
+    }
+  }
 }

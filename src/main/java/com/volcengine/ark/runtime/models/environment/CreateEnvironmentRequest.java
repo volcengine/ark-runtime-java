@@ -97,6 +97,7 @@ public class CreateEnvironmentRequest {
   @JsonProperty(value = JSON_PROPERTY_CONFIG, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
+  @com.fasterxml.jackson.databind.annotation.JsonSerialize(converter = EnvConfig.RequestConfigConverter.class)
   public EnvConfig getConfig() {
     return config;
   }
